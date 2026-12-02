@@ -2470,6 +2470,293 @@ CORRECTIONS_LOG.insert(0, ("19 November 2026",
 
 
 
+
+# ---- Video 8 ----
+SOURCES.update({
+    "ihta8L": ("Law", "Inheritance Tax Act 1984, s.8L", f"{LEG}/ukpga/1984/51/section/8L"),
+    "mwpsa1880": ("Law", "Married Women's Policies of Assurance (Scotland) Act 1880", f"{LEG}/ukpga/Vict/43-44/26"),
+    "ons_cohort2024": ("Published source", "ONS: Past and projected period and cohort life tables, 2024-based, UK, "
+                       "1981 to 2074 (15 May 2026): males aged 65 in 2024 can expect a further 20.0 years (cohort "
+                       "life expectancy)",
+                       "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/"
+                       "bulletins/pastandprojecteddatafromtheperiodandcohortlifetables/2024baseduk1981to2074"),
+    "q_wol_nov": ("Provider evidence", "Whole of life illustration, 13 November 2026: £200,000, guaranteed premiums, "
+                  "single life, man aged 65 who has never smoked, before underwriting, £400.16 a month; no insurer "
+                  "named; held on file", None),
+    "v8_example": ("Steve's analysis", "The Mr Miggins worked example in video 8: arithmetic on the stated "
+                   "assumptions", None),
+})
+
+ARTICLES["wolassurance"] = (
+    "Can life insurance pay my inheritance tax bill? Whole of life 'Assurance' in trust, UK",
+    "https://www.linkedin.com/pulse/can-life-insurance-pay-my-inheritance-tax-bill-whole-uk-steve-hvmpe/",
+)
+
+V8_VIDEO_RELEASE = "2026-12-02"
+V8_VIDEO_PUBLISHED_ISO = "2026-12-02T07:27:00+00:00"  # time the video went Public on YouTube
+V8_VIDEO_ID = "t9E0G-kjtFk"
+V8_SLUG = "can-life-insurance-pay-my-inheritance-tax-bill"
+V8_TITLE = "Can life insurance pay my inheritance tax bill? UK whole of life"
+
+V8_ENTRY = {
+        "slug": V8_SLUG,
+        "id": V8_VIDEO_ID,
+        "number": 8,
+        "title": V8_TITLE,
+        "short_title": "Can life insurance pay my inheritance tax bill?",
+        "seo_title": V8_TITLE,
+        "seo_description": "Yes, if it is whole of life assurance in a suitable trust. How it pays the bill, how much "
+                           "cover, the trust, the premiums as gifts and the catches.",
+        "meta_description": (
+            "Can life insurance pay my inheritance tax bill? Yes: whole of life assurance (sometimes referred to as "
+            "whole of life insurance) written in a suitable trust can pay a UK inheritance tax bill, normally without "
+            "waiting for probate. How much cover, why the trust matters, whether the premiums are gifts, a real "
+            "£400 a month illustration and the catches. Video, key facts and full transcript by Steve Hunt ACII TEP."
+        ),
+        "published": V8_VIDEO_RELEASE,
+        "modified": V8_VIDEO_RELEASE,
+        "published_iso": V8_VIDEO_PUBLISHED_ISO,
+        "seconds": 1614,
+        "duration_iso": "PT26M54S",
+        "duration_text": "27 min",
+        "as_at": "1 December 2026",
+        "reviewed_date": date(2026, 12, 1),
+        "guide": (WOL_GUIDE_SLUG, "Whole of life assurance: every question answered"),
+        "short_answer": [
+            "Yes. In the UK, whole of life assurance (sometimes referred to as whole of life insurance) written in a "
+            "suitable trust can pay an inheritance tax bill. Whole of life assurance is the kind normally used, "
+            "because it pays out whenever you die. Writing it in a suitable trust keeps the payout outside your "
+            "estate, and the payout gives your family the money to pay the bill, normally without waiting for "
+            "probate.",
+            "In a real illustration dated 13 November 2026, £200,000 of whole of life assurance with guaranteed "
+            "premiums, for a 65 year old man who has never smoked, cost £400 a month before any health checks. Your "
+            "own price would depend on your age and health. On a simple cash count, he would have to live past 106 "
+            "before his premiums added up to more than the payout.",
+        ],
+        "short_sources": ["ihtasch1", "ihta226", "mwpa11", "ihtm20211", "q_wol_nov", "v8_example"],
+        "chapters": [
+            (0, "Introduction: Steve Hunt ACII TEP"),
+            (27, "The short answer"),
+            (114, "Can life insurance pay my inheritance tax bill?"),
+            (272, "What kind of life assurance pays inheritance tax?"),
+            (373, "How much life assurance do I need for inheritance tax?"),
+            (509, "Should life assurance be written in trust for inheritance tax?"),
+            (658, "Can the payout be used before probate?"),
+            (702, "Is whole of life assurance a waste of money?"),
+            (963, "What if I saved the premiums instead?"),
+            (1074, "Are life assurance premiums gifts for inheritance tax?"),
+            (1195, "Is a life assurance payout in trust taxed?"),
+            (1272, "Single life or joint life second death for inheritance tax?"),
+            (1364, "What are the catches with whole of life assurance?"),
+            (1461, "Who does whole of life assurance not suit?"),
+            (1549, "Roy Jenkins, and the next question: gifts out of surplus income (normal expenditure out of income)"),
+        ],
+        "key_facts": [
+            ("Inheritance tax is charged at 40% on an estate above the tax-free bands. For the 2026 to 2027 tax year "
+             "the nil rate band is £325,000 (Inheritance Tax Act 1984, Schedule 1). The residence nil rate band adds "
+             "up to £175,000 when a home goes to children, grandchildren or other direct descendants, and is cut by "
+             "£1 for every £2 an estate is worth over £2 million (section 8D).",
+             ["ihtasch1", "ihta8D"]),
+            ("From 6 April 2027, most unused pension funds and pension death benefits count towards the estate for "
+             "inheritance tax (Finance Act 2026, sections 66 and 71). Death in service benefits are left out.",
+             ["fa2026s66", "fa2026s71", "ihta150A"]),
+            ("Inheritance tax on a death is normally due six months after the end of the month of death (section "
+             "226). The executors usually have to pay some of the tax before they can get probate.",
+             ["ihta226", "payiht"]),
+            ("Where you own a policy on your own life that is not in trust, the payout forms part of your estate "
+             "(HMRC Inheritance Tax Manual, IHTM20211). In a suitable trust, the payout goes to the trustees and does "
+             "not form part of your estate. Section 11 of the Married Women's Property Act 1882 does this for a "
+             "policy written for a husband, wife or children in England, Wales and Northern Ireland, and covers civil "
+             "partners (Civil Partnership Act 2004, section 70). In Scotland, the Married Women's Policies of "
+             "Assurance (Scotland) Act 1880 does the same job. If you keep a benefit for yourself, the gift with "
+             "reservation rules (Finance Act 1986, section 102) can bring it back into your estate.",
+             ["ihtm20211", "mwpa11", "cpa70", "mwpsa1880", "fa1986s102"]),
+            ("A trust that holds only a life assurance policy does not usually need registering with HMRC while the "
+             "person assured is alive, and stays excluded for two years from the date of death (HMRC Trust "
+             "Registration Service Manual, TRSM23030).",
+             ["trsm23030", "mlrsch3A"]),
+            ("Premiums on a policy in trust for other people are gifts for inheritance tax. They can often be free of "
+             "tax as normal expenditure out of income (section 21; HMRC accepts regular premiums can form a pattern, "
+             "IHTM14242) or under the £3,000 annual exemption (section 19).",
+             ["ihta21", "ihtm14242", "ihta19"]),
+            ("A protection policy with no cash-in value normally has no income tax or capital gains tax on the payout, "
+             "as long as it was not bought second-hand (Taxation of Chargeable Gains Act 1992, section 210; Income "
+             "Tax (Trading and Other Income) Act 2005, section 493). A discretionary trust can have a charge of up to "
+             "6% every ten years, and when money leaves the trust (sections 64 and 65).",
+             ["tcga210", "ittoia493", "ihta64", "ihta65"]),
+            ("The nil rate band and the residence nil rate band are frozen until 5 April 2031 (Finance Act 2021, "
+             "section 86, as changed by Finance Act 2026, section 72).",
+             ["fa2021s86", "fa2026s72"]),
+        ],
+        "assumptions": (
+            "Mr Miggins is made up, but the whole of life illustration is real: 13 November 2026, £200,000 of whole of "
+            "life assurance with guaranteed premiums, on his life alone, for a man aged 65 who has never smoked, level "
+            "cover and a fixed premium, before any health checks: £400.16 a month, rounded to £400. No insurer is "
+            "named. The example assumes he pays the premiums for the rest of his life. The sums are simple cash sums "
+            "that ignore interest and inflation, except where a growth rate of 4% a year is stated, which is only an "
+            "example, not a forecast. The savings comparison assumes all the money he kept would be taxed at 40%, and "
+            "that his premiums are free of inheritance tax as gifts. UK rules as at 1 December 2026."
+        ),
+        "faq": [
+            ("Can life insurance pay my inheritance tax bill?",
+             "Yes. Life assurance can pay a UK inheritance tax bill, because it puts cash in your family's hands when "
+             "the bill arrives. Inheritance tax is charged at 40% on an estate above the tax-free bands: the nil rate "
+             "band of £325,000 and, when a home goes to direct descendants, the residence nil rate band of up to "
+             "£175,000. The tax is normally due six months after the end of the month of death, and executors usually "
+             "have to pay some of it before they can get probate.",
+             ["ihtasch1", "ihta8D", "ihta226", "payiht"]),
+            ("What kind of life assurance pays inheritance tax?",
+             "Whole of life assurance is the kind normally used. It pays out whenever you die, as long as the "
+             "premiums are paid. Term life insurance only pays if you die within a set time, such as 10 or 20 years, "
+             "and pays nothing if you outlive the term. With guaranteed premiums, the premium and the payout are "
+             "fixed for life. With reviewable premiums, the insurer looks again at set times and can ask for more "
+             "money or cut the payout.",
+             ["ihtm20012", "steve_history"]),
+            ("How much life assurance do I need for inheritance tax?",
+             "The usual starting point is enough whole of life cover to pay the bill your family will face. For a "
+             "single person with a £1,000,000 estate who leaves a home worth at least £175,000 to their children, the "
+             "tax-free bands are £500,000 and the tax is 40% of the other £500,000: £200,000. For a married couple or "
+             "civil partners, unused bands can pass to the second to die (sections 8A, 8G and 8L), so on an estate of "
+             "£1,800,000 the tax can be 40% of £800,000: £320,000. If your family will already have cash to pay part "
+             "of the bill, you may need less cover.",
+             ["ihtasch1", "ihta8D", "ihta8A", "ihta8G", "ihta8L", "v8_example"]),
+            ("Should life assurance be written in trust for inheritance tax?",
+             "Yes, in most cases. Without a trust, a policy you own on your own life pays into your estate (IHTM20211), "
+             "so a £200,000 payout could add £80,000 to the very tax bill it was meant to pay. In a suitable trust, "
+             "the payout goes to the trustees and does not form part of your estate. You must not keep any benefit "
+             "for yourself, or the gift with reservation rules can bring it back (Finance Act 1986, section 102). A "
+             "trust holding only a life policy does not usually need registering while you are alive (TRSM23030).",
+             ["ihtm20211", "fa1986s102", "mwpa11", "mwpsa1880", "trsm23030"]),
+            ("Can the payout be used before probate?",
+             "Yes. Whole of life assurance in a suitable trust can normally be paid to the trustees without waiting "
+             "for probate. The insurer still needs its claim papers, so the money is not guaranteed to arrive by the "
+             "tax deadline. How the trustees use it depends on the trust wording. Where the trust gives them the "
+             "power, they often lend the money to the executors, or buy something from the estate at a proper price, "
+             "so the tax can be paid and probate can go ahead.",
+             ["ihta226", "payiht", "steve_history"]),
+            ("Is whole of life assurance a waste of money?",
+             "In Steve's view, whole of life assurance in trust is not a waste of money, as long as the premiums are "
+             "kept up for life, because the payout goes to your family whenever you die. In the worked example, Mr "
+             "Miggins pays £400 a month for £200,000 of cover. £200,000 divided by £400 is 500 months, or 41 years "
+             "and 8 months, so on a simple cash count he would have to live past 106 years and 8 months before he had "
+             "paid in more than the payout. The ONS says a man aged 65 in 2024 can expect about 20 more years. If you "
+             "stop paying, the cover ends, and with a policy like this nothing comes back.",
+             ["q_wol_nov", "v8_example", "ons_cohort2024"]),
+            ("What if I saved the premiums instead?",
+             "Money you save stays in your estate. If your estate is over the tax-free bands, 40% of it goes in "
+             "inheritance tax, so every £400 kept is worth £240 to your family. If £400 a month grew at 4% a year "
+             "after charges and tax (an example, not a forecast), it would be worth about £146,000 by age 85, or "
+             "about £87,600 after 40% tax, against a £200,000 payout. Even at 4%, Mr Miggins would have to live to "
+             "about 98 and a half before the savings, after tax, beat the payout. Savings have one big plus: he can "
+             "still use them while he is alive.",
+             ["ihtasch1", "v8_example"]),
+            ("Are life assurance premiums gifts for inheritance tax?",
+             "Yes. Premiums on a policy written in trust for other people are gifts. Regular premiums can often be "
+             "free of inheritance tax as normal expenditure out of income (section 21), which has three tests: part "
+             "of your normal spending, out of income, and leaving you enough to keep up your usual standard of "
+             "living. HMRC accepts regular premiums can form a pattern (IHTM14242). The other exemption is £3,000 a "
+             "year (section 19). If neither covers a premium, a gift into a discretionary trust can use up the nil "
+             "rate band, and any amount over it can be taxed at 20% at once (sections 3A and 7).",
+             ["ihta21", "ihtm14242", "ihta19", "ihta3A", "ihta7"]),
+            ("Is a life assurance payout in trust taxed?",
+             "A payout from a policy in a suitable trust is not part of your estate, so no inheritance tax is due on "
+             "it when you die. A protection policy with no cash-in value normally has no income tax or capital gains "
+             "tax on the payout, as long as it was not bought second-hand (Taxation of Chargeable Gains Act 1992, "
+             "section 210; Income Tax (Trading and Other Income) Act 2005, section 493). A discretionary trust can "
+             "have a charge of up to 6% every ten years, and when money leaves the trust (sections 64 and 65).",
+             ["tcga210", "ittoia493", "ihta64", "ihta65"]),
+            ("Single life or joint life second death for inheritance tax?",
+             "Steve's own view is single life whole of life assurance on the main breadwinner, written in trust. "
+             "Joint life second death pays when the second of two people dies, which is when the tax bill usually "
+             "comes, because gifts between spouses and civil partners are normally exempt (section 18), and its "
+             "premiums are usually lower at the start. Single life cover pays when the breadwinner dies, first or "
+             "second, and the money goes into the trust ready for the tax. In Steve's experience it is more flexible "
+             "and can help stop a family falling out. The right choice depends on the family.",
+             ["ihta18", "steve_history"]),
+            ("What are the catches with whole of life assurance?",
+             "There are five. You have to keep paying, and with a policy like the one in the example nothing comes "
+             "back if you stop. Your health and age set the price, and some people are charged more or turned down. "
+             "On a long enough life the premiums can add up to more than the payout. Reviewable premiums can go up. "
+             "And the payout is fixed while your estate may grow: the bands are frozen until 5 April 2031, and most "
+             "unused pension funds count from 6 April 2027.",
+             ["fa2021s86", "fa2026s72", "fa2026s71", "v8_example"]),
+            ("Who does whole of life assurance not suit?",
+             "It may not suit you if your estate is below the tax-free bands, so there is no bill to pay; if you "
+             "cannot be sure of paying the premiums for the rest of your life; or if your health makes the cover too "
+             "dear, or you cannot get it at all.",
+             ["ihtasch1", "ihta8D"]),
+        ],
+        "articles": [
+            ("wolassurance", "The same question as a LinkedIn article, 2 December 2026, with the cost at 55, 65 and 75 "
+                             "and the savings comparison."),
+            ("certainties", "Certainty³: guaranteed income funding guaranteed whole of life premiums."),
+        ],
+        "related": [("Previous video", "what-is-a-nominees-annuity", V7_TITLE),
+                    ("Earlier video", "whole-of-life-assurance",
+                     "Whole of life assurance: what is it, why does a whole generation distrust it, and what has changed?")],
+        "legislation": "Inheritance Tax Act 1984, ss.3A, 7, 8A, 8D, 8G, 8L, 18, 19, 21, 64, 65 and 226, and Sch. 1; "
+                       "Finance Act 2026, ss.66, 71 and 72; Finance Act 2021, s.86; Finance Act 1986, s.102; Married "
+                       "Women's Property Act 1882, s.11; Married Women's Policies of Assurance (Scotland) Act 1880; "
+                       "Taxation of Chargeable Gains Act 1992, s.210; Income Tax (Trading and Other Income) Act 2005, "
+                       "s.493.",
+        "notes": [
+            {"phrase": "The bill itself stays the same.",
+             "kind": "Note",
+             "date": date(2026, 12, 1),
+             "text": "Whole of life assurance pays the inheritance tax bill; it does not remove it. For some families, "
+                     "the payout on an early death also buys time to plan, and planning can bring the bill down.",
+             "sources": ["steve_history"]},
+            {"phrase": "a levy on the rich who die young and unexpectedly",
+             "kind": "Source note",
+             "date": date(2026, 12, 1),
+             "text": "Hansard, House of Commons, 19 March 1986, volume 94, column 325, in the debate on the 1986 "
+                     "Budget. The full sentence starts: \"If people die old, it is, broadly speaking, a voluntary levy "
+                     "paid by those who distrust their heirs more than they dislike the Inland Revenue.\"",
+             "sources": ["hansard1986", "fa1986s100"]},
+            {"phrase": "where he described it as a voluntary levy",
+             "kind": "Source note",
+             "date": date(2026, 12, 1),
+             "text": "Hansard, House of Commons, 19 March 1986, volume 94, column 325. His words: \"If people die old, "
+                     "it is, broadly speaking, a voluntary levy paid by those who distrust their heirs more than they "
+                     "dislike the Inland Revenue.\"",
+             "sources": ["hansard1986", "fa1986s100"]},
+        ],
+        "transcript_file": "v8_transcript.tsv",
+        "keywords": ["can life insurance pay inheritance tax", "whole of life assurance", "whole of life insurance",
+                     "life insurance in trust", "inheritance tax bill", "joint life second death",
+                     "life assurance premiums gifts", "IHT life cover"],
+}
+VIDEOS.append(V8_ENTRY)
+
+# Video 8 moves the home page date on. The video 7 page gains a "Next video" link and the first whole of life video
+# page gains a "Newer video" link.
+TODAY = max(TODAY, date.fromisoformat(V8_VIDEO_RELEASE))
+for _v in VIDEOS:
+    if _v["slug"] == "what-is-a-nominees-annuity":
+        _v["related"] = _v["related"] + [("Next video", V8_SLUG, V8_TITLE)]
+        _v["modified"] = V8_VIDEO_RELEASE
+    if _v["slug"] == "whole-of-life-assurance":
+        _v["related"] = _v["related"] + [("Newer video", V8_SLUG, V8_TITLE)]
+        _v["modified"] = V8_VIDEO_RELEASE
+
+CORRECTIONS_LOG.insert(0, ("2 December 2026",
+                           "A new video page was published, and two earlier video pages gained a link to it. No "
+                           "answers changed.", [
+    (V8_SLUG, [
+        "Published: Can life insurance pay my inheritance tax bill? UK whole of life. The page has the short answer, "
+        "key facts, 12 questions with their sources and the full transcript. A dated note sits beside the words "
+        "\"The bill itself stays the same\", and dated source notes beside Roy Jenkins's words give the Hansard "
+        "reference.",
+    ]),
+    ("what-is-a-nominees-annuity", [
+        "A Next video link was added. The answers, key facts and transcript were unchanged.",
+    ]),
+    ("whole-of-life-assurance", [
+        "A Newer video link was added. The answers, key facts and transcript were unchanged.",
+    ]),
+]))
+
+
 def esc(s):
     # Escape &, <, > and double quotes only; apostrophes stay readable.
     return html.escape(s, quote=False).replace('"', "&quot;")
