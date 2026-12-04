@@ -5205,14 +5205,14 @@ def neoi_page():
 <meta property="og:description" content="{esc(NEOI_DESC)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="{SITE}{NEOI_IMG}">
+<meta property="og:image" content="{SITE}{NEOI_IMG}?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="The free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403">
 <meta property="article:published_time" content="{NEOI_PUBLISHED}">
 <meta property="article:modified_time" content="{NEOI_UPDATED}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}{NEOI_IMG}">
+<meta name="twitter:image" content="{SITE}{NEOI_IMG}?v=3">
 <style>{CSS}{ACC_CSS}{NEOI_CSS}</style>
 {ld_script(neoi_ld())}
 </head>
