@@ -35,6 +35,10 @@ X: https://x.com/SHunt_ACII_TEP
 
 - [Gifts out of surplus income: a free yearly record, laid out like HMRC form IHT403](https://inheritancetaxexplained.co.uk/gifts-out-of-surplus-income/yearly-record/): Keep a yearly record, made at the time, of your income, your spending and your gifts. When you die, your executors claim the exemption for gifts out of surplus income on HMRC form IHT403, and page 8 of that form asks for your income, spending and gifts for each year you made gifts. The free record here uses the same headings, in the same order, so your executors can copy the figures straight across.
 
+## Articles
+
+- [Can I give away my surplus income free of inheritance tax?](https://inheritancetaxexplained.co.uk/gifts-out-of-surplus-income/): Regular gifts out of surplus income can be free of inheritance tax straight away, with no seven-year wait and no cash limit. The rules, trusts and premiums.
+
 ## Sources and corrections
 
 - [Sources, method and corrections](https://inheritancetaxexplained.co.uk/sources-and-corrections/): every answer links to the law on legislation.gov.uk and to HMRC guidance on GOV.UK, and each source is labelled Law, Case law, HMRC, Provider evidence, Published source, Steve's analysis or Steve's experience. Transcripts are not edited; dated notes sit beside any correction.
