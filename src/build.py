@@ -4983,33 +4983,43 @@ NEOI_SLUG = "gifts-out-of-surplus-income/yearly-record"
 NEOI_PATH = f"/{NEOI_SLUG}/"
 NEOI_URL = f"{SITE}{NEOI_PATH}"
 NEOI_PUBLISHED = os.environ.get("NEOI_PUBLISHED", "2026-12-04")
+NEOI_UPDATED = "2026-12-04"
 NEOI_READ = "4 December 2026"
 NEOI_XLSX_NAME = "gifts-out-of-surplus-income-yearly-record.xlsx"
 NEOI_PDF_NAME = "gifts-out-of-surplus-income-yearly-record.pdf"
 NEOI_XLSX = f"/downloads/{NEOI_XLSX_NAME}"
 NEOI_PDF = f"/downloads/{NEOI_PDF_NAME}"
+NEOI_IMG = "/images/gifts-out-of-surplus-income-yearly-record.jpg"
 NEOI_TITLE = "Gifts out of surplus income: a free yearly record, laid out like HMRC form IHT403"
 NEOI_SHORT_TITLE = "Gifts out of surplus income: free yearly record"
-NEOI_DESC = ("Free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403. "
-             "Excel and PDF, with the three conditions.")
+NEOI_DESC = ("Free yearly record for gifts out of surplus income, laid out like HMRC form IHT403, page 8. "
+             "Helps show they are free of inheritance tax. Excel and PDF.")
 NEOI_SHORT = ("Keep a yearly record, made at the time, of your income, your spending and your gifts. When you die, "
               "your executors claim the exemption for gifts out of surplus income on HMRC form IHT403, and page 8 "
-              "of that form asks for your income and spending for each year you made gifts. The free record here "
-              "uses the same headings, in the same order, so your executors can copy the figures straight across.")
+              "of that form asks for your income, spending and gifts for each year you made gifts. The free record "
+              "here uses the same headings, in the same order, so your executors can copy the figures straight across.")
 NEOI_LEAD = ("Regular gifts out of surplus income are free of inheritance tax straight away, with no seven-year "
-             "wait, if three conditions are met. The rule is in section 21 of the Inheritance Tax Act 1984, and "
-             "its technical name is normal expenditure out of income, or NEOI.")
+             "wait, if three conditions are met: the gifts are regular, they come out of income, and you still have "
+             "enough income left to live as you usually do. The rule is in section 21 of the Inheritance Tax Act "
+             "1984, and its technical name is normal expenditure out of income, or NEOI. There is no cash limit.")
+NEOI_ANCHOR = "Three things to remember: give regularly, give from income, and leave yourself enough to live on."
+NEOI_HALF = ("Making the gifts is only half the job. Leaving your family the evidence is the other half.")
 
 SOURCES.update({
     "iht403_p8": ("HMRC", "HMRC form IHT403 (version 06/26), page 8: gifts made as part of normal expenditure out of "
                           "income", "https://assets.publishing.service.gov.uk/media/6a38f59a00ff27f06e3efb7e/IHT403-06-26.pdf"),
+    "ihtm14251": ("HMRC", "HMRC Inheritance Tax Manual, IHTM14251 (HMRC's account of the case McDowall)", IHTM + "ihtm14251"),
+    "tn1125": ("HMRC", "HMRC technical note: Inheritance Tax on pensions, 11.2.5 Lifetime transfers and normal "
+                       "expenditure out of income exemption", TN + "#lifetime-transfers-and-normal-expenditure-out-of-income-exemption"),
     "ogl3": ("Published source", "The National Archives: Open Government Licence v3.0",
              "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"),
-    "steve_neoi_drawdown": ("Steve's analysis", "Pension drawdown and gifts out of income: neither section 21 nor "
-                            "HMRC's manual at IHTM14250 says whether regular drawdown counts as income, so the "
+    "steve_neoi_drawdown": ("Steve's analysis", "Pension drawdown, tax-free cash and gifts out of income: neither "
+                            "section 21 nor HMRC's manual at IHTM14250 says whether these count as income, so the "
                             "position is unsettled", None),
     "steve_neoi_record": ("Steve's analysis", "The free yearly record: Steve's layout of HMRC form IHT403, page 8, "
                           "with a gift log and a letter of intent added", None),
+    "steve_neoi_example": ("Steve's analysis", "The Mr Miggins example: Steve's arithmetic on the stated assumptions",
+                           None),
 })
 
 NEOI_FAQ = [
@@ -5024,41 +5034,65 @@ NEOI_FAQ = [
      "taking one year with another, not your capital. Third, after the gifts, you still have enough income to keep "
      "your usual standard of living.",
      ["ihta21", "ihtm14244", "ihtm14250", "ihtm14255"]),
-    ("Is there a limit on gifts out of surplus income?",
-     "There is no cash limit. The only limits are the three conditions. If your surplus income really is £100,000 "
-     "a year, you can give away £100,000 a year, provided the gifts are regular, come out of income and leave you "
-     "enough to live on.",
-     ["ihta21"]),
+    ("Do I have to wait seven years?",
+     "No. Gifts that meet the three conditions are exempt as soon as they are made. Most other gifts to people only "
+     "fully drop out of your estate once you have lived seven years after making them, provided you keep no benefit "
+     "from them.",
+     ["ihta21", "ihta3A"]),
+    ("How much can I give my children each year out of surplus income?",
+     "There is no cash limit. The only limits are the three conditions. Most of the everyday gift exemptions do "
+     "have a limit: £3,000 a year, £250 for small gifts, and up to £5,000 for a wedding. If your surplus income "
+     "really is £100,000 a year, you can give away £100,000 a year, provided the gifts are regular, come out of "
+     "income and leave you enough to live on.",
+     ["ihta21", "ihta19", "ihta20", "ihta22"]),
+    ("Can I give away my pension income free of inheritance tax?",
+     "Yes, if it is income. A final salary pension, and annuity income bought with pension money, count as income, "
+     "after income tax. Tax-free cash is usually treated as capital, so do not assume it counts. Regular drawdown "
+     "is not settled: neither the Act nor HMRC's manual says whether it counts, so if you give away drawdown income, "
+     "note how much in your record. HMRC's 2026 technical note says the pension changes do not alter the existing "
+     "position for lifetime gifts.",
+     ["iht403_p8", "ihtm14250", "tn1125", "steve_neoi_drawdown"]),
+    ("How do I prove gifts out of surplus income?",
+     "Keep records made at the time: a yearly record of your income, spending and gifts, a log of each gift, and "
+     "your evidence, such as bank statements. When you die, if a full inheritance tax account is needed, your "
+     "executors use them to fill in page 8 of HMRC form IHT403, which goes with form IHT400. HMRC decide whether the "
+     "gifts qualify.",
+     ["iht403", "iht403_p8", "ihtm14250"]),
     ("Does HMRC have a form for gifts out of surplus income?",
-     "Yes. Your executors claim the exemption after you die, on form IHT403, which goes with form IHT400. Page 8 "
-     "of IHT403 asks for your income and spending for each tax year in which you made gifts: salary, pensions, "
-     "interest (including PEPs and ISAs), investments, rents, annuities (income element) and other income, less "
-     "income tax; then mortgages, insurance, household bills, council tax, travelling costs, entertainment, "
-     "holidays, nursing home fees and other spending. The last line is the surplus or deficit for the year.",
+     "Yes. Page 8 of form IHT403 asks for your income and spending for each tax year in which you made gifts: "
+     "salary, pensions, interest (including PEPs and ISAs), investments, rents, annuities (income element) and "
+     "other income, less income tax; then mortgages, insurance, household bills, council tax, travelling costs, "
+     "entertainment, holidays, nursing home fees and other spending. The last lines are the surplus or deficit for "
+     "the year and the gifts made.",
      ["iht403", "iht403_p8"]),
     ("Do ISA interest and dividends count as income for gifts out of surplus income?",
      "Yes. Page 8 of HMRC form IHT403 lists interest, including PEPs and ISAs, as income, even though ISA income is "
-     "free of income tax. Money you take out of an ISA is a different thing: it is capital, so it does not count.",
+     "free of income tax. Taking your own savings back out of an ISA is different: that is capital, so it does not "
+     "count.",
      ["iht403_p8", "ihtm14250"]),
-    ("Does pension income count?",
-     "A final salary pension, and annuity income bought with pension money, count as income, after income tax. "
-     "Tax-free cash from a pension is capital. Regular drawdown is a grey area: neither the Act nor HMRC's manual "
-     "says whether it counts, so if you give away drawdown income, note how much in your record.",
-     ["iht403_p8", "ihtm14250", "steve_neoi_drawdown"]),
     ("Does income from a purchased life annuity count?",
      "Only the income part. The capital part of each payment from a purchased life annuity is not income for "
      "gifts out of surplus income.",
      ["ihta21_134", "ittoia717", "iht403_p8"]),
     ("What happens to surplus income I do not give away?",
-     "HMRC treat income that is kept, and not spent or given away, as becoming capital after about two years, "
-     "unless there is evidence otherwise. So surplus income saved up for years and then given away in one go may "
-     "not count.",
-     ["ihtm14250"]),
+     "HMRC's starting view is that income kept, and not spent or given away, has become capital after about two "
+     "years, unless there is evidence otherwise. It is a rule of thumb, not the law: in the McDowall case, the "
+     "Special Commissioners accepted that about three years of saved income was still income, although the gifts "
+     "failed for another reason (the attorney who made them had no power to do so).",
+     ["ihtm14250", "ihtm14251"]),
+    ("Can a single gift count?",
+     "A one-off gift on its own is not normal expenditure. But the first gift can count if there is evidence, such "
+     "as a signed letter, that it was meant to be the first of a regular pattern.",
+     ["ihtm14241", "ihtm14244"]),
     ("Do I need a letter of intent?",
-     "It helps. In Bennett v IRC [1995] STC 54, the High Court said a regular pattern of gifts can be shown by a "
-     "commitment made at the start, as well as by the gifts themselves. A short signed letter, saying you intend "
-     "to make regular gifts out of your surplus income, is that commitment. The free record includes one.",
+     "It can help. In Bennett v IRC [1995] STC 54, the High Court said a regular pattern of gifts can be shown by a "
+     "commitment made at the start, as well as by the gifts themselves. A short signed letter, saying you intend to "
+     "make regular gifts out of your surplus income, can be evidence of that commitment. The free record includes one.",
      ["ihtm14244"]),
+    ("We are married. Do we keep one record or two?",
+     "Two. The exemption applies to each person who makes gifts, so keep a separate record for each of you. Where "
+     "income or spending is shared, record each person's share and how you worked it out.",
+     ["ihta21"]),
     ("Is this an HMRC form?",
      "No. It is a free record laid out like page 8 of HMRC form IHT403, with a gift log and a letter of intent "
      "added. Keeping it does not by itself make a gift exempt: your executors make the claim, and HMRC decide. "
@@ -5069,7 +5103,7 @@ NEOI_FAQ = [
 
 def neoi_ld():
     url = NEOI_URL
-    keys = unique([k for _, _, ks in NEOI_FAQ for k in ks])
+    keys = unique([k for _, _, ks in NEOI_FAQ for k in ks] + ["steve_neoi_example", "ihta8D"])
     faq = {
         "@type": "FAQPage",
         "@id": f"{url}#faq",
@@ -5087,14 +5121,14 @@ def neoi_ld():
         "headline": NEOI_TITLE,
         "description": NEOI_DESC,
         "abstract": NEOI_SHORT,
-        "image": f"{SITE}/images/gifts-out-of-surplus-income-yearly-record.jpg",
+        "image": f"{SITE}{NEOI_IMG}",
         "inLanguage": "en-GB",
         "isPartOf": {"@id": f"{SITE}/#website"},
         "author": {"@id": f"{SITE}/#steve-hunt"},
         "publisher": {"@id": f"{SITE}/#steve-hunt"},
         "datePublished": NEOI_PUBLISHED,
-        "dateModified": NEOI_PUBLISHED,
-        "lastReviewed": NEOI_PUBLISHED,
+        "dateModified": NEOI_UPDATED,
+        "lastReviewed": NEOI_UPDATED,
         "reviewedBy": {"@id": f"{SITE}/#steve-hunt"},
         "publishingPrinciples": CORRECTIONS_URL,
         "mainEntity": {"@id": f"{url}#faq"},
@@ -5125,6 +5159,16 @@ def neoi_home_html():
             f"of intent.</p>\n")
 
 
+NEOI_CSS = """
+.dlgrid{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.dlgrid img{width:260px;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+.dlopts{flex:1;min-width:240px}
+.dlopt{margin:0 0 12px}
+.dlopt .sub{display:block;font-size:.9rem;color:var(--muted);margin-top:4px}
+.anchor{font-weight:600;color:var(--navy)}
+"""
+
+
 def neoi_page():
     url = NEOI_URL
     seo_title = "Gifts out of surplus income: free yearly record (IHT403)"
@@ -5135,9 +5179,18 @@ def neoi_page():
               "Annuity income bought with pension money", "The income part of a purchased life annuity",
               "Rent, after costs", "Bank and building society interest", "Dividends",
               "Interest and dividends paid inside an ISA, even though they are tax free"]
-    capital = ["The capital part of a purchased life annuity", "Investment bond withdrawals, such as 5% a year",
-               "Money taken out of an ISA", "Tax-free cash from a pension", "Payments from a lifetime care plan",
-               "Surplus income kept for more than about two years instead of being given away"]
+    capital = ["The capital part of a purchased life annuity",
+               "Investment bond withdrawals, such as 5% a year, even when tax is due on them",
+               "Taking your own savings back out of an ISA, as opposed to recent interest or dividends",
+               "Payments from a lifetime care plan"]
+    grey = ["Pension drawdown: many technical guides treat regular drawdown as income, but neither the Act nor "
+            "HMRC's manual says so.",
+            "Tax-free cash from a pension: usually treated as capital, so do not assume it counts. Views differ, "
+            "and neither the Act nor HMRC's manual says.",
+            "Income rolled up inside accumulation units: there is no clear rule, because the income is never paid "
+            "out to you.",
+            "Surplus income kept for years: HMRC's starting view is that it has become capital after about two "
+            "years, unless there is evidence otherwise."]
     li = lambda xs: "\n".join(f"<li>{esc(x)}</li>" for x in xs)
     return f"""<!doctype html>
 <html lang="en-GB">
@@ -5152,14 +5205,15 @@ def neoi_page():
 <meta property="og:description" content="{esc(NEOI_DESC)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="{SITE}/images/gifts-out-of-surplus-income-yearly-record.jpg">
+<meta property="og:image" content="{SITE}{NEOI_IMG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="The free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403">
 <meta property="article:published_time" content="{NEOI_PUBLISHED}">
+<meta property="article:modified_time" content="{NEOI_UPDATED}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}/images/gifts-out-of-surplus-income-yearly-record.jpg">
-<style>{CSS}{ACC_CSS}</style>
+<meta name="twitter:image" content="{SITE}{NEOI_IMG}">
+<style>{CSS}{ACC_CSS}{NEOI_CSS}</style>
 {ld_script(neoi_ld())}
 </head>
 <body>
@@ -5174,25 +5228,33 @@ def neoi_page():
 <h2>How do I keep a record of gifts out of surplus income?</h2>
 <p>{esc(NEOI_SHORT)}</p>
 <p>{esc(NEOI_LEAD)}</p>
+<p class="anchor">{esc(NEOI_ANCHOR)}</p>
 </section>
 <div class="dl" id="download">
-<p class="dl-h">The free yearly record: no sign-up, nothing to buy</p>
-<p class="dl-b"><a class="btn" href="{NEOI_XLSX}">Download the Excel record</a> &nbsp; <a class="btn" href="{NEOI_PDF}">Download the PDF to print</a></p>
-<p class="note">The Excel record does the sums for you. The PDF is four pages: how to use it, the yearly record, a gift log and a letter of intent. This is not an HMRC form.</p>
+<p class="dl-h">Make life easier for your executors</p>
+<p>{esc(NEOI_HALF)} Keep one simple yearly record of your income, spending and gifts. Free. No sign-up. No email address. Nothing to buy.</p>
+<div class="dlgrid">
+<img src="{NEOI_IMG}" alt="The free yearly record, laid out like page 8 of HMRC form IHT403" width="1200" height="627" loading="lazy">
+<div class="dlopts">
+<p class="dlopt"><a class="btn" href="{NEOI_XLSX}">Download the free Excel record</a><span class="sub">Fill it in on your computer. It does the sums for you.</span></p>
+<p class="dlopt"><a class="btn" href="{NEOI_PDF}">Download the free printable PDF</a><span class="sub">Print it out and fill it in by hand. Four pages.</span></p>
+</div>
+</div>
+<p class="note">This is not an HMRC form. Keeping the record does not by itself make a gift exempt: your executors make the claim, and HMRC decide.</p>
 </div>
 
 <section class="keyfacts" id="key-facts">
 <h2>Key facts: gifts out of surplus income</h2>
 <ul>
 <li><strong>The rule.</strong> Section 21 of the Inheritance Tax Act 1984. The technical name is normal expenditure out of income (NEOI).</li>
-<li><strong>When it works.</strong> Straight away. There is no seven-year wait, as there is for other gifts.</li>
+<li><strong>When it works.</strong> Straight away. Most other gifts to people only fully drop out of your estate after seven years, provided you keep no benefit from them.</li>
 <li><strong>The limit.</strong> No cash limit. The only limits are the three conditions.</li>
-<li><strong>Who claims.</strong> Your executors, after you die, on HMRC form IHT403 with form IHT400.</li>
+<li><strong>Who claims.</strong> Your executors, after you die, on HMRC form IHT403, where a full inheritance tax account (form IHT400) is needed.</li>
 <li><strong>After tax.</strong> Income is counted after income tax. Page 8 of IHT403 takes off the income tax paid before the surplus is worked out.</li>
 <li><strong>ISAs.</strong> Page 8 of IHT403 lists interest, including PEPs and ISAs, as income.</li>
-<li><strong>The two-year rule.</strong> Surplus income kept for more than about two years, instead of being given away, is treated as capital.</li>
+<li><strong>Saved income.</strong> HMRC's starting view is that surplus income kept for more than about two years has become capital, unless there is evidence otherwise.</li>
 </ul>
-{sources_html(["ihta21", "iht403", "iht403_p8", "ihtm14250"])}
+{sources_html(["ihta21", "ihta3A", "iht403", "iht403_p8", "ihtm14250"])}
 </section>
 
 <nav class="toc" aria-label="On this page">
@@ -5202,6 +5264,7 @@ def neoi_page():
 <li><a href="#download">Download the free yearly record</a></li>
 <li><a href="#key-facts">Key facts</a></li>
 <li><a href="#three-conditions">What are the three conditions, in the words of the Act?</a></li>
+<li><a href="#example">What does this look like in real life?</a></li>
 <li><a href="#whats-in-it">What is in the free record?</a></li>
 <li><a href="#how-to-use">How do I use it?</a></li>
 <li><a href="#what-counts">What counts as income, and what does not?</a></li>
@@ -5216,29 +5279,32 @@ def neoi_page():
 <li>"(b) that (taking one year with another) it was made out of his income, and"</li>
 <li>"(c) that, after allowing for all transfers of value forming part of his normal expenditure, the transferor was left with sufficient income to maintain his usual standard of living."</li>
 </ol>
-<p>In plain words: the gifts are regular, they come out of income rather than capital, and you still have enough income left to live as you usually do.</p>
+<p>In plain words: give regularly, give from income, and leave yourself enough to live on.</p>
 {sources_html(["ihta21"])}
+
+<h2 id="example">What does this look like in real life?</h2>
+<p>Mr Miggins is 80 and a widower. His pension pays £100,000 a year after tax, and he spends about £40,000. He gives his daughter Amy £5,000 a month, £60,000 a year, and fills in the yearly record each April. His estate is just over £2 million, where each extra £1 can cost his family 60p in inheritance tax while the residence nil rate band is being tapered away. So while that taper applies, each £60,000 he kept, instead of giving it away, would add about £36,000 to Amy's inheritance tax bill.</p>
+{sources_html(["ihta21", "ihta8D", "steve_neoi_example"])}
 
 <h2 id="whats-in-it">What is in the free record?</h2>
 <ul>
-<li><strong>Yearly record.</strong> The same rows, in the same order, as page 8 of HMRC form IHT403: income before tax, less income tax, then spending, then the surplus or deficit for the year. One column for each tax year. In the Excel record the totals work themselves out.</li>
-<li><strong>Gift log.</strong> One line for every gift: the date, who received it, how much, how it was paid and the evidence. Page 8 of IHT403 has no room for this, so it is added. In the Excel record each gift is added into the right tax year for you.</li>
+<li><strong>Yearly record.</strong> The same rows, in the same order, as page 8 of HMRC form IHT403: income before tax, less income tax, then spending, then the surplus or deficit for the year and the gifts made. One column for each tax year. In the Excel record the totals work themselves out, and a filled-in Mr Miggins column shows you how.</li>
+<li><strong>Gift log.</strong> One line for every gift: the date, who received it, how much, how it was paid and the evidence. Page 8 of IHT403 only has room for a total, so the gift log keeps the details. In the Excel record each gift is added into the right tax year for you.</li>
 <li><strong>Letter of intent.</strong> A one-page letter to sign when you start your gifts, saying you intend to give regularly out of your surplus income.</li>
-<li><strong>How to use it.</strong> The three conditions, five steps and what counts as income, on one page.</li>
+<li><strong>How to use it.</strong> The three conditions, three simple steps and what counts as income, on one page.</li>
 </ul>
 {sources_html(["iht403_p8", "ihtm14244", "steve_neoi_record"])}
 
 <h2 id="how-to-use">How do I use it?</h2>
 <ol>
-<li>Fill in and sign the letter of intent when you start your gifts.</li>
-<li>Each time you make a gift, add a line to the gift log.</li>
-<li>Once a year, after the tax year ends on 5 April, fill in that year's column on the yearly record.</li>
-<li>Keep your evidence: bank statements, pension payslips, dividend slips and tax returns.</li>
-<li>Tell your executors where the record is kept.</li>
+<li><strong>When you start:</strong> sign the letter of intent.</li>
+<li><strong>Each time you give:</strong> add the gift to the gift log and keep the evidence.</li>
+<li><strong>After 5 April each year:</strong> fill in that tax year's column on the yearly record, and make sure your executors know where it is kept.</li>
 </ol>
+<p>Married? Keep a separate record for each of you. If you record a life assurance premium as a gift, count it once only, not again as spending. Special rules apply where life assurance and an annuity are linked.</p>
 
 <h2 id="what-counts">What counts as income, and what does not?</h2>
-<p>HMRC work out income using ordinary accounting rules, not income tax rules, and after income tax. So a payment can be taxed and still be capital, or be tax free and still be income.</p>
+<p>HMRC work out income using ordinary accounting rules, not income tax rules, and after income tax. Tax does not decide it: a payment can be taxed and still be capital, or be tax free and still be income.</p>
 <h3>Counts as income (after income tax)</h3>
 <ul>
 {li(counts)}
@@ -5249,16 +5315,15 @@ def neoi_page():
 </ul>
 <h3>Shades of grey</h3>
 <ul>
-<li>Pension drawdown: neither the Act nor HMRC's manual says whether regular drawdown counts as income.</li>
-<li>Income rolled up inside accumulation units: most practitioners treat it as capital.</li>
+{li(grey)}
 </ul>
-{sources_html(["ihtm14250", "iht403_p8", "ihta21_134", "ittoia717", "steve_neoi_drawdown"])}
+{sources_html(["ihtm14250", "ihtm14251", "iht403_p8", "ihta21_134", "ittoia717", "tn1125", "steve_neoi_drawdown"])}
 
 <h2 id="faq">Questions and answers</h2>
 {faq_html}
 </article>
 {author_box()}
-<p class="disclaimer">This page and the free record are education only. They are not advice, not a personal recommendation, and not an invitation to do business. They describe the law and HMRC's published position as at {NEOI_READ}, which can change. Nothing here takes account of your circumstances. The yearly record is laid out like page 8 of HMRC form IHT403 (version 06/26) and is not an HMRC form. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+<p class="disclaimer">This page and the free record are education only. They are not advice, not a personal recommendation, and not an invitation to do business. They describe the law and HMRC's published position as at {NEOI_READ}, which can change. Nothing here takes account of your circumstances. Contains public sector information licensed under the Open Government Licence v3.0.</p>
 </main>
 {footer_html()}
 </body>
@@ -5271,6 +5336,13 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NEOI_PUBLISHED)),
     (NEOI_SLUG, [
         "Published: a free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form "
         "IHT403, in Excel and as a PDF to print, with a gift log and a letter of intent.",
+        "Changed the same day, after review: the gifts made row on page 8 of IHT403 is now part of the yearly "
+        "record; the two-year point is described as HMRC's starting view, not a fixed rule; tax-free cash from a "
+        "pension moved to the grey areas; a filled-in example, a worked example and five more questions were "
+        "added; the letter of intent is described as evidence of a commitment.",
+        "Corrected the same day: the McDowall case is now described accurately. The Special Commissioners accepted "
+        "that about three years of saved income was still income, but the gifts failed because the attorney had no "
+        "power to make them. The page had said the gifts were allowed.",
     ]),
 ]))
 TODAY = max(TODAY, date.fromisoformat(NEOI_PUBLISHED))
