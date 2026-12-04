@@ -5087,6 +5087,7 @@ def neoi_ld():
         "headline": NEOI_TITLE,
         "description": NEOI_DESC,
         "abstract": NEOI_SHORT,
+        "image": f"{SITE}/images/gifts-out-of-surplus-income-yearly-record.jpg",
         "inLanguage": "en-GB",
         "isPartOf": {"@id": f"{SITE}/#website"},
         "author": {"@id": f"{SITE}/#steve-hunt"},
@@ -5151,8 +5152,13 @@ def neoi_page():
 <meta property="og:description" content="{esc(NEOI_DESC)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{SITE}/images/gifts-out-of-surplus-income-yearly-record.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="The free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403">
 <meta property="article:published_time" content="{NEOI_PUBLISHED}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}/images/gifts-out-of-surplus-income-yearly-record.jpg">
 <style>{CSS}{ACC_CSS}</style>
 {ld_script(neoi_ld())}
 </head>
