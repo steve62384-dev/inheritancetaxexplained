@@ -3730,6 +3730,7 @@ def home_page():
 <p><a href="{PLAYLIST}" target="_blank" rel="noopener">The series playlist on YouTube</a> &middot; <a href="{LINKEDIN}" target="_blank" rel="noopener">Steve's LinkedIn articles</a></p>
 {guides_only_html}
 {accountants_home_html()}
+{neoi_home_html()}
 {author_box()}
 <p class="disclaimer">Everything on this site is education only. It is not advice, not a personal recommendation, and not an invitation to do business. Tax rules change, and nothing here takes account of your circumstances.</p>
 </main>
@@ -3753,6 +3754,7 @@ def corrections_page():
     titles.update({g["slug"]: g["short_title"] for g in GUIDES})
     titles[ACC_SLUG] = ACC_SHORT_TITLE
     titles[TOOL_SLUG] = TOOL_SHORT_TITLE
+    titles[NEOI_SLUG] = NEOI_SHORT_TITLE
     if INCLUDE_EVIDENCE:
         titles[EVIDENCE_SLUG] = "Nominees' annuity quotations"
     for when, intro, groups in CORRECTIONS_LOG:
@@ -4974,11 +4976,307 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(TOOL_UPDATED)),
 ]))
 
 
+# ---------------------------------------------------------------------------
+# Gifts out of surplus income: free yearly record (published 4 December 2026)
+# ---------------------------------------------------------------------------
+NEOI_SLUG = "gifts-out-of-surplus-income/yearly-record"
+NEOI_PATH = f"/{NEOI_SLUG}/"
+NEOI_URL = f"{SITE}{NEOI_PATH}"
+NEOI_PUBLISHED = os.environ.get("NEOI_PUBLISHED", "2026-12-04")
+NEOI_READ = "4 December 2026"
+NEOI_XLSX_NAME = "gifts-out-of-surplus-income-yearly-record.xlsx"
+NEOI_PDF_NAME = "gifts-out-of-surplus-income-yearly-record.pdf"
+NEOI_XLSX = f"/downloads/{NEOI_XLSX_NAME}"
+NEOI_PDF = f"/downloads/{NEOI_PDF_NAME}"
+NEOI_TITLE = "Gifts out of surplus income: a free yearly record, laid out like HMRC form IHT403"
+NEOI_SHORT_TITLE = "Gifts out of surplus income: free yearly record"
+NEOI_DESC = ("Free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403. "
+             "Excel and PDF, with the three conditions.")
+NEOI_SHORT = ("Keep a yearly record, made at the time, of your income, your spending and your gifts. When you die, "
+              "your executors claim the exemption for gifts out of surplus income on HMRC form IHT403, and page 8 "
+              "of that form asks for your income and spending for each year you made gifts. The free record here "
+              "uses the same headings, in the same order, so your executors can copy the figures straight across.")
+NEOI_LEAD = ("Regular gifts out of surplus income are free of inheritance tax straight away, with no seven-year "
+             "wait, if three conditions are met. The rule is in section 21 of the Inheritance Tax Act 1984, and "
+             "its technical name is normal expenditure out of income, or NEOI.")
+
+SOURCES.update({
+    "iht403_p8": ("HMRC", "HMRC form IHT403 (version 06/26), page 8: gifts made as part of normal expenditure out of "
+                          "income", "https://assets.publishing.service.gov.uk/media/6a38f59a00ff27f06e3efb7e/IHT403-06-26.pdf"),
+    "ogl3": ("Published source", "The National Archives: Open Government Licence v3.0",
+             "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"),
+    "steve_neoi_drawdown": ("Steve's analysis", "Pension drawdown and gifts out of income: neither section 21 nor "
+                            "HMRC's manual at IHTM14250 says whether regular drawdown counts as income, so the "
+                            "position is unsettled", None),
+    "steve_neoi_record": ("Steve's analysis", "The free yearly record: Steve's layout of HMRC form IHT403, page 8, "
+                          "with a gift log and a letter of intent added", None),
+})
+
+NEOI_FAQ = [
+    ("What are gifts out of surplus income?",
+     "Gifts you make regularly out of income you do not need, such as part of a pension, after paying for your "
+     "usual way of life. They are free of inheritance tax straight away, with no seven-year wait, if the three "
+     "conditions in section 21 of the Inheritance Tax Act 1984 are met. The technical name is normal expenditure "
+     "out of income, or NEOI.",
+     ["ihta21"]),
+    ("What are the three conditions?",
+     "First, the gifts are part of your normal spending, a regular pattern. Second, they come out of your income, "
+     "taking one year with another, not your capital. Third, after the gifts, you still have enough income to keep "
+     "your usual standard of living.",
+     ["ihta21", "ihtm14244", "ihtm14250", "ihtm14255"]),
+    ("Is there a limit on gifts out of surplus income?",
+     "There is no cash limit. The only limits are the three conditions. If your surplus income really is £100,000 "
+     "a year, you can give away £100,000 a year, provided the gifts are regular, come out of income and leave you "
+     "enough to live on.",
+     ["ihta21"]),
+    ("Does HMRC have a form for gifts out of surplus income?",
+     "Yes. Your executors claim the exemption after you die, on form IHT403, which goes with form IHT400. Page 8 "
+     "of IHT403 asks for your income and spending for each tax year in which you made gifts: salary, pensions, "
+     "interest (including PEPs and ISAs), investments, rents, annuities (income element) and other income, less "
+     "income tax; then mortgages, insurance, household bills, council tax, travelling costs, entertainment, "
+     "holidays, nursing home fees and other spending. The last line is the surplus or deficit for the year.",
+     ["iht403", "iht403_p8"]),
+    ("Do ISA interest and dividends count as income for gifts out of surplus income?",
+     "Yes. Page 8 of HMRC form IHT403 lists interest, including PEPs and ISAs, as income, even though ISA income is "
+     "free of income tax. Money you take out of an ISA is a different thing: it is capital, so it does not count.",
+     ["iht403_p8", "ihtm14250"]),
+    ("Does pension income count?",
+     "A final salary pension, and annuity income bought with pension money, count as income, after income tax. "
+     "Tax-free cash from a pension is capital. Regular drawdown is a grey area: neither the Act nor HMRC's manual "
+     "says whether it counts, so if you give away drawdown income, note how much in your record.",
+     ["iht403_p8", "ihtm14250", "steve_neoi_drawdown"]),
+    ("Does income from a purchased life annuity count?",
+     "Only the income part. The capital part of each payment from a purchased life annuity is not income for "
+     "gifts out of surplus income.",
+     ["ihta21_134", "ittoia717", "iht403_p8"]),
+    ("What happens to surplus income I do not give away?",
+     "HMRC treat income that is kept, and not spent or given away, as becoming capital after about two years, "
+     "unless there is evidence otherwise. So surplus income saved up for years and then given away in one go may "
+     "not count.",
+     ["ihtm14250"]),
+    ("Do I need a letter of intent?",
+     "It helps. In Bennett v IRC [1995] STC 54, the High Court said a regular pattern of gifts can be shown by a "
+     "commitment made at the start, as well as by the gifts themselves. A short signed letter, saying you intend "
+     "to make regular gifts out of your surplus income, is that commitment. The free record includes one.",
+     ["ihtm14244"]),
+    ("Is this an HMRC form?",
+     "No. It is a free record laid out like page 8 of HMRC form IHT403, with a gift log and a letter of intent "
+     "added. Keeping it does not by itself make a gift exempt: your executors make the claim, and HMRC decide. "
+     "It contains public sector information licensed under the Open Government Licence v3.0.",
+     ["iht403_p8", "ogl3", "steve_neoi_record"]),
+]
+
+
+def neoi_ld():
+    url = NEOI_URL
+    keys = unique([k for _, _, ks in NEOI_FAQ for k in ks])
+    faq = {
+        "@type": "FAQPage",
+        "@id": f"{url}#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a, "citation": [source_ld(k) for k in unique(ks)]}}
+            for q, a, ks in NEOI_FAQ
+        ],
+    }
+    page = {
+        "@type": ["WebPage", "LearningResource", "Article"],
+        "@id": url,
+        "url": url,
+        "name": NEOI_TITLE,
+        "headline": NEOI_TITLE,
+        "description": NEOI_DESC,
+        "abstract": NEOI_SHORT,
+        "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"},
+        "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": NEOI_PUBLISHED,
+        "dateModified": NEOI_PUBLISHED,
+        "lastReviewed": NEOI_PUBLISHED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"},
+        "publishingPrinciples": CORRECTIONS_URL,
+        "mainEntity": {"@id": f"{url}#faq"},
+        "learningResourceType": ["Template", "Worksheet"],
+        "isAccessibleForFree": True,
+        "audience": {"@type": "Audience", "audienceType": "UK individuals making regular gifts, their families and executors"},
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Inheritance tax", "Gifts out of surplus income", "Normal expenditure out of income",
+                   "HMRC form IHT403")],
+        "keywords": "gifts out of surplus income, gifts from surplus income, normal expenditure out of income, NEOI, "
+                    "IHT403, record keeping, inheritance tax, section 21",
+        "encoding": [
+            {"@type": "MediaObject", "contentUrl": f"{SITE}{NEOI_XLSX}",
+             "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+             "name": "Gifts out of surplus income: yearly record (Excel)"},
+            {"@type": "MediaObject", "contentUrl": f"{SITE}{NEOI_PDF}", "encodingFormat": "application/pdf",
+             "name": "Gifts out of surplus income: yearly record (PDF to print)"},
+        ],
+        "citation": [source_ld(k) for k in keys],
+    }
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faq]}
+
+
+def neoi_home_html():
+    return (f'<h2 id="free-downloads" style="border:0;margin-top:1.6em">Free downloads</h2>\n'
+            f'<p><a href="{NEOI_PATH}">{esc(NEOI_TITLE)}</a>: a yearly record of income, spending and gifts for the '
+            f"exemption for gifts out of surplus income, in Excel and as a PDF to print, with a gift log and a letter "
+            f"of intent.</p>\n")
+
+
+def neoi_page():
+    url = NEOI_URL
+    seo_title = "Gifts out of surplus income: free yearly record (IHT403)"
+    assert len(seo_title) <= 60 and len(NEOI_DESC) <= 155, (len(seo_title), len(NEOI_DESC))
+    published = nice_date(date.fromisoformat(NEOI_PUBLISHED))
+    faq_html = "\n".join(f"<h3>{esc(q)}</h3>\n<p>{esc(a_)}</p>\n{sources_html(ks)}" for q, a_, ks in NEOI_FAQ)
+    counts = ["Salary and earnings", "A final salary (defined benefit) pension",
+              "Annuity income bought with pension money", "The income part of a purchased life annuity",
+              "Rent, after costs", "Bank and building society interest", "Dividends",
+              "Interest and dividends paid inside an ISA, even though they are tax free"]
+    capital = ["The capital part of a purchased life annuity", "Investment bond withdrawals, such as 5% a year",
+               "Money taken out of an ISA", "Tax-free cash from a pension", "Payments from a lifetime care plan",
+               "Surplus income kept for more than about two years instead of being given away"]
+    li = lambda xs: "\n".join(f"<li>{esc(x)}</li>" for x in xs)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(seo_title)}</title>
+<meta name="description" content="{esc(NEOI_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(NEOI_TITLE)}">
+<meta property="og:description" content="{esc(NEOI_DESC)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="{NEOI_PUBLISHED}">
+<meta name="twitter:card" content="summary">
+<style>{CSS}{ACC_CSS}</style>
+{ld_script(neoi_ld())}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">Gifts out of surplus income &middot; Free download</p>
+<h1>{esc(NEOI_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a> &middot; Published {published} &middot; The law on this page was read at source on {NEOI_READ}</p>
+
+<section class="answer" id="short-answer">
+<h2>How do I keep a record of gifts out of surplus income?</h2>
+<p>{esc(NEOI_SHORT)}</p>
+<p>{esc(NEOI_LEAD)}</p>
+</section>
+<div class="dl" id="download">
+<p class="dl-h">The free yearly record: no sign-up, nothing to buy</p>
+<p class="dl-b"><a class="btn" href="{NEOI_XLSX}">Download the Excel record</a> &nbsp; <a class="btn" href="{NEOI_PDF}">Download the PDF to print</a></p>
+<p class="note">The Excel record does the sums for you. The PDF is four pages: how to use it, the yearly record, a gift log and a letter of intent. This is not an HMRC form.</p>
+</div>
+
+<section class="keyfacts" id="key-facts">
+<h2>Key facts: gifts out of surplus income</h2>
+<ul>
+<li><strong>The rule.</strong> Section 21 of the Inheritance Tax Act 1984. The technical name is normal expenditure out of income (NEOI).</li>
+<li><strong>When it works.</strong> Straight away. There is no seven-year wait, as there is for other gifts.</li>
+<li><strong>The limit.</strong> No cash limit. The only limits are the three conditions.</li>
+<li><strong>Who claims.</strong> Your executors, after you die, on HMRC form IHT403 with form IHT400.</li>
+<li><strong>After tax.</strong> Income is counted after income tax. Page 8 of IHT403 takes off the income tax paid before the surplus is worked out.</li>
+<li><strong>ISAs.</strong> Page 8 of IHT403 lists interest, including PEPs and ISAs, as income.</li>
+<li><strong>The two-year rule.</strong> Surplus income kept for more than about two years, instead of being given away, is treated as capital.</li>
+</ul>
+{sources_html(["ihta21", "iht403", "iht403_p8", "ihtm14250"])}
+</section>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#short-answer">How do I keep a record of gifts out of surplus income?</a></li>
+<li><a href="#download">Download the free yearly record</a></li>
+<li><a href="#key-facts">Key facts</a></li>
+<li><a href="#three-conditions">What are the three conditions, in the words of the Act?</a></li>
+<li><a href="#whats-in-it">What is in the free record?</a></li>
+<li><a href="#how-to-use">How do I use it?</a></li>
+<li><a href="#what-counts">What counts as income, and what does not?</a></li>
+<li><a href="#faq">Questions and answers</a></li>
+</ol>
+</nav>
+
+<h2 id="three-conditions">What are the three conditions, in the words of the Act?</h2>
+<p>Section 21(1) of the Inheritance Tax Act 1984 says: "A transfer of value is an exempt transfer if, or to the extent that, it is shown"</p>
+<ol>
+<li>"(a) that it was made as part of the normal expenditure of the transferor, and"</li>
+<li>"(b) that (taking one year with another) it was made out of his income, and"</li>
+<li>"(c) that, after allowing for all transfers of value forming part of his normal expenditure, the transferor was left with sufficient income to maintain his usual standard of living."</li>
+</ol>
+<p>In plain words: the gifts are regular, they come out of income rather than capital, and you still have enough income left to live as you usually do.</p>
+{sources_html(["ihta21"])}
+
+<h2 id="whats-in-it">What is in the free record?</h2>
+<ul>
+<li><strong>Yearly record.</strong> The same rows, in the same order, as page 8 of HMRC form IHT403: income before tax, less income tax, then spending, then the surplus or deficit for the year. One column for each tax year. In the Excel record the totals work themselves out.</li>
+<li><strong>Gift log.</strong> One line for every gift: the date, who received it, how much, how it was paid and the evidence. Page 8 of IHT403 has no room for this, so it is added. In the Excel record each gift is added into the right tax year for you.</li>
+<li><strong>Letter of intent.</strong> A one-page letter to sign when you start your gifts, saying you intend to give regularly out of your surplus income.</li>
+<li><strong>How to use it.</strong> The three conditions, five steps and what counts as income, on one page.</li>
+</ul>
+{sources_html(["iht403_p8", "ihtm14244", "steve_neoi_record"])}
+
+<h2 id="how-to-use">How do I use it?</h2>
+<ol>
+<li>Fill in and sign the letter of intent when you start your gifts.</li>
+<li>Each time you make a gift, add a line to the gift log.</li>
+<li>Once a year, after the tax year ends on 5 April, fill in that year's column on the yearly record.</li>
+<li>Keep your evidence: bank statements, pension payslips, dividend slips and tax returns.</li>
+<li>Tell your executors where the record is kept.</li>
+</ol>
+
+<h2 id="what-counts">What counts as income, and what does not?</h2>
+<p>HMRC work out income using ordinary accounting rules, not income tax rules, and after income tax. So a payment can be taxed and still be capital, or be tax free and still be income.</p>
+<h3>Counts as income (after income tax)</h3>
+<ul>
+{li(counts)}
+</ul>
+<h3>Does not count (capital)</h3>
+<ul>
+{li(capital)}
+</ul>
+<h3>Shades of grey</h3>
+<ul>
+<li>Pension drawdown: neither the Act nor HMRC's manual says whether regular drawdown counts as income.</li>
+<li>Income rolled up inside accumulation units: most practitioners treat it as capital.</li>
+</ul>
+{sources_html(["ihtm14250", "iht403_p8", "ihta21_134", "ittoia717", "steve_neoi_drawdown"])}
+
+<h2 id="faq">Questions and answers</h2>
+{faq_html}
+</article>
+{author_box()}
+<p class="disclaimer">This page and the free record are education only. They are not advice, not a personal recommendation, and not an invitation to do business. They describe the law and HMRC's published position as at {NEOI_READ}, which can change. Nothing here takes account of your circumstances. The yearly record is laid out like page 8 of HMRC form IHT403 (version 06/26) and is not an HMRC form. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NEOI_PUBLISHED)),
+                           "A new page and two free downloads were published. No answers changed.", [
+    (NEOI_SLUG, [
+        "Published: a free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form "
+        "IHT403, in Excel and as a PDF to print, with a gift log and a letter of intent.",
+    ]),
+]))
+TODAY = max(TODAY, date.fromisoformat(NEOI_PUBLISHED))
+
+
+
 def sitemap():
     urls = ([(SITE + "/", TODAY.isoformat())]
             + [(f"{SITE}/{v['slug']}/", v["modified"]) for v in VIDEOS]
             + [(f"{SITE}/{g['slug']}/", g["modified"]) for g in GUIDES]
             + [(ACC_URL, ACC_PUBLISHED), (TOOL_URL, TOOL_UPDATED)]
+            + [(NEOI_URL, NEOI_PUBLISHED)]
             + [(ABOUT_URL, TODAY.isoformat())]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())])
@@ -5019,6 +5317,8 @@ def llms_txt():
     lines += ["", "## For accountants", "",
               f"- [{ACC_TITLE}]({ACC_URL}): {ACC_SHORT}",
               f"- [{TOOL_TITLE}]({TOOL_URL}): {TOOL_SHORT}"]
+    lines += ["", "## Free downloads", "",
+              f"- [{NEOI_TITLE}]({NEOI_URL}): {NEOI_SHORT}"]
     lines += [
         "",
         "## Sources and corrections",
@@ -5071,6 +5371,7 @@ def main():
     write(f"{ABOUT_SLUG}/index.html", about_page())
     write(f"{ACC_SLUG}/index.html", accountants_page())
     write(f"{TOOL_SLUG}/index.html", tool_box_page())
+    write(f"{NEOI_SLUG}/index.html", neoi_page())
     if INCLUDE_EVIDENCE:
         write(f"{EVIDENCE_SLUG}/index.html", evidence_page())
     write("404.html", not_found_page())
@@ -5084,7 +5385,7 @@ def main():
     os.makedirs(os.path.join(OUT, "downloads"), exist_ok=True)
     for fn in os.listdir(os.path.join(HERE, "static", "downloads")):
         shutil.copy(os.path.join(HERE, "static", "downloads", fn), os.path.join(OUT, "downloads", fn))
-    for _fn in (ACC_PDF_WORDS_NAME,):
+    for _fn in (ACC_PDF_WORDS_NAME, NEOI_XLSX_NAME, NEOI_PDF_NAME):
         assert os.path.exists(os.path.join(OUT, "downloads", _fn)), "factsheet PDF missing: " + _fn
     # sanity checks
     for root, _, files in os.walk(OUT):
