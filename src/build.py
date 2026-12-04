@@ -3755,6 +3755,7 @@ def corrections_page():
     titles[ACC_SLUG] = ACC_SHORT_TITLE
     titles[TOOL_SLUG] = TOOL_SHORT_TITLE
     titles[NEOI_SLUG] = NEOI_SHORT_TITLE
+    titles[NEOIA_SLUG] = NEOIA_SHORT_TITLE
     if INCLUDE_EVIDENCE:
         titles[EVIDENCE_SLUG] = "Nominees' annuity quotations"
     for when, intro, groups in CORRECTIONS_LOG:
@@ -5156,7 +5157,8 @@ def neoi_home_html():
     return (f'<h2 id="free-downloads" style="border:0;margin-top:1.6em">Free downloads</h2>\n'
             f'<p><a href="{NEOI_PATH}">{esc(NEOI_TITLE)}</a>: a yearly record of income, spending and gifts for the '
             f"exemption for gifts out of surplus income, in Excel and as a PDF to print, with a gift log and a letter "
-            f"of intent.</p>\n")
+            f"of intent.</p>\n"
+            f'<p><a href="{NEOIA_PATH}">{esc(NEOIA_TITLE)}</a>: the article on gifts out of surplus income, including gifts into trusts and life assurance premiums.</p>\n')
 
 
 NEOI_CSS = """
@@ -5242,6 +5244,7 @@ def neoi_page():
 </div>
 <p class="note">This is not an HMRC form. Keeping the record does not by itself make a gift exempt: your executors make the claim, and HMRC decide.</p>
 </div>
+<p>Read the full article: <a href="{NEOIA_PATH}">{esc(NEOIA_TITLE)}</a></p>
 
 <section class="keyfacts" id="key-facts">
 <h2>Key facts: gifts out of surplus income</h2>
@@ -5348,13 +5351,207 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NEOI_PUBLISHED)),
 TODAY = max(TODAY, date.fromisoformat(NEOI_PUBLISHED))
 
 
+# Gifts out of surplus income: the article (published on the website first, then LinkedIn)
+NEOIA_SLUG = "gifts-out-of-surplus-income"
+NEOIA_PATH = f"/{NEOIA_SLUG}/"
+NEOIA_URL = f"{SITE}{NEOIA_PATH}"
+NEOIA_PUBLISHED = "2026-12-04"
+NEOIA_TITLE = "Can I give away my surplus income free of inheritance tax?"
+NEOIA_SHORT_TITLE = "Gifts out of surplus income: the article"
+NEOIA_DESC = ("Regular gifts out of surplus income can be free of inheritance tax straight away, with no "
+              "seven-year wait and no cash limit. The rules, trusts and premiums.")
+NEOIA_H2 = {"The one word HMRC fear", "What else are gifts out of surplus income called?",
+            "How do I prove gifts out of surplus income (IHT403)?",
+            "What are the three conditions for gifts out of surplus income?",
+            "How much can I give my children each year?", "Do I have to survive seven years?",
+            "What counts as income for gifts out of surplus income?", "Can I give away my pension income?",
+            "What are the common mistakes with gifts out of surplus income?", "A worked example: Mr Miggins",
+            "Can gifts out of surplus income pay life assurance premiums?",
+            "Can gifts out of surplus income go into a trust?", "Technical notes"}
+NEOIA_H3 = {"Black and white: counts as income (after income tax)", "Black and white: does not count (capital)",
+            "Shades of grey"}
+NEOIA_STRONG = ["give regularly, give from income, and leave yourself enough to live on",
+                "Then write it down, every year", "You know where the money came from. Will your executors?",
+                "Making the gifts is only half the job. Leaving your family the evidence is the other half."]
+
+
+NEOIA_FAQ_OVERRIDE = {
+    "What else are gifts out of surplus income called?":
+        "Gifts out of surplus income, gifts of spare or excess income, regular gifts out of income and gifting "
+        "pension income all describe the same exemption: normal expenditure out of income, or NEOI, in section 21 "
+        "of the Inheritance Tax Act 1984.",
+    "What are the three conditions for gifts out of surplus income?":
+        "Section 21(1) of the Inheritance Tax Act 1984 sets three conditions: the gifts are part of your normal "
+        "expenditure, such as a regular pattern; they come out of income, not capital, taking one year with "
+        "another; and after them you still have enough income to keep your usual standard of living.",
+    "What counts as income for gifts out of surplus income?":
+        "HMRC work out income using ordinary accounting rules, not income tax rules, and after income tax. Salary, "
+        "pensions, annuity income, rent, interest and dividends count, including ISA interest and dividends. "
+        "Investment bond withdrawals, such as 5% a year, and the capital part of a purchased life annuity are "
+        "usually capital. Pension drawdown and tax-free cash are grey areas.",
+}
+
+
+def _neoia_inline(t, strong=True):
+    t = esc(t)
+    t = re.sub(r'(https?://[^\s<]+?)([.,;:)]?)(?=\s|$)',
+               lambda m: f'<a href="{m.group(1)}">{m.group(1)}</a>{m.group(2)}', t)
+    if strong:
+        for b in NEOIA_STRONG:
+            if esc(b) in t:
+                t = t.replace(esc(b), f"<strong>{esc(b)}</strong>", 1)
+    return t
+
+
+def neoia_parse():
+    """Read the article text (data/neoi_article.md) and return (blocks, faq).
+    blocks: list of (kind, text or list); faq: list of (question, first answer paragraph)."""
+    raw = open(os.path.join(HERE, "data", "neoi_article.md"), encoding="utf-8").read()
+    parts = [b.strip() for b in raw.split("\n\n") if b.strip()]
+    assert parts[0] == NEOIA_TITLE, parts[0]
+    blocks, faq, notes, current_q = [], [], False, None
+    for b in parts[1:]:
+        if b.startswith("By Steve Hunt"):
+            continue
+        if b in NEOIA_H2:
+            blocks.append(("h2", b)); notes = (b == "Technical notes")
+            current_q = b if b.endswith("?") else None
+            continue
+        if b in NEOIA_H3:
+            blocks.append(("h3", b)); continue
+        lines = b.split("\n")
+        if notes:
+            blocks.extend(("note", l) for l in lines); continue
+        if len(lines) > 1 and all(re.match(r"^\d+\. ", l) for l in lines):
+            blocks.append(("ol", [re.sub(r"^\d+\. ", "", l) for l in lines]))
+        elif len(lines) > 1:
+            blocks.append(("ul", lines))
+        else:
+            blocks.append(("p", b))
+            if current_q:
+                faq.append((current_q, b)); current_q = None
+    return blocks, faq
+
+
+def neoia_ld(faq, short):
+    url = NEOIA_URL
+    page = {
+        "@type": ["WebPage", "Article"],
+        "@id": url, "url": url, "name": NEOIA_TITLE, "headline": NEOIA_TITLE,
+        "description": NEOIA_DESC, "abstract": short,
+        "image": f"{SITE}{NEOI_IMG}?v=3", "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": NEOIA_PUBLISHED, "dateModified": NEOIA_PUBLISHED, "lastReviewed": NEOIA_PUBLISHED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Inheritance tax", "Gifts out of surplus income", "Normal expenditure out of income",
+                   "Trusts", "Whole of life assurance")],
+        "keywords": "gifts out of surplus income, surplus income, normal expenditure out of income, NEOI, "
+                    "inheritance tax, section 21, IHT403, trusts, life assurance premiums",
+        "citation": [source_ld(k) for k in ("ihta21", "ihta3A", "iht403", "iht403_p8", "ihtm14250",
+                                            "ihtm14251", "ihtm14244", "tn1125", "ihta8D")],
+        "relatedLink": [NEOI_URL],
+    }
+    faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
+             "mainEntity": [{"@type": "Question", "name": q,
+                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+
+
+def neoia_page():
+    blocks, faq = neoia_parse()
+    first_p = [t for k, t in blocks if k == "p"][0]
+    faq = [(NEOIA_TITLE, first_p)] + [(q, NEOIA_FAQ_OVERRIDE.get(q, a)) for q, a in faq]
+    seo_title = "Gifts out of surplus income and inheritance tax"
+    assert len(seo_title) <= 60 and len(NEOIA_DESC) <= 160, (len(seo_title), len(NEOIA_DESC))
+    published = nice_date(date.fromisoformat(NEOIA_PUBLISHED))
+    out, toc, seen_first = [], [], False
+    for k, t in blocks:
+        if k == "h2":
+            hid = slugify(t)
+            toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
+            out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
+        elif k == "h3":
+            out.append(f"<h3>{esc(t)}</h3>")
+        elif k == "ol":
+            out.append("<ol>" + "".join(f"<li>{_neoia_inline(x)}</li>" for x in t) + "</ol>")
+        elif k == "ul":
+            out.append("<ul>" + "".join(f"<li>{_neoia_inline(x)}</li>" for x in t) + "</ul>")
+        elif k == "note":
+            out.append(f'<p class="note">{_neoia_inline(t, strong=False)}</p>')
+        else:
+            if t.startswith("https://inheritancetaxexplained.co.uk/gifts-out-of-surplus-income/yearly-record/"):
+                out.append(f'<p><a class="btn" href="{NEOI_PATH}">Download the free yearly record (Excel or PDF)</a></p>')
+                continue
+            if not seen_first:
+                seen_first = True
+                out.append(f'<section class="answer" id="short-answer"><p>{_neoia_inline(t)}</p></section>')
+                out.append('@@TOC@@')
+                continue
+            out.append(f"<p>{_neoia_inline(t)}</p>")
+    toc_html = "\n".join(toc)
+    toc_block = f'<nav class="toc" aria-label="On this page">\n<p>On this page</p>\n<ol>\n{toc_html}\n</ol>\n</nav>'
+    body = "\n".join(toc_block if x == "@@TOC@@" else x for x in out)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(seo_title)}</title>
+<meta name="description" content="{esc(NEOIA_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{NEOIA_URL}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(NEOIA_TITLE)}">
+<meta property="og:description" content="{esc(NEOIA_DESC)}">
+<meta property="og:url" content="{NEOIA_URL}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{SITE}{NEOI_IMG}?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="The free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403">
+<meta property="article:published_time" content="{NEOIA_PUBLISHED}">
+<meta property="article:modified_time" content="{NEOIA_PUBLISHED}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{NEOI_IMG}?v=3">
+<style>{CSS}{ACC_CSS}{NEOI_CSS}</style>
+{ld_script(neoia_ld(faq, first_p))}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">Gifts out of surplus income &middot; Article</p>
+<h1>{esc(NEOIA_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {NEOI_READ} (England and Wales)</p>
+{body}
+</article>
+{author_box()}
+<p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This article describes the law and HMRC's published position as at {NEOI_READ}, which can change. Mr Miggins is a made-up example, and the whole of life figures are an indicative quote for one made-up person, not a quote for anyone else. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NEOIA_PUBLISHED)),
+                           "A new article page was published. No answers changed.", [
+    (NEOIA_SLUG, [
+        "Published: Can I give away my surplus income free of inheritance tax? The article covers the three "
+        "conditions, what counts as income, gifts into trusts and life assurance premiums, with technical notes.",
+    ]),
+]))
+
+
 
 def sitemap():
     urls = ([(SITE + "/", TODAY.isoformat())]
             + [(f"{SITE}/{v['slug']}/", v["modified"]) for v in VIDEOS]
             + [(f"{SITE}/{g['slug']}/", g["modified"]) for g in GUIDES]
             + [(ACC_URL, ACC_PUBLISHED), (TOOL_URL, TOOL_UPDATED)]
-            + [(NEOI_URL, NEOI_PUBLISHED)]
+            + [(NEOIA_URL, NEOIA_PUBLISHED), (NEOI_URL, NEOI_PUBLISHED)]
             + [(ABOUT_URL, TODAY.isoformat())]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())])
@@ -5397,6 +5594,8 @@ def llms_txt():
               f"- [{TOOL_TITLE}]({TOOL_URL}): {TOOL_SHORT}"]
     lines += ["", "## Free downloads", "",
               f"- [{NEOI_TITLE}]({NEOI_URL}): {NEOI_SHORT}"]
+    lines += ["", "## Articles", "",
+              f"- [{NEOIA_TITLE}]({NEOIA_URL}): {NEOIA_DESC}"]
     lines += [
         "",
         "## Sources and corrections",
@@ -5450,6 +5649,7 @@ def main():
     write(f"{ACC_SLUG}/index.html", accountants_page())
     write(f"{TOOL_SLUG}/index.html", tool_box_page())
     write(f"{NEOI_SLUG}/index.html", neoi_page())
+    write(f"{NEOIA_SLUG}/index.html", neoia_page())
     if INCLUDE_EVIDENCE:
         write(f"{EVIDENCE_SLUG}/index.html", evidence_page())
     write("404.html", not_found_page())
