@@ -449,6 +449,9 @@ SOURCES.update({
                 "chapter 3", "https://www.cambridge.org/core/books/dealing-in-uncertainty/"
                 "shifting-boundaries-between-insurance-and-finance/358F5532AC6BB53FD7995A951D891746"),
     # Steve
+    # Added 5 December 2026 so the source rebuilds the live whole of life guide (question 10, 8 October 2026).
+    "steve_protect_article": ("Steve's analysis", "Protect Your Pension From Inheritance Tax After April 2027 (LinkedIn article, 7 October 2026)",
+                              "https://www.linkedin.com/pulse/protect-your-pension-from-inheritance-tax-after-april-steve-hunt-y1tce/"),
     "steve_cert": ("Steve's analysis", "There are two certainties in life (LinkedIn article)",
                    ARTICLES["certainties"][1]),
     "steve_cert_exp": ("Steve's experience", "There are two certainties in life (LinkedIn article)",

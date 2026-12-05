@@ -591,7 +591,7 @@ GUIDES = [
             'example quotation.'
         ),
         "published": WOL_GUIDE_RELEASE,
-        "modified": WOL_GUIDE_RELEASE,
+        "modified": "2026-10-08",  # question 10 updated 8 October 2026 (single life first)
         "reviewed": "2026-10-04",
         "intro": (
             'This guide answers the questions people ask about whole of life assurance:\n\n- what it is;\n- whose '
@@ -726,16 +726,21 @@ GUIDES = [
             # 10
             ('What is joint life second death cover, and why is it used for inheritance tax?',
              (
-                 'A joint life second death policy covers two lives and pays when the last survivor dies. Where it '
-                 'covers spouses or civil partners, it is often used for inheritance tax for two reasons:\n\n- what '
-                 'passes to a surviving spouse or civil partner is usually exempt;\n- an unused nil rate band can be '
-                 "transferred to the survivor.\n\nSo the tax bill often arises only on the second death.\n\nSteve's own "
-                 'view, set out in his Certainty³ article, is that separate single life policies in trust can do the '
-                 'job more flexibly. They build a pool of money, ready for the tax if and when it arises. If good '
-                 'planning means the tax never arises, the money goes to the children instead. Which suits a couple '
-                 'depends on their circumstances.'
+                 "A joint life second death policy covers two lives and pays only when the second of them dies. It is "
+                 "the usual market choice for a couple's inheritance tax cover, for two reasons:\n\n- what passes to a "
+                 "surviving spouse or civil partner is usually exempt;\n- an unused nil rate band can be transferred to "
+                 "the survivor.\n\nSo the tax bill often arises only on the second death.\n\nSteve's view is that the "
+                 "usual choice is often not the right one. His starting point is single life whole of life on the main "
+                 "breadwinner, written in trust, with the surviving spouse or civil partner among the beneficiaries. In "
+                 "his view:\n\n- it pays on the first death, when the family's position changes, not years later;\n- the "
+                 "trustees hold the payout and, where the trust terms allow, can help the survivor if needed;\n- it "
+                 "builds a pool of money in trust, ready for the inheritance tax if and when it arises on the second "
+                 "death;\n- if good planning means the tax never arises, the money can go to the children instead.\n\n"
+                 "Joint life second death gives up that first-death payout in exchange for a lower premium. Steve would "
+                 "usually look at it only where the main breadwinner cannot get single life cover on acceptable terms. "
+                 "Which suits a couple depends on their circumstances, their health and the insurer's terms."
              ),
-             ['ihta18', 'ihta8A', 'steve_cert']),
+             ['ihta18', 'ihta8A', 'steve_cert', 'steve_protect_article', 'steve_history']),
             # 11
             ('Is a whole of life payout subject to inheritance tax?',
              (
