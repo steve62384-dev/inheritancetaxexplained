@@ -137,7 +137,7 @@ Three things to know:
 
 1. The trust is still taxed under the trust rules. Every ten years there can be a charge of up to 6% on the value over the nil rate band, and a charge, usually smaller, when money is paid out.
 2. You must not be able to benefit from the trust. If you can, the gift with reservation rules treat the money as still part of your estate when you die, even though the gift met the three conditions.
-3. If refusing the exemption would mean a tax bill, for example once your gifts into trust in any seven years add up to more than your £325,000 nil rate band, HMRC's own manual says you should send them an account (form IHT100) so they can consider the exemption. Another reason to keep the yearly record.
+3. If refusing the exemption would mean a tax bill, for example once your gifts into trust in any seven years add up to more than your £325,000 nil rate band, HMRC's own manual says you should send them an account (form IHT100a) so they can consider the exemption. Another reason to keep the yearly record.
 
 So Mr Miggins has a choice. He can give the £60,000 a year to Amy, or into a discretionary trust for Amy and his three grandchildren. Either way, provided the three conditions are met, the gifts are free of inheritance tax straight away. Money given to Amy becomes part of her estate. Money kept in the discretionary trust does not, and it can be kept for the grandchildren and the generations to come (remember Sophie, the great great great granddaughter in my October post). After ten years he will have given £600,000 into the trust, well over £325,000, with no 20% charge going in, though the trust may then pay a ten-year charge of roughly £8,500 (technical note 9).
 
