@@ -4991,6 +4991,10 @@ NEOI_PDF_NAME = "gifts-out-of-surplus-income-yearly-record.pdf"
 NEOI_XLSX = f"/downloads/{NEOI_XLSX_NAME}"
 NEOI_PDF = f"/downloads/{NEOI_PDF_NAME}"
 NEOI_IMG = "/images/gifts-out-of-surplus-income-yearly-record.jpg"
+# Cover photo for the gifts out of surplus income article (the LinkedIn cover), added 5 December 2026.
+NEOIA_COVER = "/images/gifts-out-of-surplus-income-kitchen-table.jpg"
+NEOIA_COVER_ALT = ("A grandfather writing down his gifts out of surplus income in a notebook at the kitchen table, "
+                   "while his grandchildren play in the garden.")
 NEOI_TITLE = "Gifts out of surplus income: a free yearly record, laid out like HMRC form IHT403"
 NEOI_SHORT_TITLE = "Gifts out of surplus income: free yearly record"
 NEOI_DESC = ("Free yearly record for gifts out of surplus income, laid out like HMRC form IHT403, page 8. "
@@ -5164,6 +5168,8 @@ def neoi_home_html():
 NEOI_CSS = """
 .dlgrid{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .dlgrid img{width:260px;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+.cover{margin:1.4em 0}
+.cover img{display:block;width:100%;height:auto;border-radius:4px}
 .dlopts{flex:1;min-width:240px}
 .dlopt{margin:0 0 12px}
 .dlopt .sub{display:block;font-size:.9rem;color:var(--muted);margin-top:4px}
@@ -5215,6 +5221,7 @@ def neoi_page():
 <meta property="article:modified_time" content="{NEOI_UPDATED}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}{NEOI_IMG}?v=3">
+<meta name="twitter:image:alt" content="The free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403">
 <style>{CSS}{ACC_CSS}{NEOI_CSS}</style>
 {ld_script(neoi_ld())}
 </head>
@@ -5439,7 +5446,7 @@ def neoia_ld(faq, short):
         "@type": ["WebPage", "Article"],
         "@id": url, "url": url, "name": NEOIA_TITLE, "headline": NEOIA_TITLE,
         "description": NEOIA_DESC, "abstract": short,
-        "image": f"{SITE}{NEOI_IMG}?v=3", "inLanguage": "en-GB",
+        "image": [f"{SITE}{NEOIA_COVER}", f"{SITE}{NEOI_IMG}?v=3"], "inLanguage": "en-GB",
         "isPartOf": {"@id": f"{SITE}/#website"},
         "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
         "datePublished": NEOIA_PUBLISHED, "dateModified": NEOIA_PUBLISHED, "lastReviewed": NEOIA_PUBLISHED,
@@ -5488,6 +5495,7 @@ def neoia_page():
             if not seen_first:
                 seen_first = True
                 out.append(f'<section class="answer" id="short-answer"><p>{_neoia_inline(t)}</p></section>')
+                out.append(f'<figure class="cover"><img src="{NEOIA_COVER}" alt="{esc(NEOIA_COVER_ALT)}" width="1600" height="893" decoding="async"></figure>')
                 out.append('@@TOC@@')
                 continue
             out.append(f"<p>{_neoia_inline(t)}</p>")
@@ -5515,6 +5523,7 @@ def neoia_page():
 <meta property="article:modified_time" content="{NEOIA_PUBLISHED}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}{NEOI_IMG}?v=3">
+<meta name="twitter:image:alt" content="The free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403">
 <style>{CSS}{ACC_CSS}{NEOI_CSS}</style>
 {ld_script(neoia_ld(faq, first_p))}
 </head>
