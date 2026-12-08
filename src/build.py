@@ -3200,7 +3200,7 @@ def website_ld():
     }
 
 
-def video_ld(v):
+def video_object_ld(v):
     url = f"{SITE}/{v['slug']}/"
     clips = []
     for i, (start, name) in enumerate(v["chapters"]):
@@ -3212,7 +3212,7 @@ def video_ld(v):
             "endOffset": end,
             "url": yt_watch(v["id"], start),
         })
-    video = {
+    return {
         "@type": "VideoObject",
         "@id": f"{url}#video",
         "name": v["title"],
@@ -3239,6 +3239,11 @@ def video_ld(v):
             for n in v["notes"]
         ],
     }
+
+
+def video_ld(v):
+    url = f"{SITE}/{v['slug']}/"
+    video = video_object_ld(v)
     faq = {
         "@type": "FAQPage",
         "@id": f"{url}#faq",
@@ -3279,6 +3284,7 @@ def home_ld():
     items = [{
         "@type": "ListItem", "position": v["number"], "url": f"{SITE}/{v['slug']}/", "name": v["title"],
     } for v in VIDEOS]
+    items.append({"@type": "ListItem", "position": NEOIA_VIDEO["number"], "url": NEOIA_URL, "name": NEOIA_TITLE})
     page = {
         "@type": "CollectionPage",
         "@id": SITE + "/",
@@ -3692,6 +3698,7 @@ def home_page():
 {(f'<p><a href="/{v["guide"][0]}/">Full guide: {esc(v["guide"][1])}</a></p>' if v.get("guide") else "")}
 </div>
 </article>""")
+    cards.append(neoia_home_card())
     cards_html = "\n".join(cards)
     solo = [g for g in GUIDES if not any(v["slug"] == g.get("parent") for v in VIDEOS)]
     guides_only_html = ("" if not solo else
@@ -3854,6 +3861,7 @@ def about_page():
              for g in GUIDES]
     pages += [f'<li><a href="/{v["slug"]}/">{esc(v["title"])}</a>: the video, its key facts and the full transcript</li>'
               for v in VIDEOS]
+    pages.append(f'<li><a href="{NEOIA_PATH}">{esc(NEOIA_TITLE)}</a>: the article, the video and the full transcript</li>')
     articles = [f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in ARTICLES.values()]
     page = {
         "@type": "ProfilePage",
@@ -5402,6 +5410,112 @@ NEOIA_FAQ_OVERRIDE = {
 }
 
 
+# Video 9, published on YouTube on 8 December 2026, sits on the article page above, with its chapters and full
+# transcript. data/v9_transcript.tsv holds the words of the captions published on YouTube; each line carries the start
+# time of its chapter, because YouTube synced the captions itself and per-line times were not kept.
+V9_VIDEO_RELEASE = "2026-12-08"
+NEOIA_MODIFIED = V9_VIDEO_RELEASE
+NEOIA_VIDEO = {
+    "slug": NEOIA_SLUG,
+    "id": "WsYbpe2h_GI",
+    "number": 9,
+    "title": NEOIA_TITLE,
+    "meta_description": ("Can I give away my surplus income free of inheritance tax? Yes, if three conditions are met. In "
+                         "the UK, regular gifts out of surplus income can be free of inheritance tax straight away, with no "
+                         "seven-year wait and no fixed cash limit (normal expenditure out of income, section 21 of the "
+                         "Inheritance Tax Act 1984). The three conditions, what counts as income, pensions from April "
+                         "2027, proving the gifts on form IHT403, the 2026 tribunal cases, a worked example, life "
+                         "assurance premiums and gifts into trusts."),
+    "published_iso": "2026-12-08T17:23:00+00:00",  # time the video went Public on YouTube (about 17:23)
+    "duration_iso": "PT37M24S",
+    "seconds": 2244,
+    "duration_text": "37 min",
+    "keywords": ["gifts out of surplus income", "normal expenditure out of income", "gifts from income inheritance tax",
+                 "NEOI", "IHT403", "section 21 Inheritance Tax Act 1984", "inheritance tax UK", "inheritance tax gifts",
+                 "pensions and inheritance tax 2027"],
+    "chapters": [
+        (0, "Introduction: Steve Hunt ACII TEP"),
+        (25, "The short answer"),
+        (96, "What are gifts out of surplus income?"),
+        (205, "Why do they matter more from April 2027?"),
+        (374, "What are the three conditions?"),
+        (523, "How much can I give away each year?"),
+        (562, "What can gifts out of surplus income pay for?"),
+        (617, "Do I have to survive seven years?"),
+        (649, "Can a couple both use gifts out of surplus income?"),
+        (688, "What counts as income for gifts out of surplus income?"),
+        (913, "Can I give away my pension income?"),
+        (997, "How do I prove it? Records and form IHT403"),
+        (1182, "Common mistakes, and the 2026 tribunal cases"),
+        (1356, "Worked example: how much inheritance tax can it save?"),
+        (1567, "Can surplus income pay life assurance premiums?"),
+        (1824, "Can gifts out of surplus income go into a trust?"),
+        (2074, "What is the catch?"),
+        (2197, "Roy Jenkins, and the next question: can my children inherit my annuity?"),
+    ],
+    "notes": [
+        {"phrase": "when he referred to it as a voluntary levy",
+         "kind": "Source note",
+         "date": date(2026, 12, 8),
+         "text": "Hansard, House of Commons, 19 March 1986, volume 94, column 325. His words: \"If people die old, "
+                 "it is, broadly speaking, a voluntary levy paid by those who distrust their heirs more than they "
+                 "dislike the Inland Revenue.\"",
+         "sources": ["hansard1986", "fa1986s100"]},
+    ],
+    "transcript_file": "v9_transcript.tsv",
+}
+NEOIA_THUMB = f"/images/{NEOIA_SLUG}.jpg"
+NEOIA_THUMB_ALT = ("Steve Hunt ACII TEP beside the words Gifts out of surplus income: can they cut your inheritance "
+                   "tax bill?")
+
+
+def neoia_video_top():
+    v = NEOIA_VIDEO
+    return (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0" '
+            f'title="{esc(v["title"])}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; '
+            f'encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
+            f'allowfullscreen></iframe></div>\n'
+            f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
+            f'<a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a> &middot; '
+            f'<a href="#transcript">Chapters and full transcript</a></p>')
+
+
+def neoia_transcript_section():
+    v = NEOIA_VIDEO
+    chapters_html = "\n".join(
+        f'<li><a class="t" href="{yt_watch(v["id"], s) if s else yt_watch(v["id"])}" target="_blank" rel="noopener">{mmss(s)}</a> '
+        f'<a href="#t{s}">{esc(n)}</a></li>'
+        for s, n in v["chapters"]
+    )
+    return f"""<section class="transcript" id="transcript">
+<h2>Video: chapters and full transcript</h2>
+<p class="note">This is what is said in the video, with the figures written as numbers. Timestamps open the video at that point. The words are not changed after publication: where something said needs correcting or qualifying, a dated note sits beside it. The narration in the middle of the video uses a digital clone of Steve Hunt's voice. The words are his own.</p>
+<h3 id="chapters">In this video</h3>
+<ol class="chapters">
+{chapters_html}
+</ol>
+{transcript_html_for(v)}
+</section>"""
+
+
+def neoia_short_answer():
+    blocks, _ = neoia_parse()
+    return [t for k, t in blocks if k == "p"][0]
+
+
+def neoia_home_card():
+    v = NEOIA_VIDEO
+    return f"""<article class="card">
+<a href="{NEOIA_PATH}"><img src="{NEOIA_THUMB}" alt="{esc(NEOIA_THUMB_ALT)}" width="1280" height="720" loading="lazy"></a>
+<div class="body">
+<h2><a href="{NEOIA_PATH}">{esc(NEOIA_TITLE)}</a></h2>
+<p>{esc(neoia_short_answer())}</p>
+<p><a href="{NEOIA_PATH}">Article, video, sources and full transcript</a> &middot; {v['duration_text']}</p>
+<p><a href="{NEOI_PATH}">Free yearly record, laid out like HMRC form IHT403 (Excel or PDF)</a></p>
+</div>
+</article>"""
+
+
 def _neoia_inline(t, strong=True):
     t = esc(t)
     t = re.sub(r'(https?://[^\s<]+?)([.,;:)]?)(?=\s|$)',
@@ -5449,11 +5563,12 @@ def neoia_ld(faq, short):
         "@type": ["WebPage", "Article"],
         "@id": url, "url": url, "name": NEOIA_TITLE, "headline": NEOIA_TITLE,
         "description": NEOIA_DESC, "abstract": short,
-        "image": [f"{SITE}{NEOIA_COVER}", f"{SITE}{NEOI_IMG}?v=3"], "inLanguage": "en-GB",
+        "image": [f"{SITE}{NEOIA_COVER}", f"{SITE}{NEOI_IMG}?v=3", f"{SITE}{NEOIA_THUMB}"], "inLanguage": "en-GB",
         "isPartOf": {"@id": f"{SITE}/#website"},
         "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
-        "datePublished": NEOIA_PUBLISHED, "dateModified": NEOIA_PUBLISHED, "lastReviewed": NEOIA_PUBLISHED,
+        "datePublished": NEOIA_PUBLISHED, "dateModified": NEOIA_MODIFIED, "lastReviewed": NEOIA_PUBLISHED,
         "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "video": {"@id": f"{url}#video"},
         "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
         "about": [{"@type": "Thing", "name": n} for n in
                   ("Inheritance tax", "Gifts out of surplus income", "Normal expenditure out of income",
@@ -5467,7 +5582,8 @@ def neoia_ld(faq, short):
     faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
              "mainEntity": [{"@type": "Question", "name": q,
                              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page,
+                                                          video_object_ld(NEOIA_VIDEO), faqld]}
 
 
 def neoia_page():
@@ -5481,6 +5597,9 @@ def neoia_page():
     for k, t in blocks:
         if k == "h2":
             hid = slugify(t)
+            if t == "Technical notes":
+                toc.append('<li><a href="#transcript">Video: chapters and full transcript</a></li>')
+                out.append(neoia_transcript_section())
             toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
             out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
         elif k == "h3":
@@ -5499,6 +5618,7 @@ def neoia_page():
                 seen_first = True
                 out.append(f'<section class="answer" id="short-answer"><p>{_neoia_inline(t)}</p></section>')
                 out.append(f'<figure class="cover"><img src="{NEOIA_COVER}" alt="{esc(NEOIA_COVER_ALT)}" width="1600" height="893" decoding="async"></figure>')
+                out.append(neoia_video_top())
                 out.append('@@TOC@@')
                 continue
             out.append(f"<p>{_neoia_inline(t)}</p>")
@@ -5523,7 +5643,7 @@ def neoia_page():
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="The free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403">
 <meta property="article:published_time" content="{NEOIA_PUBLISHED}">
-<meta property="article:modified_time" content="{NEOIA_PUBLISHED}">
+<meta property="article:modified_time" content="{NEOIA_MODIFIED}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}{NEOI_IMG}?v=3">
 <meta name="twitter:image:alt" content="The free yearly record for gifts out of surplus income, laid out like page 8 of HMRC form IHT403">
@@ -5536,7 +5656,7 @@ def neoia_page():
 <article>
 <p class="kicker">Gifts out of surplus income &middot; Article</p>
 <h1>{esc(NEOIA_TITLE)}</h1>
-<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {NEOI_READ} (England and Wales)</p>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {NEOI_READ} (England and Wales) &middot; Video {NEOIA_VIDEO['duration_text']} and <a href="#transcript">full transcript</a> added {nice_date(date.fromisoformat(V9_VIDEO_RELEASE))}</p>
 {body}
 </article>
 {author_box()}
@@ -5557,13 +5677,34 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NEOIA_PUBLISHED)),
 ]))
 
 
+# Video 9 moves the home page date on, and the video 8 page gains a "Next video" link.
+TODAY = max(TODAY, date.fromisoformat(V9_VIDEO_RELEASE))
+for _v in VIDEOS:
+    if _v["slug"] == V8_SLUG:
+        _v["related"] = _v["related"] + [("Next video", NEOIA_SLUG, NEOIA_TITLE)]
+        _v["modified"] = V9_VIDEO_RELEASE
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(V9_VIDEO_RELEASE)),
+                           "A video was added to an article page, and an earlier video page gained a link to it. "
+                           "No answers changed.", [
+    (NEOIA_SLUG, [
+        "Added: the video Can I give away my surplus income free of inheritance tax?, with its chapters and full "
+        "transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference. The article text "
+        "and its answers were unchanged.",
+    ]),
+    (V8_SLUG, [
+        "A Next video link was added. The answers, key facts and transcript were unchanged.",
+    ]),
+]))
+
+
 
 def sitemap():
     urls = ([(SITE + "/", TODAY.isoformat())]
             + [(f"{SITE}/{v['slug']}/", v["modified"]) for v in VIDEOS]
             + [(f"{SITE}/{g['slug']}/", g["modified"]) for g in GUIDES]
             + [(ACC_URL, ACC_PUBLISHED), (TOOL_URL, TOOL_UPDATED)]
-            + [(NEOIA_URL, NEOIA_PUBLISHED), (NEOI_URL, NEOI_PUBLISHED)]
+            + [(NEOIA_URL, NEOIA_MODIFIED), (NEOI_URL, NEOI_PUBLISHED)]
             + [(ABOUT_URL, TODAY.isoformat())]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())])
@@ -5598,6 +5739,7 @@ def llms_txt():
     ]
     for v in VIDEOS:
         lines.append(f"- [{v['title']}]({SITE}/{v['slug']}/): {v['short_answer'][0]}")
+    lines.append(f"- [{NEOIA_TITLE}]({NEOIA_URL}): {neoia_short_answer()}")
     lines += ["", "## Guides: one subject, every question answered, with sources", ""]
     for g in GUIDES:
         lines.append(f"- [{g['title']}]({SITE}/{g['slug']}/): {g['short_answer'][0]}")
