@@ -3741,7 +3741,7 @@ def home_page():
 {guides_only_html}
 {accountants_home_html()}
 {neoi_home_html()}
-{author_box()}
+{nar_home_html()}{author_box()}
 <p class="disclaimer">Everything on this site is education only. It is not advice, not a personal recommendation, and not an invitation to do business. Tax rules change, and nothing here takes account of your circumstances.</p>
 </main>
 {footer_html()}
@@ -3766,6 +3766,8 @@ def corrections_page():
     titles[TOOL_SLUG] = TOOL_SHORT_TITLE
     titles[NEOI_SLUG] = NEOI_SHORT_TITLE
     titles[NEOIA_SLUG] = NEOIA_SHORT_TITLE
+    if INCLUDE_NAR:
+        titles[NAR_SLUG] = "Nominees' annuity rates"
     if INCLUDE_EVIDENCE:
         titles[EVIDENCE_SLUG] = "Nominees' annuity quotations"
     for when, intro, groups in CORRECTIONS_LOG:
@@ -5724,12 +5726,441 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NEOIA_LINKEDIN_DATE)),
 
 
 
+# ---------------------------------------------------------------------------
+# UK Nominees' Annuity Rates Monitor: the monthly nominees' annuity rate table
+# Draft until Steve says go: built only with INCLUDE_DRAFTS=1 or INCLUDE_NAR=1.
+# Quotes run by hand on an adviser quotation system on 9 December 2026, 1.20pm to 1.45pm.
+# The insurers are never named on this page.
+# ---------------------------------------------------------------------------
+
+NAR_DRAFT = False  # published 9 December 2026 on Steve's go
+INCLUDE_NAR = INCLUDE_DRAFTS or os.environ.get("INCLUDE_NAR") == "1" or not NAR_DRAFT
+NAR_SLUG = "nominees-annuity-rates"
+NAR_PATH = f"/{NAR_SLUG}/"
+NAR_URL = f"{SITE}{NAR_PATH}"
+NAR_RATES_DATE = "2026-12-09"           # the day the quotes were run
+NAR_RATES_NICE = "9 December 2026"
+NAR_MONTH = "December 2026"
+NAR_PUBLISHED = os.environ.get("NAR_PUBLISHED", "2026-12-09")  # set to the real go-live date when published
+NAR_UPDATED = NAR_PUBLISHED
+NAR_NEXT = "13 January 2027"            # second Wednesday of each month
+NAR_NAME = "UK Nominees' Annuity Rates Monitor"
+NAR_TITLE = "Nominees' annuity rates: what your pension pays you, then your son or daughter for life"
+NAR_SEO_TITLE = "Nominees' annuity rates UK: December 2026"
+NAR_DESC = ("December 2026: £500,000 of pension could buy a man of 65 £31,448 a year, then his daughter the same "
+            "for life. Live UK nominees' annuity rates.")
+NAR_CSV_NAME = "nominees-annuity-rates-2026-12.csv"
+NAR_CSV = f"/downloads/{NAR_CSV_NAME}"
+NAR_FUND = 500_000
+
+# (member age, nominee age, level a year, level a month, full RPI first year, full RPI a month,
+#  member alone level a year). Best of the two insurers' quotes for each pair, rounded to the nearest pound.
+NAR_ROWS = [
+    (60, 40, 31039, 2587, 15566, 1297, 35768),
+    (65, 40, 31448, 2621, 15899, 1325, 38976),
+    (70, 40, 30035, 2503, 14807, 1234, 42816),
+    (75, 45, 29524, 2460, 14968, 1247, 48224),
+    (80, 50, 30033, 2503, 16953, 1413, 60313),
+    (85, 55, 31517, 2626, 19262, 1605, 81898),
+]
+for _r in NAR_ROWS:
+    assert abs(_r[2] / 12 - _r[3]) < 1 and abs(_r[4] / 12 - _r[5]) < 1, _r
+
+
+def _p(n):
+    return f"£{n:,.0f}"
+
+
+def _per100k(n):
+    return round(n * 100_000 / NAR_FUND)
+
+
+def _pct(n):
+    return f"{n * 100 / NAR_FUND:.2f}%"
+
+
+_lv = [r[2] for r in NAR_ROWS]
+_rp = [r[4] for r in NAR_ROWS]
+_EX = NAR_ROWS[1]   # the 65 and 40 example used in the short answer
+_GAP = NAR_ROWS[3]  # the 75 and 45 example used for "what you give up"
+
+SOURCES.update({
+    "q_nar_2026_12": ("Provider evidence", "Live nominees' annuity quotations from the two insurers writing them, obtained by Raven Wealth on "
+                      "an adviser quotation system on 9 December 2026, held on file", None),
+    "steve_nar_method": ("Steve's analysis", "The UK Nominees' Annuity Rates Monitor: Steve Hunt's method, the higher of the "
+                         "two insurers' quotes for each pair of ages, with the per £100,000 figures worked out from the "
+                         "£500,000 quotes", None),
+    "steve_nar_dip": ("Steve's analysis", "Why the income is lower at 70 than at 65: Steve Hunt's reading of the 9 December 2026 quotes. "
+                      "The insurers have not given a reason", None),
+    "uksa_rpi_2030": ("Published source", "UK Statistics Authority and HM Treasury: response to the consultation on "
+                      "reforming the RPI (25 November 2020)",
+                      "https://uksa.statisticsauthority.gov.uk/news/response-to-the-joint-consultation-on-reforming-the-methodology-of-the-retail-prices-index"),
+    "fscs_pensions": ("Published source", "Financial Services Compensation Scheme: pensions and annuities",
+                      "https://www.fscs.org.uk/what-we-cover/pensions/"),
+})
+
+NAR_SHORT = (f"On {NAR_RATES_NICE}, £500,000 of pension money could buy a man of 65 a nominees' annuity paying "
+             f"{_p(_EX[2])} a year ({_p(_EX[3])} a month), level. When he dies, the same {_p(_EX[2])} a year carries on "
+             f"to his daughter, aged 40, for the rest of her life. With full RPI increases, the income starts at "
+             f"{_p(_EX[4])} a year ({_p(_EX[5])} a month). That is about {_p(_per100k(_EX[2]))} a year for each "
+             f"£100,000, level, before income tax.")
+NAR_SOURCE = ("These are live rates, obtained by Raven Wealth, a trading style of Eadon & Co Ltd, which is authorised "
+              "and regulated by the Financial Conduct Authority. Each figure is the higher of the two UK insurers' quotes. "
+              f"Next update: {NAR_NEXT}.")
+NAR_WHAT = ("A nominees' annuity, sometimes called a non-dependant's annuity, is a pension annuity that pays you for "
+            "life and then carries on paying someone you choose who does not depend on you for money, such as a grown-up "
+            "son or daughter, for the rest of their life. You may also see it called a joint life annuity with a son or "
+            "daughter, or a nominee annuity. As at 9 December 2026 we could "
+            "not find any other published UK table of nominees' annuity rates, so this page publishes one each month.")
+
+NAR_FAQ = [
+    ("What is a nominees' annuity?",
+     "A nominees' annuity, sometimes called a non-dependant's annuity, is an annuity paid to someone a pension member "
+     "nominates who does not count as their dependant, such as a grown-up son or daughter who does not depend on them "
+     "for money. The law is in paragraph 27AA of Schedule 28 to the Finance Act 2004. When it is "
+     "bought in the member's lifetime, together with the member's own annuity, the income can carry on to the "
+     "nominee for the rest of their life after the member dies.",
+     ["fa2004p27AA", "fa2004p27A", "ptm072200"]),
+    ("What does bought together mean?",
+     "Bought together means the daughter's annuity is in the same contract as her father's own annuity, or in a "
+     "separate contract bought within 7 days before or after his. The inheritance tax and income tax points on this "
+     "page are for a nominees' annuity bought together in that way.",
+     ["fa2004p27AA", "ptm072200"]),
+    ("Can I buy an annuity that keeps paying my children after I die?",
+     "Yes, if your son or daughter is old enough. A grown-up child who does not depend on you can be your nominee. "
+     "Both insurers that write nominees' annuities need the nominee to be at least 40. The table on this page shows "
+     "what £500,000 of pension money bought on 9 December 2026, for a father and his daughter.",
+     ["fa2004p27AA", "fa2004p27A", "q_age40", "q_nar_2026_12"]),
+    ("Who offers nominees' annuities?",
+     "Two UK insurers wrote nominees' annuities on 9 December 2026. Other insurers offer joint life annuities only "
+     "for a dependant, such as a husband, wife or civil partner, or someone who depends on the member for money. "
+     "A grown-up child who does not depend on the parent cannot have one of those, so those quotes are left out of "
+     "this table.",
+     ["fa2004p15", "ptm071200", "q_nar_2026_12"]),
+    ("Why are the insurers not named?",
+     f"The {NAR_NAME} is about the rates, not about any one company. For each pair of ages the table shows the higher of "
+     "the two insurers' quotes. The other insurer quoted less.",
+     ["steve_nar_method"]),
+    ("Why is the income lower at 70 than at 65?",
+     "On 9 December 2026, with the daughter aged 40, both insurers paid a little less when the father was 70 than when "
+     "he was 65. The best level income fell from £31,448 to £30,035 a year. The quotes for the father alone rose with "
+     "age in the normal way, and both insurers were quoted from the same details, so the dip is not a mistake in the "
+     "ages. The insurers have not said why. Our reading is that because the daughter is so much younger, the price "
+     "depends mostly on her age, so his age makes very little difference, and each insurer's own pricing by age can "
+     "outweigh that small difference. In the last three rows the daughter is older too. At 80 and 85 that pushes the "
+     "income back up. At 75, with a daughter of 45, the level income is still the lowest in the table.",
+     ["q_nar_2026_12", "steve_nar_dip"]),
+    ("What happens to inheritance tax from April 2027?",
+     "For deaths on or after 6 April 2027, most unused pension money will count for inheritance tax. A nominees' "
+     "annuity bought together with the member's own lifetime annuity is on the list of pension benefits that do not "
+     "count, in section 150A(6)(c) of the Inheritance Tax Act 1984. Whether paying for one counts as a gift for "
+     "inheritance tax has not been settled, and this rate table does not cover that question.",
+     ["ihta150A", "fa2026s66", "tn333"]),
+    ("Is the income taxed?",
+     "Yes. The father pays income tax on his annuity as pension income. After he dies, his daughter pays income tax "
+     "on her income if he died at 75 or over. For an annuity bought now, if he died under 75, her income is free of "
+     "income tax. The figures in the table are before income tax.",
+     ["itepa646B", "ptm072210"]),
+    ("What happens if the daughter dies first?",
+     "The father's income carries on at the same amount for the rest of his life. The annuity stops when both of them "
+     "have died. With no guarantee period and no value protection, nothing more is paid after that.",
+     ["q_nar_2026_12"]),
+    ("Can I take my tax-free cash first?",
+     "Yes. The quotes in the table assume the whole £500,000 buys the annuity. Taking tax-free cash first leaves less "
+     "to buy it with, so the income would be lower. Taking a quarter as tax-free cash would leave roughly three "
+     "quarters of the income shown.",
+     ["q_nar_2026_12"]),
+    ("Is the income safe if the insurer goes bust?",
+     "Annuities from UK-regulated insurers are protected by the Financial Services Compensation Scheme (FSCS). Where "
+     "the FSCS can pay compensation, it covers an annuity at 100%, with no upper limit.",
+     ["fscs_pensions"]),
+    ("How often is the table updated?",
+     f"Once a month, on the second Wednesday, using the same six pairs of ages and the same terms each time. The next "
+     f"update is due on {NAR_NEXT}. From then on this page will also show how the rates have moved since the month "
+     f"before, and each past month's figures will stay on the site at their own address. December 2026 is the first "
+     f"month, so there is nothing to compare yet.",
+     ["steve_nar_method"]),
+    ("Can I quote these figures?",
+     f"Yes. Please name the source as the {NAR_NAME}, by Steve Hunt ACII TEP, and link to this page. The figures "
+     f"are also free to download as a CSV file. Cite as: Hunt, S. (2026). {NAR_NAME}: {NAR_MONTH}. Inheritance Tax "
+     f"Explained.",
+     ["steve_nar_method"]),
+]
+
+
+def nar_csv():
+    head = ("rates_date,member_age,member_sex,nominee_age,nominee_sex,purchase_price_gbp,share_to_nominee_pct,"
+            "payment,escalation,annual_income_gbp,monthly_income_gbp,annual_income_per_100k_gbp,rate_pct,"
+            "member_alone_level_annual_gbp,method")
+    lines = [head]
+    for m, n, ly, lm, ry, rm, single in NAR_ROWS:
+        for esc_name, yr, mo in (("level", ly, lm), ("full RPI, first year", ry, rm)):
+            lines.append(f'{NAR_RATES_DATE},{m},male,{n},female,{NAR_FUND},100,monthly in arrears,"{esc_name}",'
+                         f'{yr},{mo},{_per100k(yr)},{yr * 100 / NAR_FUND:.2f},{single},'
+                         f'"best of the two insurers writing nominees\' annuities; live quotes obtained by Raven Wealth"')
+    return "\n".join(lines) + "\n"
+
+
+def nar_short_answer():
+    return NAR_SHORT
+
+
+def nar_ld():
+    url = NAR_URL
+    keys = unique([k for _, _, ks in NAR_FAQ for k in ks] + ["q_nar_2026_12", "steve_nar_method"])
+    faq = {
+        "@type": "FAQPage",
+        "@id": f"{url}#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a, "citation": [source_ld(k) for k in unique(ks)]}}
+            for q, a, ks in NAR_FAQ
+        ],
+    }
+    dataset = {
+        "@type": "Dataset",
+        "@id": f"{url}#dataset",
+        "name": f"{NAR_NAME}: {NAR_MONTH}",
+        "alternateName": NAR_NAME,
+        "description": ("Monthly UK nominees' annuity rates: the income £500,000 of pension money buys for a father, "
+                        "with 100% carrying on to his daughter for life, for six pairs of ages, level and full RPI, "
+                        "from live quotes on " + NAR_RATES_NICE + ". Best of the two insurers writing nominees' "
+                        "annuities. Before income tax."),
+        "url": url,
+        "creator": {"@id": f"{SITE}/#steve-hunt"},
+        "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": NAR_PUBLISHED,
+        "dateModified": NAR_UPDATED,
+        "temporalCoverage": NAR_RATES_DATE,
+        "spatialCoverage": {"@type": "Place", "name": "United Kingdom"},
+        "inLanguage": "en-GB",
+        "isAccessibleForFree": True,
+        "license": f"{url}#can-i-quote-these-figures",
+        "keywords": ["nominees' annuity rates", "nominees annuity", "joint life annuity", "annuity rates UK",
+                     "inheritance tax", "pension"],
+        "measurementTechnique": ("Live quotations obtained by Raven Wealth, a trading style of Eadon & Co Ltd (Financial Conduct Authority firm reference number 816029), from an adviser annuity quotation system on " + NAR_RATES_NICE +
+                                 ", standard rates, the higher of the two insurers' quotes for each pair of ages"),
+        "variableMeasured": [
+            {"@type": "PropertyValue", "name": "Level annual income", "unitText": "GBP a year"},
+            {"@type": "PropertyValue", "name": "Full RPI starting annual income", "unitText": "GBP a year"},
+            {"@type": "PropertyValue", "name": "Member alone, level annual income", "unitText": "GBP a year"},
+        ],
+        "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}{NAR_CSV}",
+                          "name": f"{NAR_NAME}: {NAR_MONTH} (CSV)"}],
+    }
+    page = {
+        "@type": ["WebPage", "Article"],
+        "@id": url,
+        "url": url,
+        "name": NAR_TITLE,
+        "headline": NAR_TITLE,
+        "description": NAR_DESC,
+        "abstract": NAR_SHORT,
+        "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"},
+        "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": NAR_PUBLISHED,
+        "dateModified": NAR_UPDATED,
+        "lastReviewed": NAR_UPDATED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"},
+        "publishingPrinciples": CORRECTIONS_URL,
+        "mainEntity": {"@id": f"{url}#dataset"},
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Nominees' annuity", "Annuity rates", "Inheritance tax", "Pensions")],
+        "citation": [source_ld(k) for k in keys],
+    }
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, dataset, faq]}
+
+
+NAR_CSS = """
+table.rates{border-collapse:collapse;width:100%;font-size:.95rem;margin:.2em 0 .6em}
+table.rates caption{caption-side:top;text-align:left;font-weight:700;color:var(--navy);padding:0 0 .45em;line-height:1.35}
+table.rates th,table.rates td{border-bottom:1px solid var(--rule);padding:8px 8px;vertical-align:top}
+table.rates thead th{border-bottom:2px solid var(--gold);text-align:right;font-weight:600;color:var(--navy);line-height:1.3}
+table.rates thead th:first-child,table.rates thead th:nth-child(2){text-align:left}
+table.rates tbody th{text-align:left;font-weight:600}
+table.rates td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.rates td.age{text-align:left}
+table.rates tr.ex th,table.rates tr.ex td{background:var(--ivory)}
+.basis{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:12px 20px;margin:1.2em 0}
+.basis h3{margin:.3em 0 .4em}
+.basis li{margin:.35em 0}
+.next{font-weight:600;color:var(--navy)}
+"""
+
+
+def _rates_table(caption, head, rows, ex_index=None):
+    out = ['<div class="tablewrap"><table class="rates">', f"<caption>{esc(caption)}</caption>", "<thead><tr>"]
+    out += [f'<th scope="col">{esc(h)}</th>' for h in head]
+    out.append("</tr></thead><tbody>")
+    for i, r in enumerate(rows):
+        cls = ' class="ex"' if i == ex_index else ""
+        cells = [f'<th scope="row">{esc(str(r[0]))}</th>', f'<td class="age">{esc(str(r[1]))}</td>']
+        cells += [f"<td>{esc(str(c))}</td>" for c in r[2:]]
+        out.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
+    out.append("</tbody></table></div>")
+    return "\n".join(out)
+
+
+def nar_page():
+    url = NAR_URL
+    assert len(NAR_SEO_TITLE) <= 60 and len(NAR_DESC) <= 155, (len(NAR_SEO_TITLE), len(NAR_DESC))
+    published = nice_date(date.fromisoformat(NAR_PUBLISHED))
+    t1 = _rates_table(
+        f"Nominees' annuity rates on {NAR_RATES_NICE}: £500,000 of pension money, 100% of the income carrying on to "
+        f"the daughter for life, best of the two insurers' quotes, before income tax",
+        ["Father's age", "Daughter's age", "Level: a year", "Level: a month", "Full RPI: first year",
+         "Full RPI: a month, first year"],
+        [(m, n, _p(ly), _p(lm), _p(ry), _p(rm)) for m, n, ly, lm, ry, rm, _ in NAR_ROWS], ex_index=1)
+    t2 = _rates_table(
+        "The same rates for each £100,000, and as a percentage of the price, worked out from the £500,000 quotes",
+        ["Father's age", "Daughter's age", "Level: a year for each £100,000", "Level: rate",
+         "Full RPI: first year for each £100,000", "Full RPI: rate"],
+        [(m, n, _p(_per100k(ly)), _pct(ly), _p(_per100k(ry)), _pct(ry)) for m, n, ly, lm, ry, rm, _ in NAR_ROWS],
+        ex_index=1)
+    t3 = _rates_table(
+        f"What the father gives up: his income alone, against the nominees' annuity, level, £500,000, "
+        f"{NAR_RATES_NICE}",
+        ["Father's age", "Daughter's age", "Father alone: a year (stops when he dies)",
+         "Nominees' annuity: a year (carries on to her)", "Less each year", "Less, as a share of his income alone"],
+        [(m, n, _p(single), _p(ly), _p(single - ly), f"{round((single - ly) * 100 / single)}%")
+         for m, n, ly, lm, ry, rm, single in NAR_ROWS], ex_index=3)
+    faq_html = "\n".join(f'<h3 id="{slugify(q)}">{esc(q)}</h3>\n<p>{esc(a_)}</p>\n{sources_html(ks)}'
+                         for q, a_, ks in NAR_FAQ)
+    toc = [("short-answer", "Nominees' annuity rates: the short answer"), ("key-facts", "Key facts"),
+           ("rates", f"The rate table, {NAR_MONTH}"), ("per-100000", "Rates for each £100,000"),
+           ("father-alone", "How much less than an annuity for one person"), ("basis", "How the quotes were run"),
+           ("faq", "Questions and answers")]
+    toc_html = "\n".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in toc)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(NAR_SEO_TITLE)}</title>
+<meta name="description" content="{esc(NAR_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(NAR_TITLE)}">
+<meta property="og:description" content="{esc(NAR_DESC)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="{NAR_PUBLISHED}">
+<meta property="article:modified_time" content="{NAR_UPDATED}">
+<meta name="twitter:card" content="summary">
+<style>{CSS}{ACC_CSS}{NAR_CSS}</style>
+{ld_script(nar_ld())}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">{esc(NAR_NAME)} &middot; {esc(NAR_MONTH)}</p>
+<h1>{esc(NAR_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a> &middot; Published {published} &middot; Rates checked {NAR_RATES_NICE} &middot; Next update {NAR_NEXT}</p>
+
+<section class="answer" id="short-answer">
+<h2>What does a nominees' annuity pay in {esc(NAR_MONTH)}?</h2>
+<p>{esc(NAR_SHORT)}</p>
+<p>{esc(NAR_SOURCE)}</p>
+<p>{esc(NAR_WHAT)}</p>
+</section>
+
+<section class="keyfacts" id="key-facts">
+<h2>Key facts: nominees' annuity rates, {esc(NAR_MONTH)}</h2>
+<ul>
+<li><strong>The range.</strong> For the six pairs of ages in the table, a level income of {_p(min(_lv))} to {_p(max(_lv))} a year, or a full RPI income starting at {_p(min(_rp))} to {_p(max(_rp))} a year, from £500,000.</li>
+<li><strong>Who offers them.</strong> Two UK insurers, both for a nominee aged 40 or over. Age 40 is the insurers' rule, not the law.</li>
+<li><strong>What you give up.</strong> At 75, the father alone would get {_p(_GAP[6])} a year. The nominees' annuity pays him {_p(_GAP[2])} a year, {_p(_GAP[6] - _GAP[2])} less ({round((_GAP[6] - _GAP[2]) * 100 / _GAP[6])}% of his income alone), so that the income can carry on to his daughter of 45 for the rest of her life.</li>
+<li><strong>Inheritance tax.</strong> For deaths on or after 6 April 2027, a nominees' annuity bought together with the member's own annuity is on the list of pension benefits that do not count for inheritance tax.</li>
+<li><strong>Income tax.</strong> The figures are before income tax. The daughter's income is taxed if her father dies at 75 or over, and free of income tax if he dies under 75.</li>
+</ul>
+{sources_html(["q_nar_2026_12", "q_age40", "ihta150A", "itepa646B"])}
+</section>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+{toc_html}
+</ol>
+</nav>
+
+<h2 id="rates">The nominees' annuity rate table, {esc(NAR_MONTH)}</h2>
+<p>Find the father's age and the daughter's age. The shaded row is the example in the short answer. The daughter's age goes up with the father's age in the last three rows.</p>
+{t1}
+<p class="note">Full RPI means the income goes up each year in line with the Retail Prices Index, with no cap. The table shows the income for the first year. From February 2030 the UK Statistics Authority plans to bring the methods of CPIH, which has usually risen more slowly than RPI, into RPI, so a full RPI income may rise more slowly after 2030 than RPI has in the past. <a class="btn small" href="{NAR_CSV}">Download the figures (CSV)</a></p>
+{sources_html(["q_nar_2026_12", "steve_nar_method", "uksa_rpi_2030"])}
+
+<h2 id="per-100000">Nominees' annuity rates for each £100,000</h2>
+<p>These figures are the £500,000 quotes divided by five, not separate £100,000 quotes. A real quote for a different sum may differ.</p>
+{t2}
+<p class="note">The rate is the first year's income as a percentage of the price. It is not an interest rate: the £500,000 is swapped for the income and does not come back.</p>
+{sources_html(["steve_nar_method"])}
+
+<h2 id="father-alone">How much less does a nominees' annuity pay than an annuity for one person?</h2>
+<p>An annuity for the father alone pays more, but it stops when he dies. The nominees' annuity pays less, because it carries on paying his daughter for the rest of her life. These quotes were run the same day, on the same terms.</p>
+{t3}
+{sources_html(["q_nar_2026_12"])}
+
+<section class="basis" id="basis">
+<h2 style="border:0;margin-top:.2em;padding-top:0">How were the quotes run?</h2>
+<ul>
+<li>Live quotes, obtained by Raven Wealth on an adviser quotation system on {NAR_RATES_NICE}, between 1.20pm and 1.45pm. Raven Wealth is a trading style of Eadon &amp; Co Ltd, which is authorised and regulated by the Financial Conduct Authority (firm reference number 816029).</li>
+<li>The whole £500,000 of pension money buys the annuity. No tax-free cash is taken first. Taking tax-free cash first would leave less to buy the annuity.</li>
+<li>The member is a man. The nominee is his daughter. Each is exactly the age shown on the day. We plan to check a son, and a mother, in later months.</li>
+<li>Joint life: 100% of the income carries on to the daughter for life after her father dies.</li>
+<li>Paid monthly in arrears, at the end of each month. Some published annuity tables use payments in advance, which pay a little less.</li>
+<li>No guarantee period and no value protection.</li>
+<li>Standard rates: no health or lifestyle details were given.</li>
+<li>One postcode in Lincolnshire. Rates can differ by postcode.</li>
+<li>No adviser charge or commission was taken from the price.</li>
+<li>Bought in the father's lifetime, together with his own annuity.</li>
+<li>For each pair of ages the table shows the higher of the two insurers' quotes. The other insurer quoted less.</li>
+<li>Rates change often, sometimes every day. These figures are not offers.</li>
+</ul>
+</section>
+<p class="next">Next update: {NAR_NEXT}.</p>
+
+<h2 id="faq">Questions and answers</h2>
+{faq_html}
+<p>Read more: <a href="/nominees-annuity/guide/">the full guide, The nominees' annuity: every question answered</a> &middot; <a href="/nominees-annuity/">the nominees' annuity video and transcript</a></p>
+</article>
+{author_box()}
+<p class="disclaimer">This page is education only. It is not advice, not a personal recommendation, and not an invitation to do business. The rates are illustrations from live quotes on {NAR_RATES_NICE}, before income tax, and they change often. The law is described as at {NAR_RATES_NICE}, and it can change. Nothing here takes account of your circumstances. Steve Hunt is an adviser with Raven Wealth, the firm that obtained the quotes.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+def nar_home_html():
+    if not INCLUDE_NAR:
+        return ""
+    return (f'<h2 id="rate-tables" style="border:0;margin-top:1.6em">Rate tables</h2>\n'
+            f'<p><a href="{NAR_PATH}">{esc(NAR_TITLE)}</a>: the {esc(NAR_NAME)}, updated each month. '
+            f'{esc(NAR_SHORT)}</p>\n')
+
+
+if INCLUDE_NAR:
+    CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NAR_PUBLISHED)),
+                               "A new page was published: a monthly table of nominees' annuity rates. No answers changed.", [
+        (NAR_SLUG, [
+            f"Published: the {NAR_NAME} for {NAR_MONTH}, from live quotes on {NAR_RATES_NICE}, with a CSV download.",
+        ]),
+    ]))
+    TODAY = max(TODAY, date.fromisoformat(NAR_PUBLISHED))
+
+
+
 def sitemap():
     urls = ([(SITE + "/", TODAY.isoformat())]
             + [(f"{SITE}/{v['slug']}/", v["modified"]) for v in VIDEOS]
             + [(f"{SITE}/{g['slug']}/", g["modified"]) for g in GUIDES]
             + [(ACC_URL, ACC_PUBLISHED), (TOOL_URL, TOOL_UPDATED)]
             + [(NEOIA_URL, NEOIA_MODIFIED), (NEOI_URL, NEOI_PUBLISHED)]
+            + ([(NAR_URL, NAR_UPDATED)] if INCLUDE_NAR else [])
             + [(ABOUT_URL, TODAY.isoformat())]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())])
@@ -5771,6 +6202,9 @@ def llms_txt():
     lines += ["", "## For accountants", "",
               f"- [{ACC_TITLE}]({ACC_URL}): {ACC_SHORT}",
               f"- [{TOOL_TITLE}]({TOOL_URL}): {TOOL_SHORT}"]
+    if INCLUDE_NAR:
+        lines += ["", "## Rate tables", "",
+                  f"- [{NAR_NAME}: {NAR_MONTH}]({NAR_URL}): {NAR_SHORT} CSV: {SITE}{NAR_CSV}"]
     lines += ["", "## Free downloads", "",
               f"- [{NEOI_TITLE}]({NEOI_URL}): {NEOI_SHORT}"]
     lines += ["", "## Articles", "",
@@ -5829,6 +6263,12 @@ def main():
     write(f"{TOOL_SLUG}/index.html", tool_box_page())
     write(f"{NEOI_SLUG}/index.html", neoi_page())
     write(f"{NEOIA_SLUG}/index.html", neoia_page())
+    if INCLUDE_NAR:
+        for _, _, ks in NAR_FAQ:
+            for k in ks:
+                assert k in SOURCES, k
+        write(f"{NAR_SLUG}/index.html", nar_page())
+        write(f"downloads/{NAR_CSV_NAME}", nar_csv())
     if INCLUDE_EVIDENCE:
         write(f"{EVIDENCE_SLUG}/index.html", evidence_page())
     write("404.html", not_found_page())
