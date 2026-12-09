@@ -5577,7 +5577,7 @@ def neoia_ld(faq, short):
                     "inheritance tax, section 21, IHT403, trusts, life assurance premiums",
         "citation": [source_ld(k) for k in ("ihta21", "ihta3A", "iht403", "iht403_p8", "ihtm14250",
                                             "ihtm14251", "ihtm14244", "tn1125", "ihta8D")],
-        "relatedLink": [NEOI_URL],
+        "relatedLink": [NEOI_URL, ARTICLES["neoi"][1]],
     }
     faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
              "mainEntity": [{"@type": "Question", "name": q,
@@ -5658,6 +5658,7 @@ def neoia_page():
 <h1>{esc(NEOIA_TITLE)}</h1>
 <p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {NEOI_READ} (England and Wales) &middot; Video {NEOIA_VIDEO['duration_text']} and <a href="#transcript">full transcript</a> added {nice_date(date.fromisoformat(V9_VIDEO_RELEASE))}</p>
 {body}
+{neoia_linkedin_html()}
 </article>
 {author_box()}
 <p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This article describes the law and HMRC's published position as at {NEOI_READ}, which can change. Mr Miggins is a made-up example, and the whole of life figures are an indicative quote for one made-up person, not a quote for anyone else. Contains public sector information licensed under the Open Government Licence v3.0.</p>
@@ -5694,6 +5695,30 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(V9_VIDEO_RELEASE)),
     ]),
     (V8_SLUG, [
         "A Next video link was added. The answers, key facts and transcript were unchanged.",
+    ]),
+]))
+
+# The same article went out on LinkedIn on 9 December 2026, and the page links to it.
+ARTICLES["neoi"] = (
+    "Can I give away my surplus income free of inheritance tax?",
+    "https://www.linkedin.com/pulse/can-i-give-away-my-surplus-income-free-inheritance-hunt-acii-tep-fz7re/",
+)
+NEOIA_LINKEDIN_DATE = "2026-12-09"
+NEOIA_MODIFIED = NEOIA_LINKEDIN_DATE
+TODAY = max(TODAY, date.fromisoformat(NEOIA_LINKEDIN_DATE))
+
+
+def neoia_linkedin_html():
+    title, link = ARTICLES["neoi"]
+    return (f'<div class="related"><p><strong>On LinkedIn:</strong> <a href="{link}" target="_blank" rel="noopener">'
+            f'{esc(title)}</a>, the same article, published {nice_date(date.fromisoformat(NEOIA_LINKEDIN_DATE))}</p></div>')
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NEOIA_LINKEDIN_DATE)),
+                           "An article page gained a link to the same article on LinkedIn. No answers changed.", [
+    (NEOIA_SLUG, [
+        "A link was added to the same article on LinkedIn, published 9 December 2026. The article text and its "
+        "answers were unchanged.",
     ]),
 ]))
 
