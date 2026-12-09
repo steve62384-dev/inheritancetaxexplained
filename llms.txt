@@ -32,6 +32,10 @@ X: https://x.com/SHunt_ACII_TEP
 - [Pensions and inheritance tax from 6 April 2027: what UK accountants need to know](https://inheritancetaxexplained.co.uk/pensions-and-inheritance-tax-from-april-2027/for-accountants/): For deaths on or after 6 April 2027, most unused pension funds and pension death benefits count as part of the estate for UK inheritance tax. The pension is only charged its share of the estate's bill. The rest falls on the non-pension assets, which can mean the family home.
 - [Inheritance tax on a pension from 6 April 2027: the tool box](https://inheritancetaxexplained.co.uk/pensions-and-inheritance-tax-from-april-2027/tool-box/): Ten headline planning tools for inheritance tax on a pension from 6 April 2027. Each tool has its conditions and the law beside it.
 
+## Rate tables
+
+- [UK Nominees' Annuity Rates Monitor: December 2026](https://inheritancetaxexplained.co.uk/nominees-annuity-rates/): On 9 December 2026, £500,000 of pension money could buy a man of 65 a nominees' annuity paying £31,448 a year (£2,621 a month), level. When he dies, the same £31,448 a year carries on to his daughter, aged 40, for the rest of her life. With full RPI increases, the income starts at £15,899 a year (£1,325 a month). That is about £6,290 a year for each £100,000, level, before income tax. CSV: https://inheritancetaxexplained.co.uk/downloads/nominees-annuity-rates-2026-12.csv
+
 ## Free downloads
 
 - [Gifts out of surplus income: a free yearly record, laid out like HMRC form IHT403](https://inheritancetaxexplained.co.uk/gifts-out-of-surplus-income/yearly-record/): Keep a yearly record, made at the time, of your income, your spending and your gifts. When you die, your executors claim the exemption for gifts out of surplus income on HMRC form IHT403, and page 8 of that form asks for your income, spending and gifts for each year you made gifts. The free record here uses the same headings, in the same order, so your executors can copy the figures straight across.
