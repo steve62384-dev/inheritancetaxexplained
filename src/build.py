@@ -3849,6 +3849,11 @@ def corrections_page():
 """
 
 
+PP_MENTION_URL = "https://professionalparaplanner.co.uk/iht-and-pensions-webinar-your-question-answered/"
+PP_MENTION_TITLE = "IHT and pensions webinar: your question answered"
+ABOUT_MODIFIED = max(TODAY, date(2026, 12, 10))  # Professional Paraplanner mention added
+
+
 def about_page():
     url = ABOUT_URL
     title = "About Steve Hunt ACII TEP"
@@ -3877,10 +3882,19 @@ def about_page():
         "about": {"@id": f"{SITE}/#steve-hunt"},
         "dateCreated": ABOUT_PUBLISHED,
         "datePublished": ABOUT_PUBLISHED,
-        "dateModified": TODAY.isoformat(),
+        "dateModified": ABOUT_MODIFIED.isoformat(),
         "publishingPrinciples": CORRECTIONS_URL,
     }
-    ld = {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page]}
+    person = person_ld()
+    person["subjectOf"] = [{
+        "@type": "Article",
+        "headline": PP_MENTION_TITLE,
+        "url": PP_MENTION_URL,
+        "datePublished": "2026-12-10",
+        "author": {"@type": "Person", "name": "Neil Jones", "jobTitle": "Senior Technical Engagement Manager, Standard Life"},
+        "publisher": {"@type": "Organization", "name": "Professional Paraplanner"},
+    }]
+    ld = {"@context": "https://schema.org", "@graph": [website_ld(), person, page]}
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -3905,7 +3919,7 @@ def about_page():
 <article>
 <p class="kicker">About the author</p>
 <h1>Steve Hunt ACII TEP</h1>
-<p class="byline">Chartered Insurance Risk Manager and Trust and Estate Practitioner &middot; Last updated {nice_date(TODAY)}</p>
+<p class="byline">Chartered Insurance Risk Manager and Trust and Estate Practitioner &middot; Last updated {nice_date(ABOUT_MODIFIED)}</p>
 <p>{esc(bio)}</p>
 
 <h2 id="qualifications">Qualifications</h2>
@@ -3933,6 +3947,9 @@ def about_page():
 
 <h2 id="method">How the answers are backed up</h2>
 <p>Every answer gives its sources, each labelled by the kind of authority it carries: the law, case law, HMRC's published view, dated provider evidence, published sources, or Steve's own analysis or experience. Where his reading goes beyond settled law, it is labelled as his analysis, with HMRC's published position beside it. Corrections are dated and logged. <a href="{CORRECTIONS_PATH}">Sources, method and corrections</a>.</p>
+
+<h2 id="press">In the professional press</h2>
+<p><a href="{PP_MENTION_URL}" target="_blank" rel="noopener">{esc(PP_MENTION_TITLE)}</a> (Professional Paraplanner, 10 December 2026). Neil Jones, Senior Technical Engagement Manager at Standard Life, answered a question on nominees' annuities and inheritance tax, and wrote that Standard Life is "aware of Stephen Hunt's media content on the subject".</p>
 
 <h2 id="elsewhere">Elsewhere</h2>
 <ul>
@@ -6161,7 +6178,7 @@ def sitemap():
             + [(ACC_URL, ACC_PUBLISHED), (TOOL_URL, TOOL_UPDATED)]
             + [(NEOIA_URL, NEOIA_MODIFIED), (NEOI_URL, NEOI_PUBLISHED)]
             + ([(NAR_URL, NAR_UPDATED)] if INCLUDE_NAR else [])
-            + [(ABOUT_URL, TODAY.isoformat())]
+            + [(ABOUT_URL, ABOUT_MODIFIED.isoformat())]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())])
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
