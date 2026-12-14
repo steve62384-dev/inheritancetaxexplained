@@ -43,6 +43,7 @@ X: https://x.com/SHunt_ACII_TEP
 ## Articles
 
 - [Can I give away my surplus income free of inheritance tax?](https://inheritancetaxexplained.co.uk/gifts-out-of-surplus-income/): Regular gifts out of surplus income can be free of inheritance tax straight away, with no seven-year wait and no cash limit. The rules, trusts and premiums.
+- [Is buying a nominees' annuity a lifetime gift for inheritance tax from April 2027?](https://inheritancetaxexplained.co.uk/is-buying-a-nominees-annuity-a-lifetime-gift/): Before 6 April 2027, buying a nominees' annuity (also called a non-dependant annuity) with pension money may be a lifetime gift for inheritance tax. From 6 April 2027, on my reading of the Inheritance Tax Act 1984, buying a nominees' annuity is not a lifetime gift where the pension is held under a trust. The reason is four words in the Act, "other than settled property", which apply to pensions again from that date. HMRC has not confirmed this reading, and no court has decided it.
 
 ## Sources and corrections
 
