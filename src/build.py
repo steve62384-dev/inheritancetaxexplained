@@ -3741,7 +3741,7 @@ def home_page():
 {guides_only_html}
 {accountants_home_html()}
 {neoi_home_html()}
-{nar_home_html()}{author_box()}
+{nar_home_html()}{nalg_home_html()}{author_box()}
 <p class="disclaimer">Everything on this site is education only. It is not advice, not a personal recommendation, and not an invitation to do business. Tax rules change, and nothing here takes account of your circumstances.</p>
 </main>
 {footer_html()}
@@ -3766,6 +3766,7 @@ def corrections_page():
     titles[TOOL_SLUG] = TOOL_SHORT_TITLE
     titles[NEOI_SLUG] = NEOI_SHORT_TITLE
     titles[NEOIA_SLUG] = NEOIA_SHORT_TITLE
+    titles[NALG_SLUG] = NALG_SHORT_TITLE
     if INCLUDE_NAR:
         titles[NAR_SLUG] = "Nominees' annuity rates"
     if INCLUDE_EVIDENCE:
@@ -6171,6 +6172,296 @@ if INCLUDE_NAR:
 
 
 
+# ---------------------------------------------------------------------------
+# Article: Is buying a nominees' annuity a lifetime gift for inheritance tax from April 2027?
+# Published on LinkedIn and on this site on 14 December 2026. The words are data/nalg_article.md,
+# the words agreed for LinkedIn, unchanged. The headings, bold phrases and links below match the LinkedIn layout.
+# ---------------------------------------------------------------------------
+
+NALG_SLUG = "is-buying-a-nominees-annuity-a-lifetime-gift"
+NALG_PATH = f"/{NALG_SLUG}/"
+NALG_URL = f"{SITE}{NALG_PATH}"
+NALG_PUBLISHED = "2026-12-14"
+NALG_MODIFIED = NALG_PUBLISHED
+NALG_READ = "14 December 2026"
+NALG_TITLE = "Is buying a nominees' annuity a lifetime gift for inheritance tax from April 2027?"
+NALG_SHORT_TITLE = "Nominees' annuity: is buying one a lifetime gift? The article"
+NALG_SEO_TITLE = "Nominees' annuity: a lifetime gift for inheritance tax?"
+NALG_DESC = ("Before 6 April 2027, buying a nominees' annuity may be a lifetime gift for inheritance tax. "
+             "From then, on one reading of the Act, it is not. Both sides.")
+NALG_COVER = "/images/nominees-annuity-lifetime-gift.jpg"
+NALG_COVER_ALT = ("An older man and his grown-up daughter at a kitchen table, reading a folder of pension papers: "
+                  "Mr Miggins and his daughter Amy, the made-up example in this article on whether buying a "
+                  "nominees' annuity is a lifetime gift for inheritance tax.")
+NALG_CAPTION = ("Mr Miggins and his daughter Amy go through his pension papers. Did his estate get smaller on the "
+                "day he bought the nominees' annuity?")
+ARTICLES["nalg"] = (
+    NALG_TITLE,
+    "https://www.linkedin.com/pulse/buying-nominees-annuity-lifetime-gift-inheritance-tax-hunt-acii-tep-ukjhf/",
+)
+NALG_H2 = ["The short answer", "Does a pension member have a right or a power?",
+           "What is a nominees' annuity, and what is a lifetime gift for inheritance tax?",
+           "Is a pension member's choice of benefit a right or a power for inheritance tax?",
+           "What changes for pensions and inheritance tax on 6 April 2027?",
+           "What is the case against this reading of the inheritance tax law?",
+           "So is buying a nominees' annuity a lifetime gift for inheritance tax or not?",
+           "Quick questions on the nominees' annuity and inheritance tax", "Technical notes"]
+# (start of the paragraph, exact words to make bold)
+NALG_STRONG = [
+    ("Before 6 April 2027, buying a nominees' annuity (also called", "may be a lifetime gift"),
+    ("Before 6 April 2027, buying a nominees' annuity (also called",
+     "is not a lifetime gift where the pension is held under a trust"),
+    ("Before 6 April 2027, buying a nominees' annuity (also called", '"other than settled property"'),
+    ("Before 6 April 2027, buying a nominees' annuity (also called",
+     "HMRC has not confirmed this reading, and no court has decided it."),
+    ("On further examination", "The member's choice can be both a right and a power."),
+    ("So the whole question comes down", "what a pension member owns while he is alive"),
+    ("Section 272 then deals", 'Property "does not include a settlement power".'),
+    ("In my simple words", "a right he owns, a power he does not own"),
+    ("Four words come back into play", "everything hinges on those four words"),
+    ("I think the removal of section 151(4)", "the law of unforeseen consequences"),
+    ("There is a real case against", "There is a real case against, and readers should weigh it."),
+    ("Until HMRC or a court confirms", "a lifetime gift is possible on either side of 6 April 2027"),
+]
+_NALG_L = "https://www.legislation.gov.uk/ukpga/1984/51/section/"
+# (start of the paragraph, exact words to link, address)
+NALG_LINKS = [
+    ("My article of 24 September", "Osborne's Get Out of Jail Card Under Attack", ARTICLES["jail"][1]),
+    ("1. Inheritance Tax Act 1984", "section 3(1)", _NALG_L + "3"),
+    ("2. Section 5(1)", "Section 5(1)", _NALG_L + "5"),
+    ("3. Section 43", "Section 43", _NALG_L + "43"),
+    ("4. Section 47A", "Section 47A", _NALG_L + "47A"),
+    ("4. Section 47A", "Finance Act 2002, section 119", "https://www.legislation.gov.uk/ukpga/2002/23/section/119"),
+    ("5. Section 272", "Section 272", _NALG_L + "272"),
+    ("6. Section 151(4)", "Section 151(4)", _NALG_L + "151"),
+    ("6. Section 151(4)", "Finance Act 2026, section 69(9)", "https://www.legislation.gov.uk/ukpga/2026/11/section/69"),
+    ("6. Section 151(4)", "section 71", "https://www.legislation.gov.uk/ukpga/2026/11/section/71"),
+    ("7. Section 150A", "Section 150A", _NALG_L + "150A"),
+    ("8. Section 3A", "Section 3A", _NALG_L + "3A"),
+    ("8. Section 3A", "Section 12(2ZA)", _NALG_L + "12"),
+    ("9. Finance Act 2004", "Finance Act 2004, Schedule 28, paragraph 27AA",
+     "https://www.legislation.gov.uk/ukpga/2004/12/schedule/28/paragraph/27AA"),
+    ("10. Melville", "Melville v IRC [2001] EWCA Civ 1247", "https://www.bailii.org/ew/cases/EWCA/Civ/2001/1247.html"),
+    ("11. HMRC v Parry", "HMRC v Parry and others [2020] UKSC 35", "https://supremecourt.uk/cases/uksc-2018-0208"),
+    ("12. HMRC technical note", "HMRC technical note, Inheritance Tax on pensions",
+     "https://www.gov.uk/government/publications/inheritance-tax-on-pensions-technical-note/technical-note-inheritance-tax-on-pensions"),
+    ("12. HMRC technical note", "IHTM17035", "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm17035"),
+]
+# Questions and answers for the page's structured data. Every answer is made of sentences taken from the article.
+NALG_FAQ_EXTRA = [
+    ("What is a nominees' annuity?",
+     "A nominees' annuity is a pension annuity that carries on paying an income, after the member dies, to someone "
+     "who is not the member's dependant, such as a grown-up son or daughter (Finance Act 2004, Schedule 28, "
+     "paragraph 27AA)."),
+    ("What is a lifetime gift for inheritance tax?",
+     "A lifetime gift, in inheritance tax law, is a \"transfer of value\". A transfer of value is something a person "
+     "does that makes his estate smaller (Inheritance Tax Act 1984, section 3(1))."),
+    ("What changes for pensions and inheritance tax on 6 April 2027?",
+     "Section 151(4) says that, for a pension, section 5(2) is read as if the words \"other than settled property\" "
+     "were not there. The Finance Act 2026 removes section 151(4) from 6 April 2027. The four words then apply to "
+     "pensions again."),
+    ("What is the case against this reading of the inheritance tax law?",
+     "HMRC's technical note says the 2027 changes \"do not alter the existing position for lifetime transfers\" "
+     "(paragraph 11.2.5). No court has decided whether a pension member's choice of benefit is a settlement power."),
+]
+
+
+def nalg_parse():
+    """Read the article text (data/nalg_article.md) and return its blocks: (kind, text or list)."""
+    raw = open(os.path.join(HERE, "data", "nalg_article.md"), encoding="utf-8").read()
+    parts = [b.strip() for b in raw.split("\n\n") if b.strip()]
+    assert parts[0] == NALG_TITLE, parts[0]
+    blocks, notes = [], False
+    for b in parts[1:]:
+        if b.startswith("By Steve Hunt"):
+            continue
+        if b in NALG_H2:
+            blocks.append(("h2", b)); notes = (b == "Technical notes")
+            continue
+        lines = b.split("\n")
+        if notes:
+            blocks.extend(("note", l) for l in lines); continue
+        if all(l.startswith("- ") for l in lines):
+            blocks.append(("ul", [l[2:] for l in lines]))
+        else:
+            assert len(lines) == 1, b
+            blocks.append(("p", b))
+    assert [t for k, t in blocks if k == "h2"] == NALG_H2
+    return blocks
+
+
+def nalg_short_answer():
+    return [t for k, t in nalg_parse() if k == "p"][0]
+
+
+_NALG_USED = set()
+
+
+def _nalg_inline(t):
+    out = esc(t)
+    for anc, ph in NALG_STRONG:
+        if t.startswith(anc):
+            assert esc(ph) in out, (anc, ph)
+            out = out.replace(esc(ph), f"<strong>{esc(ph)}</strong>", 1); _NALG_USED.add((anc, ph))
+    for anc, ph, url in NALG_LINKS:
+        if t.startswith(anc):
+            assert esc(ph) in out, (anc, ph)
+            out = out.replace(esc(ph), f'<a href="{url}">{esc(ph)}</a>', 1); _NALG_USED.add((anc, ph))
+    return out
+
+
+def nalg_faq(blocks):
+    text = " ".join(x for k, t in blocks for x in (t if isinstance(t, list) else [t]))
+    faq = [(NALG_TITLE, nalg_short_answer())] + list(NALG_FAQ_EXTRA)
+    quick, on = [], False
+    for k, t in blocks:
+        if k == "h2":
+            on = t.startswith("Quick questions")
+        elif on and k == "p" and "? " in t:
+            q, a = t.split("? ", 1)
+            quick.append((q + "?", a))
+    assert len(quick) == 3, quick
+    faq += quick
+    for q, a in faq:
+        for sent in re.split(r'(?<=[.)])\s+(?=[A-Z"])', a):
+            assert sent in text, sent
+    return faq
+
+
+def nalg_related_html():
+    title, link = ARTICLES["nalg"]
+    guide = [g for g in GUIDES if g["slug"] == "nominees-annuity/guide"][0]
+    more = [f'<a href="/what-is-a-nominees-annuity/">{esc(V7_TITLE)}</a>',
+            f'<a href="/{guide["slug"]}/">{esc(guide["title"])}</a>']
+    if INCLUDE_NAR:
+        more.append(f'<a href="{NAR_PATH}">{esc(NAR_NAME)}</a>')
+    return (f'<div class="related"><p><strong>On LinkedIn:</strong> <a href="{link}" target="_blank" rel="noopener">'
+            f'{esc(title)}</a>, the same article, published {nice_date(date.fromisoformat(NALG_PUBLISHED))}</p>'
+            f'<p><strong>More on this site:</strong> ' + " &middot; ".join(more) + '</p></div>')
+
+
+def nalg_ld(faq, short):
+    url = NALG_URL
+    page = {
+        "@type": ["WebPage", "Article"],
+        "@id": url, "url": url, "name": NALG_TITLE, "headline": NALG_TITLE,
+        "description": NALG_DESC, "abstract": short,
+        "image": [f"{SITE}{NALG_COVER}"], "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": NALG_PUBLISHED, "dateModified": NALG_MODIFIED, "lastReviewed": NALG_PUBLISHED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Inheritance tax", "Nominees' annuity", "Non-dependant annuity", "Lifetime gifts",
+                   "Pensions and inheritance tax from 6 April 2027", "Settlement power")],
+        "keywords": "nominees' annuity, non-dependant annuity, lifetime gift, transfer of value, inheritance tax, "
+                    "pensions, 6 April 2027, settlement power, settled property, section 272, section 47A, "
+                    "section 151(4), Inheritance Tax Act 1984, Finance Act 2026",
+        "citation": [{"@type": "CreativeWork", "name": ph, "url": u} for _, ph, u in NALG_LINKS],
+        "relatedLink": [ARTICLES["nalg"][1], f"{SITE}/what-is-a-nominees-annuity/"],
+    }
+    faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
+             "mainEntity": [{"@type": "Question", "name": q,
+                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+
+
+def nalg_home_html():
+    return (f'<h2 id="articles" style="border:0;margin-top:1.6em">Articles</h2>\n'
+            f'<p><a href="{NALG_PATH}">{esc(NALG_TITLE)}</a> {esc(NALG_DESC)}</p>\n')
+
+
+def nalg_page():
+    blocks = nalg_parse()
+    short = nalg_short_answer()
+    faq = nalg_faq(blocks)
+    assert len(NALG_SEO_TITLE) <= 60 and len(NALG_DESC) <= 160, (len(NALG_SEO_TITLE), len(NALG_DESC))
+    published = nice_date(date.fromisoformat(NALG_PUBLISHED))
+    _NALG_USED.clear()
+    out, toc, i = [], [], 0
+    while i < len(blocks):
+        k, t = blocks[i]
+        if k == "h2" and t == "The short answer":
+            assert blocks[i + 1][0] == "p"
+            out.append(f'<section class="answer" id="short-answer"><h2>{esc(t)}</h2><p>{_nalg_inline(blocks[i + 1][1])}</p></section>')
+            out.append(f'<figure class="cover"><img src="{NALG_COVER}" alt="{esc(NALG_COVER_ALT)}" width="1600" height="900" decoding="async">'
+                       f'<figcaption>{esc(NALG_CAPTION)}</figcaption></figure>')
+            out.append('@@TOC@@')
+            i += 2
+            continue
+        if k == "h2":
+            hid = slugify(t)
+            toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
+            out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
+        elif k == "ul":
+            out.append("<ul>" + "".join(f"<li>{_nalg_inline(x)}</li>" for x in t) + "</ul>")
+        elif k == "note":
+            out.append(f'<p class="note">{_nalg_inline(t)}</p>')
+        else:
+            out.append(f"<p>{_nalg_inline(t)}</p>")
+        i += 1
+    missing = [x for x in NALG_STRONG if x not in _NALG_USED] + [x[:2] for x in NALG_LINKS if x[:2] not in _NALG_USED]
+    assert not missing, missing
+    toc_html = "\n".join(toc)
+    toc_block = f'<nav class="toc" aria-label="On this page">\n<p>On this page</p>\n<ol>\n{toc_html}\n</ol>\n</nav>'
+    body = "\n".join(toc_block if x == "@@TOC@@" else x for x in out)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(NALG_SEO_TITLE)}</title>
+<meta name="description" content="{esc(NALG_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{NALG_URL}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(NALG_TITLE)}">
+<meta property="og:description" content="{esc(NALG_DESC)}">
+<meta property="og:url" content="{NALG_URL}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{SITE}{NALG_COVER}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="{esc(NALG_COVER_ALT)}">
+<meta property="article:published_time" content="{NALG_PUBLISHED}">
+<meta property="article:modified_time" content="{NALG_MODIFIED}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{NALG_COVER}">
+<meta name="twitter:image:alt" content="{esc(NALG_COVER_ALT)}">
+<style>{CSS}{NEOI_CSS}.cover figcaption{{font-size:.9rem;color:var(--muted);margin-top:.5em}}</style>
+{ld_script(nalg_ld(faq, short))}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">Nominees' annuity &middot; Article</p>
+<h1>{esc(NALG_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {NALG_READ}</p>
+{body}
+{nalg_related_html()}
+</article>
+{author_box()}
+<p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This article describes the law and HMRC's published position as at {NALG_READ}, which can change. Mr Miggins and Amy are a made-up example. HMRC has not confirmed the reading of the Inheritance Tax Act 1984 set out in this article, and no court has decided it. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(NALG_PUBLISHED)),
+                           "A new article page was published. No answers changed.", [
+    (NALG_SLUG, [
+        "Published: Is buying a nominees' annuity a lifetime gift for inheritance tax from April 2027? The article "
+        "sets out a reading of sections 5(2), 47A, 151(4) and 272 of the Inheritance Tax Act 1984, the case against "
+        "that reading, and technical notes. The same article was published on LinkedIn on the same day.",
+    ]),
+]))
+TODAY = max(TODAY, date.fromisoformat(NALG_PUBLISHED))
+
+
+
 def sitemap():
     urls = ([(SITE + "/", TODAY.isoformat())]
             + [(f"{SITE}/{v['slug']}/", v["modified"]) for v in VIDEOS]
@@ -6178,6 +6469,7 @@ def sitemap():
             + [(ACC_URL, ACC_PUBLISHED), (TOOL_URL, TOOL_UPDATED)]
             + [(NEOIA_URL, NEOIA_MODIFIED), (NEOI_URL, NEOI_PUBLISHED)]
             + ([(NAR_URL, NAR_UPDATED)] if INCLUDE_NAR else [])
+            + [(NALG_URL, NALG_MODIFIED)]
             + [(ABOUT_URL, ABOUT_MODIFIED.isoformat())]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())])
@@ -6225,7 +6517,8 @@ def llms_txt():
     lines += ["", "## Free downloads", "",
               f"- [{NEOI_TITLE}]({NEOI_URL}): {NEOI_SHORT}"]
     lines += ["", "## Articles", "",
-              f"- [{NEOIA_TITLE}]({NEOIA_URL}): {NEOIA_DESC}"]
+              f"- [{NEOIA_TITLE}]({NEOIA_URL}): {NEOIA_DESC}",
+              f"- [{NALG_TITLE}]({NALG_URL}): {nalg_short_answer()}"]
     lines += [
         "",
         "## Sources and corrections",
@@ -6280,6 +6573,7 @@ def main():
     write(f"{TOOL_SLUG}/index.html", tool_box_page())
     write(f"{NEOI_SLUG}/index.html", neoi_page())
     write(f"{NEOIA_SLUG}/index.html", neoia_page())
+    write(f"{NALG_SLUG}/index.html", nalg_page())
     if INCLUDE_NAR:
         for _, _, ks in NAR_FAQ:
             for k in ks:
