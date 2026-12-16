@@ -3135,13 +3135,13 @@ def footer_html():
 </div></footer>"""
 
 
-def author_box():
+def author_box(slug=""):
     return f"""<section class="author" id="about-the-author">
 <div>
 <h2>About Steve Hunt ACII TEP</h2>
 <p>Steve Hunt is a Chartered Insurance Risk Manager, an Associate of the Chartered Insurance Institute (ACII), and a Trust and Estate Practitioner (TEP), a full member of STEP. He has worked in UK financial services since 1980, in pensions, protection and estate planning. He writes about inheritance tax, the April 2027 pension changes, annuities, whole of life assurance and trusts.</p>
 <p><a href="{ABOUT_PATH}">More about Steve</a> &middot; <a href="{LINKEDIN}" rel="me">LinkedIn profile and articles</a> &middot; <a href="{YOUTUBE_CHANNEL}" rel="me">YouTube channel</a> &middot; <a href="{X_PROFILE}" rel="me">X</a> &middot; <a href="{CORRECTIONS_PATH}">How these answers are sourced</a></p>
-</div>
+{pp_mention_html(slug)}</div>
 </section>"""
 
 
@@ -3456,7 +3456,7 @@ def video_page(v):
 {transcript_html}
 </section>
 
-{author_box()}
+{author_box(v['slug'])}
 {DISCLAIMER.format(asat=v.get('as_at', AS_AT))}
 </article>
 </main>
@@ -3676,7 +3676,7 @@ def guide_page(g):
 {articles_html}
 </ul>
 
-{author_box()}
+{author_box(g['slug'])}
 <p class="disclaimer">This guide is education only. It is not advice, not a personal recommendation, and not an invitation to do business. It describes the law and HMRC's published position as at {esc(nice_date(date.fromisoformat(g['reviewed'])))}, which can change, and it says where an answer is Steve's own reading rather than settled law. Nothing here takes account of your circumstances.</p>
 </article>
 </main>
@@ -3853,6 +3853,17 @@ def corrections_page():
 
 PP_MENTION_URL = "https://professionalparaplanner.co.uk/iht-and-pensions-webinar-your-question-answered/"
 PP_MENTION_TITLE = "IHT and pensions webinar: your question answered"
+# 16 December 2026: a quiet line on the five nominees' annuity pages, under About Steve Hunt
+PP_MENTION_SLUGS = {"nominees-annuity", "nominees-annuity/guide", "what-is-a-nominees-annuity",
+                    "nominees-annuity-rates", "is-buying-a-nominees-annuity-a-lifetime-gift"}
+
+
+def pp_mention_html(slug):
+    if slug not in PP_MENTION_SLUGS:
+        return ""
+    return (f'<p>Standard Life referred to Steve Hunt\'s work on nominees\' annuities in '
+            f'<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">Professional Paraplanner, '
+            f'10 December 2026</a>.</p>\n')
 ABOUT_MODIFIED = max(TODAY, date(2026, 12, 10))  # Professional Paraplanner mention added
 
 
@@ -6145,7 +6156,7 @@ def nar_page():
 {faq_html}
 <p>Read more: <a href="/nominees-annuity/guide/">the full guide, The nominees' annuity: every question answered</a> &middot; <a href="/nominees-annuity/">the nominees' annuity video and transcript</a></p>
 </article>
-{author_box()}
+{author_box(NAR_SLUG)}
 <p class="disclaimer">This page is education only. It is not advice, not a personal recommendation, and not an invitation to do business. The rates are illustrations from live quotes on {NAR_RATES_NICE}, before income tax, and they change often. The law is described as at {NAR_RATES_NICE}, and it can change. Nothing here takes account of your circumstances. Steve Hunt is an adviser with Raven Wealth, the firm that obtained the quotes.</p>
 </main>
 {footer_html()}
@@ -6444,7 +6455,7 @@ def nalg_page():
 {body}
 {nalg_related_html()}
 </article>
-{author_box()}
+{author_box(NALG_SLUG)}
 <p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This article describes the law and HMRC's published position as at {NALG_READ}, which can change. Mr Miggins and Amy are a made-up example. HMRC has not confirmed the reading of the Inheritance Tax Act 1984 set out in this article, and no court has decided it. Contains public sector information licensed under the Open Government Licence v3.0.</p>
 </main>
 {footer_html()}
@@ -6750,6 +6761,16 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(CMCI_PUBLISHED)),
     ]),
 ]))
 TODAY = max(TODAY, date.fromisoformat(CMCI_PUBLISHED))
+
+# 16 December 2026: the Professional Paraplanner line on the nominees' annuity pages
+PP_LINE_DATE = "2026-12-16"
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(PP_LINE_DATE)),
+                           "A line was added to five pages. No answers changed.", [
+    (NALG_SLUG, [
+        "Added under About Steve Hunt on the five nominees' annuity pages: Standard Life referred to Steve Hunt's "
+        "work on nominees' annuities in Professional Paraplanner on 10 December 2026, with a link to the article.",
+    ]),
+]))
 
 
 
