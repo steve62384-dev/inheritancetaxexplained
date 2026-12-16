@@ -3767,6 +3767,7 @@ def corrections_page():
     titles[NEOI_SLUG] = NEOI_SHORT_TITLE
     titles[NEOIA_SLUG] = NEOIA_SHORT_TITLE
     titles[NALG_SLUG] = NALG_SHORT_TITLE
+    titles[CMCI_SLUG] = CMCI_SHORT_TITLE
     if INCLUDE_NAR:
         titles[NAR_SLUG] = "Nominees' annuity rates"
     if INCLUDE_EVIDENCE:
@@ -6331,7 +6332,8 @@ def nalg_faq(blocks):
 def nalg_related_html():
     title, link = ARTICLES["nalg"]
     guide = [g for g in GUIDES if g["slug"] == "nominees-annuity/guide"][0]
-    more = [f'<a href="/what-is-a-nominees-annuity/">{esc(V7_TITLE)}</a>',
+    more = [f'<a href="/can-my-children-inherit-my-annuity/">Can my children inherit my annuity? Inheritance tax from April 2027</a>',
+            f'<a href="/what-is-a-nominees-annuity/">{esc(V7_TITLE)}</a>',
             f'<a href="/{guide["slug"]}/">{esc(guide["title"])}</a>']
     if INCLUDE_NAR:
         more.append(f'<a href="{NAR_PATH}">{esc(NAR_NAME)}</a>')
@@ -6369,6 +6371,7 @@ def nalg_ld(faq, short):
 
 def nalg_home_html():
     return (f'<h2 id="articles" style="border:0;margin-top:1.6em">Articles</h2>\n'
+            + cmci_home_html() +
             f'<p><a href="{NALG_PATH}">{esc(NALG_TITLE)}</a> {esc(NALG_DESC)}</p>\n')
 
 
@@ -6462,6 +6465,294 @@ TODAY = max(TODAY, date.fromisoformat(NALG_PUBLISHED))
 
 
 
+# ---------------------------------------------------------------------------
+# Article: Can my children inherit my annuity? Inheritance tax from April 2027
+# Published on LinkedIn and on this site on 16 December 2026. The words are data/cmci_article.md: the words agreed
+# for LinkedIn (master version 5), unchanged, except that the gift box link goes to this site's page and the five
+# quick questions agreed for the website version sit before the closing line.
+# ---------------------------------------------------------------------------
+
+CMCI_SLUG = "can-my-children-inherit-my-annuity"
+CMCI_PATH = f"/{CMCI_SLUG}/"
+CMCI_URL = f"{SITE}{CMCI_PATH}"
+CMCI_PUBLISHED = "2026-12-16"
+CMCI_MODIFIED = CMCI_PUBLISHED
+CMCI_READ = "15 December 2026"
+CMCI_TITLE = "Can my children inherit my annuity? Inheritance tax from April 2027"
+CMCI_SHORT_TITLE = "Can my children inherit my annuity? The article"
+CMCI_SEO_TITLE = "Can my children inherit my annuity? Inheritance tax 2027"
+CMCI_DESC = ("Can your children inherit your annuity? Guarantee period, value protection and nominees' annuity "
+             "compared under the April 2027 inheritance tax rules.")
+CMCI_COVER = "/images/can-my-children-inherit-my-annuity.jpg"
+CMCI_COVER_ALT = ("Mr Miggins, a made-up retired father, at his kitchen table with his grown-up daughter Amy and his "
+                  "son, going through his annuity papers and asking whether his children can inherit his annuity "
+                  "under the April 2027 inheritance tax rules.")
+CMCI_CAPTION = "Mr Miggins with his daughter Amy and his son, talking over his annuity at the kitchen table."
+ARTICLES["cmci"] = (
+    CMCI_TITLE,
+    "https://www.linkedin.com/pulse/can-my-children-inherit-annuity-inheritance-tax-from-hunt-acii-tep-7ddae/",
+)
+_CMCI_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+_CMCI_URL = re.compile(r"https?://[^\s<>\"]+")
+CMCI_CSS = """
+.toc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:12px 18px;margin:1.4em 0}
+.toc p{margin:0 0 .3em;font-weight:600;color:var(--navy)}
+.toc ol{margin:0;padding-left:1.3em}
+.toc li{margin:.25em 0}
+.tablewrap{overflow-x:auto;margin:1em 0 .4em}
+table.figures{border-collapse:collapse;width:100%;font-size:.95rem}
+table.figures th,table.figures td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+table.figures thead th{border-bottom:2px solid var(--gold)}
+.giftbox{background:var(--ivory);border:1px solid var(--rule);border-left:4px solid var(--gold);padding:12px 18px;margin:1.6em 0;border-radius:4px}
+.giftbox p{margin:.6em 0}
+ol.notes li{color:var(--muted);font-size:.95rem;margin:.45em 0;overflow-wrap:anywhere}
+.cover figcaption{font-size:.9rem;color:var(--muted);margin-top:.5em}
+"""
+
+
+def _cmci_inline(t):
+    """Markdown bold, [text](link) and bare web addresses to HTML. Everything else is escaped."""
+    out, pos = [], 0
+    tokens = []
+    for m in _CMCI_LINK.finditer(t):
+        tokens.append((m.start(), m.end(), "link", m.group(1), m.group(2)))
+    for m in _CMCI_URL.finditer(t):
+        if any(s <= m.start() < e for s, e, *_ in tokens):
+            continue
+        url = m.group(0).rstrip(".,);")
+        tokens.append((m.start(), m.start() + len(url), "url", url, url))
+    tokens.sort()
+    for s, e, kind, text, url in tokens:
+        out.append(_cmci_bold(t[pos:s]))
+        ext = url.startswith("http")
+        attr = ' target="_blank" rel="noopener"' if ext and "inheritancetaxexplained.co.uk" not in url else ""
+        out.append(f'<a href="{esc(url)}"{attr}>{_cmci_bold(text)}</a>')
+        pos = e
+    out.append(_cmci_bold(t[pos:]))
+    return "".join(out)
+
+
+def _cmci_bold(s):
+    out, pos = [], 0
+    for m in BOLD.finditer(s):
+        out.append(esc(s[pos:m.start()]))
+        out.append(f"<strong>{esc(m.group(1))}</strong>")
+        pos = m.end()
+    out.append(esc(s[pos:]))
+    return "".join(out)
+
+
+def cmci_parse():
+    """Read data/cmci_article.md and return blocks: (kind, payload)."""
+    raw = open(os.path.join(HERE, "data", "cmci_article.md"), encoding="utf-8").read()
+    parts = [b.strip("\n") for b in raw.split("\n\n") if b.strip()]
+    assert parts[0] == "# " + CMCI_TITLE, parts[0]
+    blocks, i = [], 1
+    while i < len(parts):
+        b = parts[i]
+        lines = b.split("\n")
+        if b.startswith("By Steve Hunt"):
+            pass
+        elif b.startswith("**The short answer.**"):
+            blocks.append(("short", b[len("**The short answer.**"):].strip()))
+        elif b.startswith("## "):
+            blocks.append(("h2", b[3:].strip()))
+        elif b.startswith(">"):
+            paras, cur = [], []
+            for l in lines:
+                s = l.lstrip(">").strip()
+                if not s:
+                    if cur:
+                        paras.append(" ".join(cur)); cur = []
+                else:
+                    cur.append(s)
+            if cur:
+                paras.append(" ".join(cur))
+            blocks.append(("box", paras))
+        elif all(l.startswith("|") for l in lines):
+            rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
+            assert set("".join(rows[1])) <= set("-: "), rows[1]
+            blocks.append(("table", (rows[0], rows[2:])))
+        elif all(l.startswith("- ") for l in lines):
+            blocks.append(("ul", [l[2:] for l in lines]))
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            blocks.append(("ol", [l.split(". ", 1)[1] for l in lines]))
+        else:
+            assert len(lines) == 1, b
+            blocks.append(("p", b))
+        i += 1
+    return blocks
+
+
+def cmci_short_answer():
+    return [t for k, t in cmci_parse() if k == "short"][0]
+
+
+def cmci_plain(t):
+    t = _CMCI_LINK.sub(lambda m: m.group(1), t)
+    return BOLD.sub(lambda m: m.group(1), t)
+
+
+def cmci_faq(blocks):
+    faq, on = [], False
+    for k, t in blocks:
+        if k == "h2":
+            on = t.startswith("Quick questions")
+        elif on and k == "p" and t.startswith("**"):
+            q, a = t[2:].split("** ", 1)
+            faq.append((q, a))
+    assert len(faq) == 5, faq
+    return faq
+
+
+def cmci_related_html():
+    title, link = ARTICLES["cmci"]
+    more = [f'<a href="{NALG_PATH}">{esc(NALG_TITLE)}</a>',
+            f'<a href="/what-is-a-nominees-annuity/">{esc(V7_TITLE)}</a>',
+            '<a href="/pensions-and-inheritance-tax-from-april-2027/">Pensions and inheritance tax from April 2027</a>']
+    if INCLUDE_NAR:
+        more.append(f'<a href="{NAR_PATH}">{esc(NAR_NAME)}</a>')
+    return (f'<div class="related"><p><strong>On LinkedIn:</strong> <a href="{link}" target="_blank" rel="noopener">'
+            f'{esc(title)}</a>, the same article, published {nice_date(date.fromisoformat(CMCI_PUBLISHED))}</p>'
+            f'<p><strong>More on this site:</strong> ' + " &middot; ".join(more) + '</p></div>')
+
+
+def cmci_ld(faq, short):
+    url = CMCI_URL
+    cites = []
+    for k, t in cmci_parse():
+        if k == "ol" and any("legislation.gov.uk" in x or "gov.uk" in x for x in t):
+            for x in t:
+                for m in _CMCI_URL.finditer(x):
+                    u = m.group(0).rstrip(".,);")
+                    if u not in [c["url"] for c in cites] and "inheritancetaxexplained" not in u:
+                        cites.append({"@type": "CreativeWork", "url": u})
+    page = {
+        "@type": ["WebPage", "Article"],
+        "@id": url, "url": url, "name": CMCI_TITLE, "headline": CMCI_TITLE,
+        "description": CMCI_DESC, "abstract": cmci_plain(short),
+        "image": {"@type": "ImageObject", "url": f"{SITE}{CMCI_COVER}", "width": 1600, "height": 900,
+                  "caption": CMCI_CAPTION, "description": CMCI_COVER_ALT},
+        "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": CMCI_PUBLISHED, "dateModified": CMCI_MODIFIED, "lastReviewed": CMCI_PUBLISHED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Inheritance tax", "Annuities", "Guarantee period", "Value protection",
+                   "Nominees' annuity", "Non-dependant annuity", "Pensions and inheritance tax from 6 April 2027")],
+        "keywords": "can my children inherit my annuity, annuity inheritance tax, guarantee period, value protection, "
+                    "annuity protection lump sum, nominees' annuity, non-dependant annuity, joint life annuity, "
+                    "excluded benefit, section 150A, Inheritance Tax Act 1984, Finance Act 2026, 6 April 2027",
+        "citation": cites,
+        "relatedLink": [ARTICLES["cmci"][1], NALG_URL, f"{SITE}/what-is-a-nominees-annuity/"],
+    }
+    faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
+             "mainEntity": [{"@type": "Question", "name": q,
+                             "acceptedAnswer": {"@type": "Answer", "text": cmci_plain(a)}} for q, a in faq]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+
+
+def cmci_home_html():
+    return f'<p><a href="{CMCI_PATH}">{esc(CMCI_TITLE)}</a> {esc(CMCI_DESC)}</p>\n'
+
+
+def cmci_page():
+    blocks = cmci_parse()
+    short = cmci_short_answer()
+    faq = cmci_faq(blocks)
+    assert len(CMCI_SEO_TITLE) <= 60 and len(CMCI_DESC) <= 160, (len(CMCI_SEO_TITLE), len(CMCI_DESC))
+    published = nice_date(date.fromisoformat(CMCI_PUBLISHED))
+    out, toc = [], []
+    notes = False
+    for k, t in blocks:
+        if k == "short":
+            out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
+            out.append(f'<figure class="cover"><img src="{CMCI_COVER}" alt="{esc(CMCI_COVER_ALT)}" width="1600" height="900" decoding="async">'
+                       f'<figcaption>{esc(CMCI_CAPTION)}</figcaption></figure>')
+            out.append('@@TOC@@')
+        elif k == "h2":
+            hid = slugify(t)
+            notes = (t == "Technical notes")
+            toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
+            out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
+        elif k == "ul":
+            out.append("<ul>" + "".join(f"<li>{_cmci_inline(x)}</li>" for x in t) + "</ul>")
+        elif k == "ol":
+            cls = ' class="notes"' if notes else ""
+            out.append(f"<ol{cls}>" + "".join(f"<li>{_cmci_inline(x)}</li>" for x in t) + "</ol>")
+        elif k == "table":
+            head, rows = t
+            th = "".join(f'<th scope="col">{_cmci_inline(c)}</th>' for c in head)
+            body = "".join("<tr>" + "".join((f'<th scope="row">{_cmci_inline(c)}</th>' if j == 0 else f"<td>{_cmci_inline(c)}</td>")
+                                            for j, c in enumerate(r)) + "</tr>" for r in rows)
+            out.append(f'<div class="tablewrap"><table class="figures"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>')
+        elif k == "box":
+            out.append('<aside class="giftbox">' + "".join(f"<p>{_cmci_inline(p)}</p>" for p in t) + "</aside>")
+        else:
+            cls = ' class="note"' if notes else ""
+            out.append(f"<p{cls}>{_cmci_inline(t)}</p>")
+    toc_block = ('<nav class="toc" aria-label="On this page">\n<p>On this page</p>\n<ol>\n' + "\n".join(toc)
+                 + '\n</ol>\n</nav>')
+    body = "\n".join(toc_block if x == "@@TOC@@" else x for x in out)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(CMCI_SEO_TITLE)}</title>
+<meta name="description" content="{esc(CMCI_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{CMCI_URL}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(CMCI_TITLE)}">
+<meta property="og:description" content="{esc(CMCI_DESC)}">
+<meta property="og:url" content="{CMCI_URL}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{SITE}{CMCI_COVER}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="{esc(CMCI_COVER_ALT)}">
+<meta property="article:published_time" content="{CMCI_PUBLISHED}">
+<meta property="article:modified_time" content="{CMCI_MODIFIED}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{CMCI_COVER}">
+<meta name="twitter:image:alt" content="{esc(CMCI_COVER_ALT)}">
+<style>{CSS}{NEOI_CSS}{CMCI_CSS}</style>
+{ld_script(cmci_ld(faq, short))}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">Annuities &middot; Article</p>
+<h1>{esc(CMCI_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {CMCI_READ} &middot; Last reviewed {published}</p>
+{body}
+{cmci_related_html()}
+</article>
+{author_box()}
+<p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This article describes the law and HMRC's published position as at {CMCI_READ}, which can change. Mr Miggins, Amy and Mr Miggins's brother are a made-up example; the quotes are real quotes from 6 December 2026 and change daily. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(CMCI_PUBLISHED)),
+                           "A new article page was published. No answers changed.", [
+    (CMCI_SLUG, [
+        "Published: Can my children inherit my annuity? Inheritance tax from April 2027. The article compares a "
+        "guarantee period, value protection and a nominees' annuity under section 150A of the Inheritance Tax Act "
+        "1984 from 6 April 2027, with a worked example from real quotes and technical notes. The same article was "
+        "published on LinkedIn on the same day.",
+    ]),
+]))
+TODAY = max(TODAY, date.fromisoformat(CMCI_PUBLISHED))
+
+
+
 def sitemap():
     urls = ([(SITE + "/", TODAY.isoformat())]
             + [(f"{SITE}/{v['slug']}/", v["modified"]) for v in VIDEOS]
@@ -6470,6 +6761,7 @@ def sitemap():
             + [(NEOIA_URL, NEOIA_MODIFIED), (NEOI_URL, NEOI_PUBLISHED)]
             + ([(NAR_URL, NAR_UPDATED)] if INCLUDE_NAR else [])
             + [(NALG_URL, NALG_MODIFIED)]
+            + [(CMCI_URL, CMCI_MODIFIED)]
             + [(ABOUT_URL, ABOUT_MODIFIED.isoformat())]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())])
@@ -6518,7 +6810,8 @@ def llms_txt():
               f"- [{NEOI_TITLE}]({NEOI_URL}): {NEOI_SHORT}"]
     lines += ["", "## Articles", "",
               f"- [{NEOIA_TITLE}]({NEOIA_URL}): {NEOIA_DESC}",
-              f"- [{NALG_TITLE}]({NALG_URL}): {nalg_short_answer()}"]
+              f"- [{NALG_TITLE}]({NALG_URL}): {nalg_short_answer()}",
+              f"- [{CMCI_TITLE}]({CMCI_URL}): {cmci_plain(cmci_short_answer())}"]
     lines += [
         "",
         "## Sources and corrections",
@@ -6574,6 +6867,7 @@ def main():
     write(f"{NEOI_SLUG}/index.html", neoi_page())
     write(f"{NEOIA_SLUG}/index.html", neoia_page())
     write(f"{NALG_SLUG}/index.html", nalg_page())
+    write(f"{CMCI_SLUG}/index.html", cmci_page())
     if INCLUDE_NAR:
         for _, _, ks in NAR_FAQ:
             for k in ks:
