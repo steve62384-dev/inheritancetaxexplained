@@ -6649,6 +6649,7 @@ def cmci_ld(faq, short):
         "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
         "datePublished": CMCI_PUBLISHED, "dateModified": CMCI_MODIFIED, "lastReviewed": CMCI_PUBLISHED,
         "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "video": {"@id": f"{url}#video"},
         "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
         "about": [{"@type": "Thing", "name": n} for n in
                   ("Inheritance tax", "Annuities", "Guarantee period", "Value protection",
@@ -6662,7 +6663,7 @@ def cmci_ld(faq, short):
     faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
              "mainEntity": [{"@type": "Question", "name": q,
                              "acceptedAnswer": {"@type": "Answer", "text": cmci_plain(a)}} for q, a in faq]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, cmci_video_ld(), faqld]}
 
 
 def cmci_home_html():
@@ -6682,10 +6683,14 @@ def cmci_page():
             out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
             out.append(f'<figure class="cover"><img src="{CMCI_COVER}" alt="{esc(CMCI_COVER_ALT)}" width="1600" height="900" decoding="async">'
                        f'<figcaption>{esc(CMCI_CAPTION)}</figcaption></figure>')
+            out.append(cmci_video_top())
             out.append('@@TOC@@')
         elif k == "h2":
             hid = slugify(t)
             notes = (t == "Technical notes")
+            if notes:
+                toc.append('<li><a href="#transcript">Video: chapters and full transcript</a></li>')
+                out.append(cmci_transcript_section())
             toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
             out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
         elif k == "ul":
@@ -6738,7 +6743,7 @@ def cmci_page():
 <article>
 <p class="kicker">Annuities &middot; Article</p>
 <h1>{esc(CMCI_TITLE)}</h1>
-<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {CMCI_READ} &middot; Last reviewed {published}</p>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {CMCI_READ} &middot; Last reviewed {published} &middot; Video {CMCI_VIDEO['duration_text']} and <a href="#transcript">full transcript</a> added {nice_date(date.fromisoformat(V10_VIDEO_RELEASE))}</p>
 {body}
 {cmci_related_html()}
 </article>
@@ -6769,6 +6774,105 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(PP_LINE_DATE)),
     (NALG_SLUG, [
         "Added under About Steve Hunt on the five nominees' annuity pages: Standard Life referred to Steve Hunt's "
         "work on nominees' annuities in Professional Paraplanner on 10 December 2026, with a link to the article.",
+    ]),
+]))
+
+
+# Video 10, published on YouTube on 16 December 2026, sits on the article page above, with its chapters and full
+# transcript. data/v10_transcript.tsv holds the words of the timed captions published on YouTube, one line per caption,
+# with the start time of each caption (seconds rounded down, kept inside its chapter).
+V10_VIDEO_RELEASE = "2026-12-16"
+CMCI_VIDEO = {
+    "slug": CMCI_SLUG,
+    "id": "Vv2Sqhfqs_U",
+    "number": 10,
+    "title": "Can my children inherit my annuity? UK inheritance tax, April 2027",
+    "meta_description": ("Can your children inherit your annuity when you die? In the UK, yes, but only if you choose a "
+                         "guarantee period, value protection or a joint life annuity with your child on the day you buy "
+                         "the annuity. For deaths on or after 6 April 2027, a guarantee period and value protection count "
+                         "towards your estate for inheritance tax. A nominees' annuity (a non-dependant annuity), bought "
+                         "together with your own lifetime annuity, is left out of your estate when you die (section 150A, "
+                         "Inheritance Tax Act 1984)."),
+    "published_iso": "2026-12-16T15:26:00+00:00",  # time the video went Public on YouTube (about 15:26)
+    "duration_iso": "PT25M7S",
+    "seconds": 1507,
+    "duration_text": "25 min",
+    "keywords": ["can my children inherit my annuity", "annuity inheritance tax", "nominees' annuity",
+                 "non-dependant annuity", "annuity guarantee period", "annuity value protection",
+                 "joint life annuity", "section 150A Inheritance Tax Act 1984", "pensions and inheritance tax 2027"],
+    "chapters": [
+        (0, "Can my children inherit my annuity? (UK)"),
+        (38, "The short answer: three ways an annuity can pay your children"),
+        (138, "What happens to an annuity when you die?"),
+        (230, "Inheritance tax on annuities from 6 April 2027"),
+        (326, "Is an annuity guarantee period taxed when I die?"),
+        (382, "Is annuity value protection taxed when I die?"),
+        (434, "What is a nominees' annuity or non-dependant annuity?"),
+        (489, "Is a joint life annuity with my child free of inheritance tax?"),
+        (569, "Who pays inheritance tax on an annuity?"),
+        (643, "Income tax on an inherited annuity: before and after 75"),
+        (744, "Guarantee period v value protection v nominees' annuity"),
+        (802, "Worked example: \u00a3200,000 annuity, real quotes and the tax"),
+        (1068, "Does April 2027 affect an annuity I already have?"),
+        (1199, "Is buying a nominees' annuity a lifetime gift?"),
+        (1294, "Seven catches with a nominees' annuity"),
+        (1444, "Roy Jenkins, and the next question: single life or joint life whole of life?"),
+    ],
+    "notes": [
+        {"phrase": "when he referred to it as a voluntary levy",
+         "kind": "Source note",
+         "date": date(2026, 12, 16),
+         "text": "Hansard, House of Commons, 19 March 1986, volume 94, column 325. His words: \"If people die old, "
+                 "it is, broadly speaking, a voluntary levy paid by those who distrust their heirs more than they "
+                 "dislike the Inland Revenue.\"",
+         "sources": ["hansard1986", "fa1986s100"]},
+    ],
+    "transcript_file": "v10_transcript.tsv",
+}
+CMCI_VIDEO_THUMB = f"/images/{CMCI_SLUG}-video.jpg"
+
+
+def cmci_video_top():
+    v = CMCI_VIDEO
+    return (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0" '
+            f'title="{esc(v["title"])}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; '
+            f'encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
+            f'allowfullscreen></iframe></div>\n'
+            f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
+            f'<a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a> &middot; '
+            f'<a href="#transcript">Chapters and full transcript</a></p>')
+
+
+def cmci_transcript_section():
+    v = CMCI_VIDEO
+    chapters_html = "\n".join(
+        f'<li><a class="t" href="{yt_watch(v["id"], s) if s else yt_watch(v["id"])}" target="_blank" rel="noopener">{mmss(s)}</a> '
+        f'<a href="#t{s}">{esc(n)}</a></li>'
+        for s, n in v["chapters"]
+    )
+    return f"""<section class="transcript" id="transcript">
+<h2>Video: chapters and full transcript</h2>
+<p class="note">This is what is said in the video, with the figures written as numbers. Timestamps open the video at that point. The words are not changed after publication: where something said needs correcting or qualifying, a dated note sits beside it. The narration in the middle of the video uses a digital clone of Steve Hunt's voice. The words are his own.</p>
+<h3 id="chapters">In this video</h3>
+<ol class="chapters">
+{chapters_html}
+</ol>
+{transcript_html_for(v)}
+</section>"""
+
+
+def cmci_video_ld():
+    ld = video_object_ld(CMCI_VIDEO)
+    ld["thumbnailUrl"] = [f"{SITE}{CMCI_VIDEO_THUMB}", f"https://i.ytimg.com/vi/{CMCI_VIDEO['id']}/maxresdefault.jpg"]
+    return ld
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(V10_VIDEO_RELEASE)),
+                           "A video was added to an article page. No answers changed.", [
+    (CMCI_SLUG, [
+        "Added: the video Can my children inherit my annuity? UK inheritance tax, April 2027, with its chapters and "
+        "full transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference. The article "
+        "text and its answers were unchanged.",
     ]),
 ]))
 
