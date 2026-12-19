@@ -3415,14 +3415,15 @@ def video_page(v):
 <h1>{esc(v['title'])}</h1>
 <p class="byline">By <a href="#about-the-author">Steve Hunt ACII TEP</a> &middot; Published {pub_text} &middot; <a href="{CORRECTIONS_PATH}">Last reviewed {nice_date(v.get('reviewed_date', REVIEWED))}</a> &middot; Video {v['duration_text']} &middot; Full transcript below</p>
 
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}?rel=0" title="{esc(v['title'])}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p class="watch"><a href="{yt_watch(v['id'])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a></p>
+
 <section class="answer" id="short-answer">
 <h2>The short answer</h2>
 {''.join(f'<p>{esc(p)}</p>' for p in v['short_answer'])}
 {sources_html(v['short_sources'])}
 </section>
 {guide_top}
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}?rel=0" title="{esc(v['title'])}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<p class="watch"><a href="{yt_watch(v['id'])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a></p>
 
 <h2 id="chapters">In this video</h2>
 <ol class="chapters">
@@ -5504,7 +5505,7 @@ NEOIA_THUMB_ALT = ("Steve Hunt ACII TEP beside the words Gifts out of surplus in
 def neoia_video_top():
     v = NEOIA_VIDEO
     return (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0" '
-            f'title="{esc(v["title"])}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; '
+            f'title="{esc(v["title"])}" allow="accelerometer; autoplay; clipboard-write; '
             f'encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
             f'allowfullscreen></iframe></div>\n'
             f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
@@ -5648,9 +5649,9 @@ def neoia_page():
                 continue
             if not seen_first:
                 seen_first = True
+                out.append(neoia_video_top())
                 out.append(f'<section class="answer" id="short-answer"><p>{_neoia_inline(t)}</p></section>')
                 out.append(f'<figure class="cover"><img src="{NEOIA_COVER}" alt="{esc(NEOIA_COVER_ALT)}" width="1600" height="893" decoding="async"></figure>')
-                out.append(neoia_video_top())
                 out.append('@@TOC@@')
                 continue
             out.append(f"<p>{_neoia_inline(t)}</p>")
@@ -6680,10 +6681,10 @@ def cmci_page():
     notes = False
     for k, t in blocks:
         if k == "short":
+            out.append(cmci_video_top())
             out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
             out.append(f'<figure class="cover"><img src="{CMCI_COVER}" alt="{esc(CMCI_COVER_ALT)}" width="1600" height="900" decoding="async">'
                        f'<figcaption>{esc(CMCI_CAPTION)}</figcaption></figure>')
-            out.append(cmci_video_top())
             out.append('@@TOC@@')
         elif k == "h2":
             hid = slugify(t)
@@ -6835,7 +6836,7 @@ CMCI_VIDEO_THUMB = f"/images/{CMCI_SLUG}-video.jpg"
 def cmci_video_top():
     v = CMCI_VIDEO
     return (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0" '
-            f'title="{esc(v["title"])}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; '
+            f'title="{esc(v["title"])}" allow="accelerometer; autoplay; clipboard-write; '
             f'encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
             f'allowfullscreen></iframe></div>\n'
             f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
