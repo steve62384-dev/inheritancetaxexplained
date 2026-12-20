@@ -17,7 +17,8 @@ import html
 import json
 import os
 import re
-from datetime import date
+from datetime import date, datetime, time
+from zoneinfo import ZoneInfo
 
 from guides import GUIDES as ALL_GUIDES, WOL_GUIDE_RELEASE
 
@@ -40,6 +41,11 @@ CII_TITLES = "https://www.cii.co.uk/about-us/professional-standards/using-cii-de
 CIRM_REGISTER = "https://www.regulated-professions.service.gov.uk/professions/chartered-insurance-risk-manager"
 STEP_SITE = "https://www.step.org/"
 TODAY = date(2026, 10, 3)
+
+
+def london_datetime(d):
+    """A date as an ISO 8601 date and time at 09:00 UK time, with its offset."""
+    return datetime.combine(d, time(9, 0), ZoneInfo("Europe/London")).isoformat()
 WOL_GUIDE_SLUG = "whole-of-life-assurance/guide"
 WOL_GUIDE_IN_BUILD = any(g["slug"] == WOL_GUIDE_SLUG for g in GUIDES)
 if WOL_GUIDE_IN_BUILD:
@@ -3894,9 +3900,10 @@ def about_page():
         "isPartOf": {"@id": f"{SITE}/#website"},
         "mainEntity": {"@id": f"{SITE}/#steve-hunt"},
         "about": {"@id": f"{SITE}/#steve-hunt"},
-        "dateCreated": ABOUT_PUBLISHED,
+        # Google wants a full date and time here (ProfilePage dateCreated and dateModified)
+        "dateCreated": london_datetime(date.fromisoformat(ABOUT_PUBLISHED)),
         "datePublished": ABOUT_PUBLISHED,
-        "dateModified": ABOUT_MODIFIED.isoformat(),
+        "dateModified": london_datetime(ABOUT_MODIFIED),
         "publishingPrinciples": CORRECTIONS_URL,
     }
     person = person_ld()
