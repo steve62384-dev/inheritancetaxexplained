@@ -3871,7 +3871,7 @@ def pp_mention_html(slug):
     return (f'<p>Standard Life referred to Steve Hunt\'s work on nominees\' annuities in '
             f'<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">Professional Paraplanner, '
             f'10 December 2026</a>.</p>\n')
-ABOUT_MODIFIED = max(TODAY, date(2026, 12, 10))  # Professional Paraplanner mention added
+ABOUT_MODIFIED = max(TODAY, date(2026, 12, 21))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record
 
 
 def about_page():
@@ -3958,6 +3958,9 @@ def about_page():
 <ul>
 {chr(10).join(pages)}
 </ul>
+
+<h2 id="ideas">Steve's ideas, with dates</h2>
+<p>Steve keeps a dated record of the inheritance tax ideas and names he has published, with links to each original and to a copy kept by the Internet Archive's Wayback Machine: <a href="/steve-hunt-inheritance-tax-ideas/">Steve Hunt's inheritance tax ideas and names: a dated record</a>.</p>
 
 <h2 id="articles">LinkedIn articles behind these pages</h2>
 <p>The pages draw on Steve's LinkedIn articles, which set out his reasoning at greater length.</p>
@@ -6886,6 +6889,313 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(V10_VIDEO_RELEASE)),
 
 
 
+# ---------------------------------------------------------------------------
+# Steve Hunt's inheritance tax ideas and names: a dated record (published 21 December 2026)
+# Words agreed by Steve on 21 December 2026 after a 5AI round (ChatGPT, Grok, Perplexity, Gemini,
+# independent Claude). Each date is the date the original carries; the Wayback copies were saved 21 Dec 2026.
+# ---------------------------------------------------------------------------
+IDEAS_SLUG = "steve-hunt-inheritance-tax-ideas"
+IDEAS_PATH = f"/{IDEAS_SLUG}/"
+IDEAS_URL = f"{SITE}{IDEAS_PATH}"
+IDEAS_PUBLISHED = "2026-12-21"
+IDEAS_MODIFIED = "2026-12-21"
+IDEAS_TITLE = "Steve Hunt's inheritance tax ideas and names: a dated record"
+IDEAS_DESC = ("Certainty³, Twice Removed, the smart home income plan, the sharing rule and more: what each is and "
+              "the date Steve Hunt ACII TEP published it.")
+IDEAS_SHORT = ("Steve Hunt ACII TEP has published seven inheritance tax ideas in 2026. Four of them carry names he "
+               "published: Certainty³ (5 February), Twice Removed (9 September), the smart home income plan "
+               "(28 October) and the sharing rule (3 November). He also wrote about nominees' annuities (29 July) and "
+               "about health and annuities (26 August), and on 4 December he published a free yearly record for "
+               "gifts out of surplus income. Each entry below says what the idea is, when Steve Hunt ACII TEP "
+               "published it, and where to read the original.")
+WAYBACK = "https://web.archive.org/web/"
+IPAPER_URL = ("https://inews.co.uk/inews-lifestyle/money/pensions-and-retirement/"
+              "tactic-could-protect-pension-inheritance-tax-raid-risks-4731525")
+IPAPER_TITLE = "The tactic that could protect your pension from inheritance tax raid, and the risks"
+TWICE_REMOVED_URL = "https://www.linkedin.com/pulse/twice-removed-chartered-risk-manager-trust-estate-practitioner-iagqe/"
+
+# One entry per idea: anchor, heading, body paragraphs (HTML), published line, original (title, url, date, kind),
+# Wayback copy, related page on this site, and the defined term if Steve published the name.
+IDEAS = [
+    {
+        "id": "certainty-cubed",
+        "q": "What is Certainty³ (Certainty cubed)?",
+        "body": [
+            'Certainty³ (said "Certainty cubed") uses guaranteed pension income to pay the premiums on a whole of '
+            'life assurance policy written in trust. The pension income can come from a final salary pension or from '
+            'an annuity bought with pension money. Certainty³ uses pension income, not a purchased life annuity bought '
+            'with savings. In Steve\'s words: "Guaranteed income funding guaranteed premiums to create a guaranteed '
+            'outcome." Steve Hunt ACII TEP gave Certainty³ its name on 5 February 2026.',
+        ],
+        "published": "LinkedIn, 5 February 2026.",
+        "orig": (ARTICLES["certainties"][0], ARTICLES["certainties"][1] + "/", "2026-02-05", "Article"),
+        "wayback": WAYBACK + "20261221094503/https://www.linkedin.com/pulse/two-certainties-life-death-taxes-after-forty-six-i-steve-hunt-5yfjf/",
+        "related": ("/whole-of-life-assurance/", "Whole of life assurance on this website"),
+        "term": ("Certainty³", ["Certainty cubed", "Certainty 3"],
+                 "Using guaranteed pension income to pay the premiums on a whole of life assurance policy written in trust."),
+    },
+    {
+        "id": "nominees-annuities",
+        "q": "What has Steve Hunt written about nominees' annuities and inheritance tax?",
+        "body": [
+            "A nominees' annuity, also called a non-dependant annuity, is a pension income for life, paid after you "
+            "die to someone you chose who is not your dependant, such as a son or daughter aged 23 or over. Nominees' "
+            "annuities have been in UK pension law since 6 April 2015 (Finance Act 2004, Schedule 28, paragraph 27AA). "
+            "On 29 July 2026 Steve Hunt ACII TEP wrote that he could find no mainstream insurer that had ever marketed "
+            "a nominees' annuity, and that the April 2027 inheritance tax changes to pensions could bring nominees' "
+            "annuities into use. On 9 December 2026 he published nominees' annuity rates for December 2026.",
+        ],
+        "published": "LinkedIn, 29 July 2026. Rates: this website, 9 December 2026.",
+        "orig": (ARTICLES["killed"][0], ARTICLES["killed"][1] + "/", "2026-07-29", "Article"),
+        "wayback": WAYBACK + "20261221094014/https://www.linkedin.com/pulse/george-osborne-killed-annuity-market-one-sentence-he-steve-hunt-vi1gc/",
+        "related": ("/what-is-a-nominees-annuity/", "What is a nominees' annuity? on this website"),
+        "extra": (NAR_PATH, "Nominees' annuity rates, December 2026",
+                  WAYBACK + "20261221093128/https://inheritancetaxexplained.co.uk/nominees-annuity-rates/"),
+        "term": None,
+    },
+    {
+        "id": "her-health-is-the-gatekeeper",
+        "q": 'What does "her health is the gatekeeper" mean?',
+        "body": [
+            "On 26 August 2026, writing about a widow who inherits her husband's pension, Steve Hunt ACII TEP said: "
+            '"Her health is the gatekeeper." The widow\'s health decides her choices. While she is in good health, she '
+            "can still get whole of life assurance. Poorer health can mean more income for life from an annuity bought "
+            "with the pension money. From April 2027, pension money left unused counts in her estate for inheritance "
+            "tax, and an annuity turns the pension money into income. In Steve's example, the annuity income pays the "
+            "whole of life premiums, and any income left over can be given away as gifts out of surplus income.",
+        ],
+        "published": "LinkedIn, 26 August 2026.",
+        "orig": (ARTICLES["husband"][0], ARTICLES["husband"][1] + "/", "2026-08-26", "Article"),
+        "wayback": WAYBACK + "20261221095639/https://www.linkedin.com/pulse/your-husband-left-you-500000-pension-could-cost-tax-steve-hunt-mjiae/?trk=public_profile_article_view",
+        "related": ("/pensions-and-inheritance-tax-from-april-2027/", "Pensions and inheritance tax from April 2027 on this website"),
+        "term": None,
+    },
+    {
+        "id": "twice-removed",
+        "q": "What is Twice Removed?",
+        "body": [
+            "Twice Removed is an inheritance tax idea built around the family home. Twice Removed takes money out of an "
+            "estate twice. First, a share of the home goes into a trust, and once the person who gave it has lived "
+            "seven years, that share is out of their estate for inheritance tax. Second, the rent paid to the trust "
+            "takes more money out of the estate every year, as a payment rather than a gift. In Steve's example, Mr "
+            "and Mrs Miggins each put a share of their home into their own trust, set up in their lifetime (an "
+            "interest in possession trust). They keep living in the home and pay the trusts a full market rent for "
+            "the shares the trusts own. A purchased life annuity can help pay the rent. In Steve's words, rent paid at "
+            'full market value "is a commercial transaction and not a gift". Steve Hunt ACII TEP published the name '
+            "Twice Removed on 9 September 2026.",
+        ],
+        "published": "LinkedIn, 9 September 2026.",
+        "orig": ("Twice Removed", TWICE_REMOVED_URL, "2026-09-09", "Article"),
+        "wayback": WAYBACK + "20261221093900/" + TWICE_REMOVED_URL,
+        "related": None,
+        "term": ("Twice Removed", [],
+                 "An inheritance tax idea built around the family home that takes money out of an estate twice: a "
+                 "share of the home into a lifetime trust, then a full market rent paid to the trust."),
+    },
+    {
+        "id": "smart-home-income-plan",
+        "q": "What is a smart home income plan?",
+        "body": [
+            "A smart home income plan, or smart HIP, is a home income plan with a dial. A lifetime mortgage buys a "
+            "purchased life annuity. Each year the mortgage interest is either paid or left to roll up (added to the "
+            "loan), to hold the estate just under £2 million. Above £2 million, the residence nil rate band is taken "
+            "away at £1 for every £2 (Inheritance Tax Act 1984, section 8D). From April 2027, unused pension money "
+            "counts towards the £2 million. A smart HIP uses a lifetime mortgage and a purchased life annuity, both on "
+            "sale today, and is a way of using the two together. Steve Hunt ACII TEP gave the smart HIP its name on "
+            "28 October 2026.",
+        ],
+        "published": "LinkedIn, 28 October 2026 (where he also called it HIP 3.0). Full name on this website: 29 October 2026.",
+        "orig": (ARTICLES["mansion"][0], ARTICLES["mansion"][1], "2026-10-28", "Article"),
+        "wayback": WAYBACK + "20261221095604/https://www.linkedin.com/pulse/government-launch-its-own-equity-release-scheme-tax-hunt-acii-tep-ywf9e/?trk=public_profile_article_view",
+        "related": ("/smart-home-income-plan/", "What is a smart home income plan? on this website"),
+        "term": ("Smart home income plan", ["Smart HIP", "HIP 3.0"],
+                 "A home income plan with a dial: a lifetime mortgage buys a purchased life annuity, and each year the "
+                 "interest is paid or rolled up to hold the estate just under £2 million."),
+    },
+    {
+        "id": "sharing-rule",
+        "q": "What is the sharing rule for pensions and inheritance tax?",
+        "body": [
+            "The sharing rule is how the inheritance tax bill is shared across everything in an estate, in proportion "
+            "to value (Inheritance Tax Act 1984, section 265). From 6 April 2027, most unused pensions count as part "
+            "of the estate (Finance Act 2026). In Steve's example, the pension is one fifth of the estate, so one fifth "
+            "of the inheritance tax bill falls on the pension. A separate rule, section 226B, lets the pension scheme "
+            "pay the pension's share straight to HMRC, but the scheme cannot pay more than that share. In the same "
+            "made-up example, using 2026/27 rates and allowances, a £500,000 pension costs one family £516,000 in tax: "
+            "£300,000 of extra inheritance tax and £216,000 of income tax. Steve Hunt ACII TEP gave the sharing rule "
+            "its name on 3 November 2026.",
+        ],
+        "published": "this website, 3 November 2026.",
+        "orig": ("How much of my pension will be taxed when I die? A 103% UK example",
+                 f"{SITE}/how-much-of-my-pension-will-be-taxed-when-i-die/", "2026-11-03", "WebPage"),
+        "wayback": WAYBACK + "20261221092731/https://inheritancetaxexplained.co.uk/how-much-of-my-pension-will-be-taxed-when-i-die/",
+        "related": None,
+        "term": ("The sharing rule", ["Sharing rule"],
+                 "How the inheritance tax bill is shared across everything in an estate in proportion to value "
+                 "(Inheritance Tax Act 1984, section 265), including a pension from 6 April 2027."),
+    },
+    {
+        "id": "gifts-out-of-surplus-income-yearly-record",
+        "q": "What is the gifts out of surplus income yearly record?",
+        "body": [
+            "The gifts out of surplus income yearly record is a free form Steve Hunt ACII TEP published on 4 December "
+            "2026 for people who make regular gifts out of their surplus income (Inheritance Tax Act 1984, section "
+            "21). The yearly record uses the same headings, in the same order, as page 8 of HMRC form IHT403 "
+            "(version 06/26), so executors can copy the figures straight across. The yearly record comes with a gift "
+            "log and a one-page letter of intent, in Excel and PDF.",
+        ],
+        "published": "this website, 4 December 2026.",
+        "orig": (NEOI_TITLE, NEOI_URL, "2026-12-04", "DigitalDocument"),
+        "wayback": WAYBACK + "20261221093106/https://inheritancetaxexplained.co.uk/gifts-out-of-surplus-income/yearly-record/",
+        "related": None,
+        "term": None,
+    },
+]
+
+
+def ideas_entry_html(n, idea):
+    parts = [f'<h2 id="{idea["id"]}">{n}. {esc(idea["q"])}</h2>']
+    parts += [f"<p>{esc(p)}</p>" for p in idea["body"]]
+    title, url, _, _ = idea["orig"]
+    links = [f'<a href="{esc(url)}"' + ('' if url.startswith(SITE) else ' target="_blank" rel="noopener"')
+             + f'>Read the original: {esc(title)}</a>',
+             f'<a href="{esc(idea["wayback"])}" target="_blank" rel="noopener">Wayback Machine copy, saved 21 December 2026</a>']
+    if idea.get("extra"):
+        epath, etitle, ewb = idea["extra"]
+        links.append(f'<a href="{epath}">{esc(etitle)}</a> (<a href="{esc(ewb)}" target="_blank" rel="noopener">Wayback copy</a>)')
+    if idea.get("related"):
+        rpath, rtitle = idea["related"]
+        links.append(f'<a href="{rpath}">{esc(rtitle)}</a>')
+    parts.append(f'<p><strong>Published:</strong> {esc(idea["published"])}</p>')
+    parts.append("<ul>" + "".join(f"<li>{l}</li>" for l in links) + "</ul>")
+    return "\n".join(parts)
+
+
+def ideas_ld():
+    url = IDEAS_URL
+    person_id = {"@id": f"{SITE}/#steve-hunt"}
+    terms = []
+    items = []
+    for n, idea in enumerate(IDEAS, 1):
+        title, ourl, odate, okind = idea["orig"]
+        item = {"@type": okind, "headline": title, "name": title, "url": ourl, "datePublished": odate,
+                "author": person_id, "archivedAt": idea["wayback"], "inLanguage": "en-GB"}
+        if okind == "DigitalDocument":
+            item["isAccessibleForFree"] = True
+            item["encodingFormat"] = ["application/pdf",
+                                      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]
+        if idea["term"]:
+            tname, alts, tdesc = idea["term"]
+            term = {"@type": "DefinedTerm", "@id": f"{url}#{idea['id']}", "name": tname, "description": tdesc,
+                    "url": f"{url}#{idea['id']}", "inDefinedTermSet": {"@id": f"{url}#names"},
+                    "subjectOf": {"@type": okind if okind != "DigitalDocument" else "CreativeWork", "url": ourl,
+                                  "datePublished": odate, "author": person_id}}
+            if alts:
+                term["alternateName"] = alts
+            terms.append(term)
+            item["about"] = {"@id": f"{url}#{idea['id']}"}
+        items.append({"@type": "ListItem", "position": n, "name": idea["q"], "url": f"{url}#{idea['id']}", "item": item})
+    person = person_ld()
+    person["subjectOf"] = [
+        {"@type": "NewsArticle", "headline": IPAPER_TITLE, "url": IPAPER_URL, "datePublished": "2026-08-27",
+         "publisher": {"@type": "Organization", "name": "i"}},
+        {"@type": "Article", "headline": PP_MENTION_TITLE, "url": PP_MENTION_URL, "datePublished": "2026-12-10",
+         "author": {"@type": "Person", "name": "Neil Jones", "jobTitle": "Senior Technical Engagement Manager, Standard Life"},
+         "publisher": {"@type": "Organization", "name": "Professional Paraplanner"}},
+    ]
+    page = {
+        "@type": "CollectionPage",
+        "@id": url,
+        "url": url,
+        "name": IDEAS_TITLE,
+        "headline": IDEAS_TITLE,
+        "description": IDEAS_DESC,
+        "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": person_id,
+        "about": person_id,
+        "datePublished": IDEAS_PUBLISHED,
+        "dateModified": london_datetime(date.fromisoformat(IDEAS_MODIFIED)),
+        "publishingPrinciples": CORRECTIONS_URL,
+        "mainEntity": {"@id": f"{url}#ideas"},
+    }
+    item_list = {"@type": "ItemList", "@id": f"{url}#ideas", "name": "Inheritance tax ideas published by Steve Hunt ACII TEP",
+                 "numberOfItems": len(items), "itemListElement": items}
+    term_set = {"@type": "DefinedTermSet", "@id": f"{url}#names", "name": "Names published by Steve Hunt ACII TEP",
+                "creator": person_id, "hasDefinedTerm": terms}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "About Steve Hunt", "item": ABOUT_URL},
+        {"@type": "ListItem", "position": 3, "name": IDEAS_TITLE, "item": url}]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, crumbs]}
+
+
+def ideas_page():
+    url = IDEAS_URL
+    contents = "".join(f'<li><a href="#{i["id"]}">{esc(i["q"])}</a></li>' for i in IDEAS)
+    entries = "\n\n".join(ideas_entry_html(n, i) for n, i in enumerate(IDEAS, 1))
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(IDEAS_TITLE)}</title>
+<meta name="description" content="{esc(IDEAS_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(IDEAS_TITLE)}">
+<meta property="og:description" content="{esc(IDEAS_DESC)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="{london_datetime(date.fromisoformat(IDEAS_PUBLISHED))}">
+<meta property="article:modified_time" content="{london_datetime(date.fromisoformat(IDEAS_MODIFIED))}">
+<style>{CSS}</style>
+{ld_script(ideas_ld())}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">A dated record</p>
+<h1>{esc(IDEAS_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a> &middot; Published {nice_date(date.fromisoformat(IDEAS_PUBLISHED))} &middot; Last updated {nice_date(date.fromisoformat(IDEAS_MODIFIED))}</p>
+
+<h2 id="short-answer">The short answer</h2>
+<p>{esc(IDEAS_SHORT)}</p>
+<p>Steve Hunt (Stephen Hunt) ACII TEP is a Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980. <a href="{ABOUT_PATH}">More about Steve</a>.</p>
+
+<nav aria-label="On this page"><p><strong>On this page</strong></p><ol>{contents}</ol></nav>
+
+{entries}
+
+<h2 id="press">Who else has written about Steve Hunt's work?</h2>
+<ul>
+<li>The i Paper named and quoted Steve Hunt ACII TEP in <a href="{IPAPER_URL}" target="_blank" rel="noopener">"{esc(IPAPER_TITLE)}"</a> (27 August 2026).</li>
+<li>In Professional Paraplanner, Standard Life's Neil Jones wrote that Standard Life is "aware of Stephen Hunt's media content on the subject" (<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">{esc(PP_MENTION_TITLE)}</a>, 10 December 2026).</li>
+</ul>
+
+<h2 id="dates">How are these dates kept?</h2>
+<ul>
+<li>Each original article and page shows the date LinkedIn or this website gave it.</li>
+<li>The Internet Archive's Wayback Machine saved a copy of each one on 21 December 2026. The archive stamps its own date and time on each copy, and Steve cannot change that date. Each copy shows the piece as it stood on 21 December 2026, with its published date.</li>
+<li>Each new piece is saved in the Wayback Machine on the day it goes live.</li>
+<li>The dates show when Steve Hunt published each piece. Other people may have had similar thoughts.</li>
+<li>UK law does not let anyone own an idea. Copyright protects the words of Steve's articles. A short name on its own is not protected by copyright.</li>
+</ul>
+
+<h2 id="authors-statement">Author's statement</h2>
+<p>Stephen (Steve) Hunt ACII TEP asserts his right to be identified as the author of the works listed on this page, under sections 77 and 78 of the Copyright, Designs and Patents Act 1988.</p>
+
+<p class="disclaimer">Everything on this site is education only. It is not advice, not a personal recommendation, and not an invitation to do business. Tax rules change, and nothing here takes account of your circumstances.</p>
+</article>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+
 def sitemap():
     urls = ([(SITE + "/", TODAY.isoformat())]
             + [(f"{SITE}/{v['slug']}/", v["modified"]) for v in VIDEOS]
@@ -6896,6 +7206,7 @@ def sitemap():
             + [(NALG_URL, NALG_MODIFIED)]
             + [(CMCI_URL, CMCI_MODIFIED)]
             + [(ABOUT_URL, ABOUT_MODIFIED.isoformat())]
+            + [(IDEAS_URL, IDEAS_MODIFIED)]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())])
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
@@ -6945,6 +7256,8 @@ def llms_txt():
               f"- [{NEOIA_TITLE}]({NEOIA_URL}): {NEOIA_DESC}",
               f"- [{NALG_TITLE}]({NALG_URL}): {nalg_short_answer()}",
               f"- [{CMCI_TITLE}]({CMCI_URL}): {cmci_plain(cmci_short_answer())}"]
+    lines += ["", "## Ideas and names, with dates", "",
+              f"- [{IDEAS_TITLE}]({IDEAS_URL}): " + IDEAS_SHORT.rsplit(" Each entry below", 1)[0] + " Each idea links to the original and to a Wayback Machine copy saved on 21 December 2026."]
     lines += [
         "",
         "## Sources and corrections",
@@ -6995,6 +7308,7 @@ def main():
         write(f"{g['slug']}/index.html", guide_page(g))
     write(f"{CORRECTIONS_SLUG}/index.html", corrections_page())
     write(f"{ABOUT_SLUG}/index.html", about_page())
+    write(f"{IDEAS_SLUG}/index.html", ideas_page())
     write(f"{ACC_SLUG}/index.html", accountants_page())
     write(f"{TOOL_SLUG}/index.html", tool_box_page())
     write(f"{NEOI_SLUG}/index.html", neoi_page())
