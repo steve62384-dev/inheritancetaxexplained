@@ -32,6 +32,15 @@ AUTHOR = "Steve Hunt ACII TEP"
 LINKEDIN = "https://www.linkedin.com/in/steve~hunt"
 YOUTUBE_CHANNEL = "https://www.youtube.com/@SteveHuntACIITEP"
 X_PROFILE = "https://x.com/SHunt_ACII_TEP"
+ORCID_ID = "0009-0006-8024-7231"
+ORCID_URL = f"https://orcid.org/{ORCID_ID}"
+
+
+def add_orcid(person):
+    """Adds Steve's ORCID iD to a Person node (About page and ideas page only)."""
+    person["sameAs"] = list(person["sameAs"]) + [ORCID_URL]
+    person["identifier"] = {"@type": "PropertyValue", "propertyID": "ORCID", "value": ORCID_ID, "url": ORCID_URL}
+    return person
 PLAYLIST = "https://www.youtube.com/playlist?list=PLYeD4F-FZfOA"
 ABOUT_SLUG = "about-steve-hunt"
 ABOUT_PATH = f"/{ABOUT_SLUG}/"
@@ -3906,7 +3915,7 @@ def about_page():
         "dateModified": london_datetime(ABOUT_MODIFIED),
         "publishingPrinciples": CORRECTIONS_URL,
     }
-    person = person_ld()
+    person = add_orcid(person_ld())
     person["subjectOf"] = [{
         "@type": "Article",
         "headline": PP_MENTION_TITLE,
@@ -3980,6 +3989,7 @@ def about_page():
 <li><a href="{LINKEDIN}" rel="me">Steve Hunt on LinkedIn</a></li>
 <li><a href="{YOUTUBE_CHANNEL}" rel="me">Steve Hunt ACII TEP on YouTube</a></li>
 <li><a href="{X_PROFILE}" rel="me">Steve Hunt ACII TEP on X</a></li>
+<li><a href="{ORCID_URL}" rel="me">Steve Hunt's ORCID record ({ORCID_ID})</a></li>
 </ul>
 
 <p class="disclaimer">Everything on this site is education only. It is not advice, not a personal recommendation, and not an invitation to do business. Tax rules change, and nothing here takes account of your circumstances.</p>
@@ -7095,7 +7105,7 @@ def ideas_ld():
             terms.append(term)
             item["about"] = {"@id": f"{url}#{idea['id']}"}
         items.append({"@type": "ListItem", "position": n, "name": idea["q"], "url": f"{url}#{idea['id']}", "item": item})
-    person = person_ld()
+    person = add_orcid(person_ld())
     person["subjectOf"] = [
         {"@type": "NewsArticle", "headline": IPAPER_TITLE, "url": IPAPER_URL, "datePublished": "2026-08-27",
          "publisher": {"@type": "Organization", "name": "i"}},
@@ -7162,7 +7172,7 @@ def ideas_page():
 
 <h2 id="short-answer">The short answer</h2>
 <p>{esc(IDEAS_SHORT)}</p>
-<p>Steve Hunt (Stephen Hunt) ACII TEP is a Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980. <a href="{ABOUT_PATH}">More about Steve</a>.</p>
+<p>Steve Hunt (Stephen Hunt) ACII TEP is a Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980. His ORCID iD, a permanent author number that links his published work to him, is <a href="{ORCID_URL}" rel="me">{ORCID_ID}</a>. <a href="{ABOUT_PATH}">More about Steve</a>.</p>
 
 <nav aria-label="On this page"><p><strong>On this page</strong></p><ol>{contents}</ol></nav>
 
@@ -7234,6 +7244,7 @@ def llms_txt():
         f"LinkedIn: {LINKEDIN}",
         f"YouTube: {YOUTUBE_CHANNEL}",
         f"X: {X_PROFILE}",
+        f"ORCID: {ORCID_URL}",
         "",
         "## Videos with key facts, sources and full transcripts",
         "",
