@@ -34,6 +34,10 @@ YOUTUBE_CHANNEL = "https://www.youtube.com/@SteveHuntACIITEP"
 X_PROFILE = "https://x.com/SHunt_ACII_TEP"
 ORCID_ID = "0009-0006-8024-7231"
 ORCID_URL = f"https://orcid.org/{ORCID_ID}"
+PAPER_DOI = "10.5281/zenodo.25504897"
+PAPER_URL = f"https://doi.org/{PAPER_DOI}"
+PAPER_TITLE = ("Certainty³ (Certainty cubed): using a joint life pension annuity to pay for whole of life assurance in "
+               "trust, UK inheritance tax from April 2027 and the back-to-back rules")
 
 
 def add_orcid(person):
@@ -3984,6 +3988,9 @@ def about_page():
 <h2 id="press">In the professional press</h2>
 <p><a href="{PP_MENTION_URL}" target="_blank" rel="noopener">{esc(PP_MENTION_TITLE)}</a> (Professional Paraplanner, 10 December 2026). Neil Jones, Senior Technical Engagement Manager at Standard Life, answered a question on nominees' annuities and inheritance tax, and wrote that Standard Life is "aware of Stephen Hunt's media content on the subject".</p>
 
+<h2 id="research">Research paper</h2>
+<p><a href="{PAPER_URL}" target="_blank" rel="noopener">{esc(PAPER_TITLE)}</a> (Paper 2026/01, Zenodo, 21 December 2026, DOI {PAPER_DOI}).</p>
+
 <h2 id="elsewhere">Elsewhere</h2>
 <ul>
 <li><a href="{LINKEDIN}" rel="me">Steve Hunt on LinkedIn</a></li>
@@ -6936,6 +6943,8 @@ IDEAS = [
             'an annuity bought with pension money. Certainty³ uses pension income, not a purchased life annuity bought '
             'with savings. In Steve\'s words: "Guaranteed income funding guaranteed premiums to create a guaranteed '
             'outcome." Steve Hunt ACII TEP gave Certainty³ its name on 5 February 2026.',
+            "On 21 December 2026 Steve Hunt ACII TEP published a research paper on Certainty³, with a worked example "
+            "and the law checked at source.",
         ],
         "published": "LinkedIn, 5 February 2026.",
         "orig": (ARTICLES["certainties"][0], ARTICLES["certainties"][1] + "/", "2026-02-05", "Article"),
@@ -7076,6 +7085,9 @@ def ideas_entry_html(n, idea):
     if idea.get("related"):
         rpath, rtitle = idea["related"]
         links.append(f'<a href="{rpath}">{esc(rtitle)}</a>')
+    if idea["id"] == "certainty-cubed":
+        links.append(f'<a href="{PAPER_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER_TITLE)}</a> '
+                     f'(Paper 2026/01, Zenodo, DOI {PAPER_DOI})')
     parts.append(f'<p><strong>Published:</strong> {esc(idea["published"])}</p>')
     parts.append("<ul>" + "".join(f"<li>{l}</li>" for l in links) + "</ul>")
     return "\n".join(parts)
@@ -7102,6 +7114,13 @@ def ideas_ld():
                                   "datePublished": odate, "author": person_id}}
             if alts:
                 term["alternateName"] = alts
+            if idea["id"] == "certainty-cubed":
+                term["subjectOf"] = [term["subjectOf"], {
+                    "@type": "ScholarlyArticle", "@id": PAPER_URL, "headline": PAPER_TITLE, "url": PAPER_URL,
+                    "datePublished": "2026-12-21", "author": person_id, "inLanguage": "en-GB",
+                    "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": PAPER_DOI, "url": PAPER_URL},
+                    "publisher": {"@type": "Organization", "name": "Zenodo"},
+                    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}]
             terms.append(term)
             item["about"] = {"@id": f"{url}#{idea['id']}"}
         items.append({"@type": "ListItem", "position": n, "name": idea["q"], "url": f"{url}#{idea['id']}", "item": item})
