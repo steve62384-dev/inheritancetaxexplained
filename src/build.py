@@ -49,6 +49,18 @@ PAPER2_LD = {
     "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
     "archivedAt": "https://web.archive.org/web/20261222162919/https://zenodo.org/records/25534862",
     "about": [{"@type": "Thing", "name": n} for n in ("Nominees' annuity", "Inheritance tax", "Lifetime gifts", "Settlement power")]}
+PAPER3_DOI = "10.5281/zenodo.25542481"
+PAPER3_URL = f"https://doi.org/{PAPER3_DOI}"
+PAPER3_TITLE = "The sharing rule: how a £500,000 inherited pension can cost a UK family £516,000 in tax from April 2027"
+PAPER3_LD = {
+    "@type": "ScholarlyArticle", "@id": PAPER3_URL, "headline": PAPER3_TITLE, "name": PAPER3_TITLE, "url": PAPER3_URL,
+    "datePublished": "2026-12-22", "author": {"@id": f"{SITE}/#steve-hunt"}, "inLanguage": "en-GB",
+    "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": PAPER3_DOI, "url": PAPER3_URL},
+    "publisher": {"@type": "Organization", "name": "Zenodo"},
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "archivedAt": "https://web.archive.org/web/20261222201829/https://zenodo.org/records/25542481",
+    "about": [{"@type": "Thing", "name": n} for n in ("The sharing rule", "Inheritance tax", "Inherited pensions",
+                                                       "Inheritance Tax Act 1984, section 265", "Residence nil rate band taper")]}
 
 
 def add_orcid(person):
@@ -2453,7 +2465,10 @@ TODAY = max(TODAY, date.fromisoformat(V7_VIDEO_RELEASE))
 for _v in VIDEOS:
     if _v["slug"] == "how-much-of-my-pension-will-be-taxed-when-i-die":
         _v["related"] = _v["related"] + [("Next video", "what-is-a-nominees-annuity", V7_TITLE)]
-        _v["modified"] = V7_VIDEO_RELEASE
+        _v["modified"] = "2026-12-22"  # link to research paper 2026/03 added; no answers changed
+        _v["paper_ld"] = PAPER3_LD
+        _v["paper_note"] = (f"(Paper 2026/03, Zenodo, 22 December 2026, DOI {PAPER3_DOI}). The paper sets out the sums "
+                            "behind the example on this page, and the case against, in more detail.")
     if _v["slug"] == "nominees-annuity":
         _v["related"] = _v["related"] + [("Newer video", "what-is-a-nominees-annuity", V7_TITLE)]
         _v["modified"] = V7_VIDEO_RELEASE
@@ -3310,7 +3325,11 @@ def video_ld(v):
         "about": [{"@type": "Thing", "name": k} for k in v["keywords"][:4]],
         "citation": citations,
     }
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, video, faq]}
+    graph = [website_ld(), person_ld(), page, video, faq]
+    if v.get("paper_ld"):
+        page["relatedLink"] = [v["paper_ld"]["url"]]
+        graph.append(v["paper_ld"])
+    return {"@context": "https://schema.org", "@graph": graph}
 
 
 def home_ld():
@@ -3402,6 +3421,12 @@ def video_page(v):
         f'<li><a href="{ARTICLES[k][1]}" target="_blank" rel="noopener">{esc(ARTICLES[k][0])}</a> {esc(note)}</li>'
         for k, note in v["articles"]
     )
+    articles_heading = "Steve's LinkedIn articles behind this video"
+    if v.get("paper_ld"):  # a research paper on the same question, on a page with no LinkedIn article behind it
+        assert not v["articles"], v["slug"]
+        articles_heading = "Steve's research paper on this question"
+        articles_html = (f'<li><a href="{v["paper_ld"]["url"]}" target="_blank" rel="noopener">{esc(v["paper_ld"]["name"])}</a> '
+                         f'{esc(v["paper_note"])}</li>')
     related_html = "".join(
         f'<p><strong>{esc(label)}:</strong> <a href="/{slug}/">{esc(title)}</a></p>'
         for label, slug, title in v["related"]
@@ -3477,7 +3502,7 @@ def video_page(v):
 
 {page_sources_section(v)}
 
-<h2 id="articles">Steve's LinkedIn articles behind this video</h2>
+<h2 id="articles">{articles_heading}</h2>
 <ul>
 {articles_html}
 </ul>
@@ -4005,6 +4030,7 @@ def about_page():
 
 <h2 id="research">Research papers</h2>
 <ul>
+<li><a href="{PAPER3_URL}" target="_blank" rel="noopener">{esc(PAPER3_TITLE)}</a> (Paper 2026/03, Zenodo, 22 December 2026, DOI {PAPER3_DOI}).</li>
 <li><a href="{PAPER2_URL}" target="_blank" rel="noopener">{esc(PAPER2_TITLE)}</a> (Paper 2026/02, Zenodo, 22 December 2026, DOI {PAPER2_DOI}).</li>
 <li><a href="{PAPER_URL}" target="_blank" rel="noopener">{esc(PAPER_TITLE)}</a> (Paper 2026/01, Zenodo, 21 December 2026, DOI {PAPER_DOI}).</li>
 </ul>
@@ -7477,6 +7503,9 @@ def ideas_entry_html(n, idea):
     if idea["id"] == "nominees-annuities":
         links.append(f'<a href="{PAPER2_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER2_TITLE)}</a> '
                      f'(Paper 2026/02, Zenodo, DOI {PAPER2_DOI})')
+    if idea["id"] == "sharing-rule":
+        links.append(f'<a href="{PAPER3_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER3_TITLE)}</a> '
+                     f'(Paper 2026/03, Zenodo, 22 December 2026, DOI {PAPER3_DOI})')
     parts.append(f'<p><strong>Published:</strong> {esc(idea["published"])}</p>')
     parts.append("<ul>" + "".join(f"<li>{l}</li>" for l in links) + "</ul>")
     return "\n".join(parts)
@@ -7510,6 +7539,8 @@ def ideas_ld():
                     "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": PAPER_DOI, "url": PAPER_URL},
                     "publisher": {"@type": "Organization", "name": "Zenodo"},
                     "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}]
+            if idea["id"] == "sharing-rule":
+                term["subjectOf"] = [term["subjectOf"], {"@id": PAPER3_URL}]
             terms.append(term)
             item["about"] = {"@id": f"{url}#{idea['id']}"}
         items.append({"@type": "ListItem", "position": n, "name": idea["q"], "url": f"{url}#{idea['id']}", "item": item})
@@ -7545,7 +7576,7 @@ def ideas_ld():
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "About Steve Hunt", "item": ABOUT_URL},
         {"@type": "ListItem", "position": 3, "name": IDEAS_TITLE, "item": url}]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, PAPER2_LD, crumbs]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, PAPER2_LD, PAPER3_LD, crumbs]}
 
 
 def ideas_page():
