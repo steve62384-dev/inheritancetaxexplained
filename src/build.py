@@ -238,6 +238,9 @@ SOURCES = {
                 "https://www.theactuarymagazine.org/the-history-of-actuarial-science/"),
     # Steve
     "steve_pet": ("Steve's analysis", "Osborne's Get Out of Jail Card Under Attack (LinkedIn article)", ARTICLES["jail"][1]),
+    "steve_rorp": ("Steve's analysis", "Is buying a nominees' annuity a lifetime gift for inheritance tax from April 2027? (14 December 2026)",
+                   "https://inheritancetaxexplained.co.uk/is-buying-a-nominees-annuity-a-lifetime-gift/"),
+    "ihta47A": ("Law", "Inheritance Tax Act 1984, s.47A", f"{LEG}/ukpga/1984/51/section/47A"),
     "ihta3": ("Law", "Inheritance Tax Act 1984, s.3", f"{LEG}/ukpga/1984/51/section/3"),
     "ihta5": ("Law", "Inheritance Tax Act 1984, s.5", f"{LEG}/ukpga/1984/51/section/5"),
     "ihta151": ("Law", "Inheritance Tax Act 1984, s.151 (showing the 2027 changes)", f"{LEG}/ukpga/1984/51/section/151"),
@@ -7234,6 +7237,18 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(V11_VIDEO_RELEASE)),
         "Added: the video Whole of Life Insurance for IHT: Single or Joint Life Second Death?, with its chapters and full "
         "transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference. The article text and its "
         "answers were unchanged.",
+    ]),
+]))
+
+
+CORRECTIONS_LOG.insert(0, ("22 December 2026",
+                           "One answer in the nominees' annuity guide was updated to match Steve's later reading of the "
+                           "law. No figures changed.", [
+    ("nominees-annuity/guide", [
+        "The answer on why it matters whether a pension is a right or a power gave Steve's view of 2 October 2026, that a "
+        "right was the more likely answer. The answer now also gives his reading since 14 December 2026, that the member's "
+        "choice can be both a right and a settlement power, and the strongest argument against his reading. A link to the "
+        "14 December page was added to two answers. The other answers were unchanged.",
     ]),
 ]))
 

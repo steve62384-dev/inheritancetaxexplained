@@ -20,7 +20,7 @@ GUIDES = [
             "the unsettled question of whether buying one is a lifetime gift. Every answer links to the law."
         ),
         "published": "2026-10-02",
-        "modified": "2026-10-03",
+        "modified": "2026-12-22",
         "reviewed": "2026-10-02",
         "intro": (
             "This guide answers the questions people ask about the nominees' annuity. In everyday terms, that is "
@@ -176,9 +176,10 @@ GUIDES = [
              "away; it does not expressly decide this purchase. HMRC's manual says lifetime charges from changes to "
              "pension rights generally arise only where the member was in ill health. Pension lifetime transfers "
              "have reached the Supreme Court, in HMRC v Parry in 2020, but that case concerned a different "
-             "transaction and does not decide this one. The full argument is in Osborne's Get Out of Jail Card Under "
-             "Attack.",
-             ["ihta3", "ihta3A", "ihta150A", "tn1125", "ihtm17041", "parry", "steve_pet"]),
+             "transaction and does not decide this one. Steve's first full argument is in Osborne's Get Out of Jail "
+             "Card Under Attack. His reading since 14 December 2026 is on the page Is buying a nominees' annuity a "
+             "lifetime gift?",
+             ["ihta3", "ihta3A", "ihta150A", "tn1125", "ihtm17041", "parry", "steve_pet", "steve_rorp"]),
             ("Why does it matter whether a pension is a right or a power?",
              "Because the Act counts them differently, and this is the heart of Steve's analysis. Your estate is the "
              "property you are beneficially entitled to (section 5(1)). Section 5(2) adds property you do not own "
@@ -189,14 +190,17 @@ GUIDES = [
              "counts as his, and giving part of it away can be a gift. From 6 April 2027 the Finance Act 2026 omits "
              "section 151(4) and replaces section 151(3) with a rule that sections 49 to 53 do not apply to pension "
              "property. After that, on Steve's reading, a settlement power over the fund no longer counts, because "
-             "section 272 says property does not include a settlement power; but a right to benefits is property, "
-             "counts under section 5(1), and would count before and after April 2027. Rights and powers can exist "
-             "side by side, and which a member holds depends on the scheme and the contract. Other pension and "
-             "family legislation generally describes a member's lifetime position as rights, which is why Steve "
-             "thinks a right is the more likely answer, though words elsewhere do not settle the tax question. Even "
+             "section 272 says property does not include a settlement power. On 2 October 2026 Steve thought a right "
+             "was the more likely answer. Since 14 December 2026 his reading is that the member's choice can be both "
+             "a right and a settlement power, and that section 272 then takes the choice out of the member's estate. "
+             "The strongest argument against his reading is that the member may also own a separate right to be paid "
+             "from the pension. A separate right would still count under section 5(1), before and after April 2027. "
+             "Rights and powers can exist side by side, and which a member holds depends on the scheme and the "
+             "contract. Even "
              "if the pension counts, a gift still needs a loss to the estate and the PET conditions to be met. This "
              "is his reading of the words, not a ruling, and no court has decided this particular question.",
-             ["ihta5", "ihta151", "ihta151old", "fa2026s69", "ihta272", "ihta3A", "steve_pet"]),
+             ["ihta5", "ihta47A", "ihta151", "ihta151old", "fa2026s69", "ihta272", "ihta3A", "steve_pet",
+              "steve_rorp"]),
             ("If it is a gift, how big would it be?",
              "The statutory starting point is the loss to the member's estate on the day. This guide does not "
              "establish an accepted valuation for this purchase, and what follows is Steve's illustrative "
