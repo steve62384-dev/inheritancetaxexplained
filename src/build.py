@@ -38,6 +38,17 @@ PAPER_DOI = "10.5281/zenodo.25504897"
 PAPER_URL = f"https://doi.org/{PAPER_DOI}"
 PAPER_TITLE = ("Certainty³ (Certainty cubed): using a joint life pension annuity to pay for whole of life assurance in "
                "trust, UK inheritance tax from April 2027 and the back-to-back rules")
+PAPER2_DOI = "10.5281/zenodo.25534862"
+PAPER2_URL = f"https://doi.org/{PAPER2_DOI}"
+PAPER2_TITLE = "Nominees' annuities and UK inheritance tax from April 2027: is buying one a lifetime gift?"
+PAPER2_LD = {
+    "@type": "ScholarlyArticle", "@id": PAPER2_URL, "headline": PAPER2_TITLE, "name": PAPER2_TITLE, "url": PAPER2_URL,
+    "datePublished": "2026-12-22", "author": {"@id": f"{SITE}/#steve-hunt"}, "inLanguage": "en-GB",
+    "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": PAPER2_DOI, "url": PAPER2_URL},
+    "publisher": {"@type": "Organization", "name": "Zenodo"},
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "archivedAt": "https://web.archive.org/web/20261222162919/https://zenodo.org/records/25534862",
+    "about": [{"@type": "Thing", "name": n} for n in ("Nominees' annuity", "Inheritance tax", "Lifetime gifts", "Settlement power")]}
 
 
 def add_orcid(person):
@@ -3888,7 +3899,7 @@ def pp_mention_html(slug):
     return (f'<p>Standard Life referred to Steve Hunt\'s work on nominees\' annuities in '
             f'<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">Professional Paraplanner, '
             f'10 December 2026</a>.</p>\n')
-ABOUT_MODIFIED = max(TODAY, date(2026, 12, 21))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record
+ABOUT_MODIFIED = max(TODAY, date(2026, 12, 22))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record
 
 
 def about_page():
@@ -3992,8 +4003,11 @@ def about_page():
 <h2 id="press">In the professional press</h2>
 <p><a href="{PP_MENTION_URL}" target="_blank" rel="noopener">{esc(PP_MENTION_TITLE)}</a> (Professional Paraplanner, 10 December 2026). Neil Jones, Senior Technical Engagement Manager at Standard Life, answered a question on nominees' annuities and inheritance tax, and wrote that Standard Life is "aware of Stephen Hunt's media content on the subject".</p>
 
-<h2 id="research">Research paper</h2>
-<p><a href="{PAPER_URL}" target="_blank" rel="noopener">{esc(PAPER_TITLE)}</a> (Paper 2026/01, Zenodo, 21 December 2026, DOI {PAPER_DOI}).</p>
+<h2 id="research">Research papers</h2>
+<ul>
+<li><a href="{PAPER2_URL}" target="_blank" rel="noopener">{esc(PAPER2_TITLE)}</a> (Paper 2026/02, Zenodo, 22 December 2026, DOI {PAPER2_DOI}).</li>
+<li><a href="{PAPER_URL}" target="_blank" rel="noopener">{esc(PAPER_TITLE)}</a> (Paper 2026/01, Zenodo, 21 December 2026, DOI {PAPER_DOI}).</li>
+</ul>
 
 <h2 id="elsewhere">Elsewhere</h2>
 <ul>
@@ -6226,7 +6240,7 @@ NALG_SLUG = "is-buying-a-nominees-annuity-a-lifetime-gift"
 NALG_PATH = f"/{NALG_SLUG}/"
 NALG_URL = f"{SITE}{NALG_PATH}"
 NALG_PUBLISHED = "2026-12-14"
-NALG_MODIFIED = NALG_PUBLISHED
+NALG_MODIFIED = "2026-12-22"  # link to research paper 2026/02 added; no answers changed
 NALG_READ = "14 December 2026"
 NALG_TITLE = "Is buying a nominees' annuity a lifetime gift for inheritance tax from April 2027?"
 NALG_SHORT_TITLE = "Nominees' annuity: is buying one a lifetime gift? The article"
@@ -6382,6 +6396,8 @@ def nalg_related_html():
         more.append(f'<a href="{NAR_PATH}">{esc(NAR_NAME)}</a>')
     return (f'<div class="related"><p><strong>On LinkedIn:</strong> <a href="{link}" target="_blank" rel="noopener">'
             f'{esc(title)}</a>, the same article, published {nice_date(date.fromisoformat(NALG_PUBLISHED))}</p>'
+            f'<p><strong>Research paper, 22 December 2026:</strong> <a href="{PAPER2_URL}" target="_blank" rel="noopener">'
+            f'{esc(PAPER2_TITLE)}</a> (Paper 2026/02, Zenodo, DOI {PAPER2_DOI}). The paper sets out the reading on this page, and the case against the reading, in more detail.</p>'
             f'<p><strong>More on this site:</strong> ' + " &middot; ".join(more) + '</p></div>')
 
 
@@ -6404,12 +6420,12 @@ def nalg_ld(faq, short):
                     "pensions, 6 April 2027, settlement power, settled property, section 272, section 47A, "
                     "section 151(4), Inheritance Tax Act 1984, Finance Act 2026",
         "citation": [{"@type": "CreativeWork", "name": ph, "url": u} for _, ph, u in NALG_LINKS],
-        "relatedLink": [ARTICLES["nalg"][1], f"{SITE}/what-is-a-nominees-annuity/"],
+        "relatedLink": [ARTICLES["nalg"][1], PAPER2_URL, f"{SITE}/what-is-a-nominees-annuity/"],
     }
     faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
              "mainEntity": [{"@type": "Question", "name": q,
                              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld, PAPER2_LD]}
 
 
 def nalg_home_html():
@@ -7311,6 +7327,8 @@ IDEAS = [
             "On 29 July 2026 Steve Hunt ACII TEP wrote that he could find no mainstream insurer that had ever marketed "
             "a nominees' annuity, and that the April 2027 inheritance tax changes to pensions could bring nominees' "
             "annuities into use. On 9 December 2026 he published nominees' annuity rates for December 2026.",
+            "On 22 December 2026 Steve Hunt ACII TEP published a research paper asking whether buying a nominees' "
+            "annuity is a lifetime gift, with his reading of the law from April 2027 and the case against his reading.",
         ],
         "published": "LinkedIn, 29 July 2026. Rates: this website, 9 December 2026.",
         "orig": (ARTICLES["killed"][0], ARTICLES["killed"][1] + "/", "2026-07-29", "Article"),
@@ -7456,6 +7474,9 @@ def ideas_entry_html(n, idea):
     if idea["id"] == "certainty-cubed":
         links.append(f'<a href="{PAPER_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER_TITLE)}</a> '
                      f'(Paper 2026/01, Zenodo, DOI {PAPER_DOI})')
+    if idea["id"] == "nominees-annuities":
+        links.append(f'<a href="{PAPER2_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER2_TITLE)}</a> '
+                     f'(Paper 2026/02, Zenodo, DOI {PAPER2_DOI})')
     parts.append(f'<p><strong>Published:</strong> {esc(idea["published"])}</p>')
     parts.append("<ul>" + "".join(f"<li>{l}</li>" for l in links) + "</ul>")
     return "\n".join(parts)
@@ -7524,7 +7545,7 @@ def ideas_ld():
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "About Steve Hunt", "item": ABOUT_URL},
         {"@type": "ListItem", "position": 3, "name": IDEAS_TITLE, "item": url}]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, crumbs]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, PAPER2_LD, crumbs]}
 
 
 def ideas_page():
