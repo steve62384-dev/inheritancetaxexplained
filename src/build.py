@@ -7262,15 +7262,16 @@ IDEAS_SLUG = "steve-hunt-inheritance-tax-ideas"
 IDEAS_PATH = f"/{IDEAS_SLUG}/"
 IDEAS_URL = f"{SITE}{IDEAS_PATH}"
 IDEAS_PUBLISHED = "2026-12-21"
-IDEAS_MODIFIED = "2026-12-21"
+IDEAS_MODIFIED = "2026-12-22"
 IDEAS_TITLE = "Steve Hunt's inheritance tax ideas and names: a dated record"
 IDEAS_DESC = ("Certainty³, Twice Removed, the smart home income plan, the sharing rule and more: what each is and "
               "the date Steve Hunt ACII TEP published it.")
-IDEAS_SHORT = ("Steve Hunt ACII TEP has published seven inheritance tax ideas in 2026. Four of them carry names he "
+IDEAS_SHORT = ("Steve Hunt ACII TEP has published eight inheritance tax ideas in 2026. Four of them carry names he "
                "published: Certainty³ (5 February), Twice Removed (9 September), the smart home income plan "
                "(28 October) and the sharing rule (3 November). He also wrote about nominees' annuities (29 July) and "
-               "about health and annuities (26 August), and on 4 December he published a free yearly record for "
-               "gifts out of surplus income. Each entry below says what the idea is, when Steve Hunt ACII TEP "
+               "about health and annuities (26 August). On 4 December he published a free yearly record for "
+               "gifts out of surplus income, and on 22 December a comparison of single life and joint life second "
+               "death whole of life assurance. Each entry below says what the idea is, when Steve Hunt ACII TEP "
                "published it, and where to read the original.")
 WAYBACK = "https://web.archive.org/web/"
 IPAPER_URL = ("https://inews.co.uk/inews-lifestyle/money/pensions-and-retirement/"
@@ -7416,6 +7417,25 @@ IDEAS = [
         "related": None,
         "term": None,
     },
+    {
+        "id": "single-life-or-joint-life-second-death",
+        "q": "What did Steve Hunt's comparison of single life and joint life second death find?",
+        "body": [
+            "On 22 December 2026 Steve Hunt ACII TEP published a comparison of single life and joint life second death "
+            "whole of life assurance for inheritance tax. He used real quotes for a made-up couple, a man of 70 and his "
+            "wife of 68, with £2 million of cover, and Office for National Statistics death rates. Joint life second "
+            "death cost less in total about 6 times in 10. On average the two cost almost the same, about £940,000 for "
+            "joint life and £960,000 for single life, and single life paid out about seven years sooner.",
+        ],
+        "published": "this website, 22 December 2026, with an article on LinkedIn the same day.",
+        "orig": (SVJ_TITLE, SVJ_URL, SVJ_PUBLISHED, "Article"),  # the full comparison is on the website page
+        "wayback": WAYBACK + "20261222150608/https://inheritancetaxexplained.co.uk/single-life-or-joint-life-second-death/",
+        "saved": "22 December 2026",
+        "extra": (ARTICLES["svj"][1], "Steve's LinkedIn article on the same question",
+                  WAYBACK + "20261222150827/https://www.linkedin.com/pulse/single-life-joint-second-death-whole-wol-assurance-hunt-acii-tep-ailte/"),
+        "related": None,
+        "term": None,
+    },
 ]
 
 
@@ -7425,10 +7445,11 @@ def ideas_entry_html(n, idea):
     title, url, _, _ = idea["orig"]
     links = [f'<a href="{esc(url)}"' + ('' if url.startswith(SITE) else ' target="_blank" rel="noopener"')
              + f'>Read the original: {esc(title)}</a>',
-             f'<a href="{esc(idea["wayback"])}" target="_blank" rel="noopener">Wayback Machine copy, saved 21 December 2026</a>']
+             f'<a href="{esc(idea["wayback"])}" target="_blank" rel="noopener">Wayback Machine copy, saved {idea.get("saved", "21 December 2026")}</a>']
     if idea.get("extra"):
         epath, etitle, ewb = idea["extra"]
-        links.append(f'<a href="{epath}">{esc(etitle)}</a> (<a href="{esc(ewb)}" target="_blank" rel="noopener">Wayback copy</a>)')
+        etarget = "" if epath.startswith("/") else ' target="_blank" rel="noopener"'
+        links.append(f'<a href="{epath}"{etarget}>{esc(etitle)}</a> (<a href="{esc(ewb)}" target="_blank" rel="noopener">Wayback copy</a>)')
     if idea.get("related"):
         rpath, rtitle = idea["related"]
         links.append(f'<a href="{rpath}">{esc(rtitle)}</a>')
@@ -7553,7 +7574,7 @@ def ideas_page():
 <h2 id="dates">How are these dates kept?</h2>
 <ul>
 <li>Each original article and page shows the date LinkedIn or this website gave it.</li>
-<li>The Internet Archive's Wayback Machine saved a copy of each one on 21 December 2026. The archive stamps its own date and time on each copy, and Steve cannot change that date. Each copy shows the piece as it stood on 21 December 2026, with its published date.</li>
+<li>The Internet Archive's Wayback Machine has saved a copy of each one, on the date shown beside the link. The archive stamps its own date and time on each copy, and Steve cannot change that date. Each copy shows the piece as it stood on the day it was saved, with its published date.</li>
 <li>Each new piece is saved in the Wayback Machine on the day it goes live.</li>
 <li>The dates show when Steve Hunt published each piece. Other people may have had similar thoughts.</li>
 <li>UK law does not let anyone own an idea. Copyright protects the words of Steve's articles. A short name on its own is not protected by copyright.</li>
@@ -7636,7 +7657,7 @@ def llms_txt():
               f"- [{CMCI_TITLE}]({CMCI_URL}): {cmci_plain(cmci_short_answer())}",
               f"- [{SVJ_TITLE}]({SVJ_URL}): {cmci_plain(svj_short_answer())}"]
     lines += ["", "## Ideas and names, with dates", "",
-              f"- [{IDEAS_TITLE}]({IDEAS_URL}): " + IDEAS_SHORT.rsplit(" Each entry below", 1)[0] + " Each idea links to the original and to a Wayback Machine copy saved on 21 December 2026."]
+              f"- [{IDEAS_TITLE}]({IDEAS_URL}): " + IDEAS_SHORT.rsplit(" Each entry below", 1)[0] + " Each idea links to the original and to a dated Wayback Machine copy."]
     lines += [
         "",
         "## Sources and corrections",
