@@ -61,6 +61,19 @@ PAPER3_LD = {
     "archivedAt": "https://web.archive.org/web/20261222201829/https://zenodo.org/records/25542481",
     "about": [{"@type": "Thing", "name": n} for n in ("The sharing rule", "Inheritance tax", "Inherited pensions",
                                                        "Inheritance Tax Act 1984, section 265", "Residence nil rate band taper")]}
+PAPER4_DOI = "10.5281/zenodo.25545263"
+PAPER4_URL = f"https://doi.org/{PAPER4_DOI}"
+PAPER4_TITLE = ("Single life or joint life second death? Whole of life assurance for UK inheritance tax, "
+                "tested with quotes and death rates")
+PAPER4_LD = {
+    "@type": "ScholarlyArticle", "@id": PAPER4_URL, "headline": PAPER4_TITLE, "name": PAPER4_TITLE, "url": PAPER4_URL,
+    "datePublished": "2026-12-22", "author": {"@id": f"{SITE}/#steve-hunt"}, "inLanguage": "en-GB",
+    "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": PAPER4_DOI, "url": PAPER4_URL},
+    "publisher": {"@type": "Organization", "name": "Zenodo"},
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "archivedAt": "https://web.archive.org/web/20261222221725/https://zenodo.org/records/25545263",
+    "about": [{"@type": "Thing", "name": n} for n in ("Whole of life assurance", "Inheritance tax", "Joint life second death",
+                                                       "Single life assurance", "Ten-year charge")]}
 
 
 def add_orcid(person):
@@ -4030,6 +4043,7 @@ def about_page():
 
 <h2 id="research">Research papers</h2>
 <ul>
+<li><a href="{PAPER4_URL}" target="_blank" rel="noopener">{esc(PAPER4_TITLE)}</a> (Paper 2026/04, Zenodo, 22 December 2026, DOI {PAPER4_DOI}).</li>
 <li><a href="{PAPER3_URL}" target="_blank" rel="noopener">{esc(PAPER3_TITLE)}</a> (Paper 2026/03, Zenodo, 22 December 2026, DOI {PAPER3_DOI}).</li>
 <li><a href="{PAPER2_URL}" target="_blank" rel="noopener">{esc(PAPER2_TITLE)}</a> (Paper 2026/02, Zenodo, 22 December 2026, DOI {PAPER2_DOI}).</li>
 <li><a href="{PAPER_URL}" target="_blank" rel="noopener">{esc(PAPER_TITLE)}</a> (Paper 2026/01, Zenodo, 21 December 2026, DOI {PAPER_DOI}).</li>
@@ -7046,6 +7060,9 @@ def svj_related_html():
             f'<a href="{NEOI_PATH}">{esc(NEOI_TITLE)}</a>']
     return (f'<div class="related"><p><strong>On LinkedIn:</strong> <a href="{link}" target="_blank" rel="noopener">'
             f'{esc(title)}</a>, the article, published {nice_date(date.fromisoformat(SVJ_PUBLISHED))}</p>'
+            f'<p><strong>Research paper, 22 December 2026:</strong> <a href="{PAPER4_URL}" target="_blank" rel="noopener">'
+            f'{esc(PAPER4_TITLE)}</a> (Paper 2026/04, Zenodo, DOI {PAPER4_DOI}). The paper sets out the method and the tests behind '
+            f'the 4 in 10 and 6 in 10 figures on this page, and adds interest and the trust\'s ten-year charges. The death rates and the calculation are published with it.</p>'
             f'<p><strong>More on this site:</strong> ' + " &middot; ".join(more) + '</p></div>')
 
 
@@ -7079,12 +7096,12 @@ def svj_ld(faq, short):
                     "IHT, joint life second death, spouse exemption, life insurance in trust, ten-year charge, "
                     "normal expenditure out of income, potentially exempt transfer, 6 April 2027",
         "citation": cites,
-        "relatedLink": [ARTICLES["svj"][1], f"{SITE}/whole-of-life-assurance/guide/", f"{SITE}/can-life-insurance-pay-my-inheritance-tax-bill/", NEOIA_URL],
+        "relatedLink": [ARTICLES["svj"][1], PAPER4_URL, f"{SITE}/whole-of-life-assurance/guide/", f"{SITE}/can-life-insurance-pay-my-inheritance-tax-bill/", NEOIA_URL],
     }
     faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
              "mainEntity": [{"@type": "Question", "name": q,
                              "acceptedAnswer": {"@type": "Answer", "text": cmci_plain(a)}} for q, a in faq]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, svj_video_ld(), faqld]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, svj_video_ld(), PAPER4_LD, faqld]}
 
 
 def svj_home_html():
@@ -7506,6 +7523,9 @@ def ideas_entry_html(n, idea):
     if idea["id"] == "sharing-rule":
         links.append(f'<a href="{PAPER3_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER3_TITLE)}</a> '
                      f'(Paper 2026/03, Zenodo, 22 December 2026, DOI {PAPER3_DOI})')
+    if idea["id"] == "single-life-or-joint-life-second-death":
+        links.append(f'<a href="{PAPER4_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER4_TITLE)}</a> '
+                     f'(Paper 2026/04, Zenodo, 22 December 2026, DOI {PAPER4_DOI})')
     parts.append(f'<p><strong>Published:</strong> {esc(idea["published"])}</p>')
     parts.append("<ul>" + "".join(f"<li>{l}</li>" for l in links) + "</ul>")
     return "\n".join(parts)
@@ -7576,7 +7596,7 @@ def ideas_ld():
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "About Steve Hunt", "item": ABOUT_URL},
         {"@type": "ListItem", "position": 3, "name": IDEAS_TITLE, "item": url}]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, PAPER2_LD, PAPER3_LD, crumbs]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, PAPER2_LD, PAPER3_LD, PAPER4_LD, crumbs]}
 
 
 def ideas_page():
