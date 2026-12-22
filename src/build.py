@@ -3788,6 +3788,7 @@ def corrections_page():
     titles[NEOIA_SLUG] = NEOIA_SHORT_TITLE
     titles[NALG_SLUG] = NALG_SHORT_TITLE
     titles[CMCI_SLUG] = CMCI_SHORT_TITLE
+    titles[SVJ_SLUG] = SVJ_SHORT_TITLE
     if INCLUDE_NAR:
         titles[NAR_SLUG] = "Nominees' annuity rates"
     if INCLUDE_EVIDENCE:
@@ -6410,7 +6411,7 @@ def nalg_ld(faq, short):
 
 def nalg_home_html():
     return (f'<h2 id="articles" style="border:0;margin-top:1.6em">Articles</h2>\n'
-            + cmci_home_html() +
+            + svj_home_html() + cmci_home_html() +
             f'<p><a href="{NALG_PATH}">{esc(NALG_TITLE)}</a> {esc(NALG_DESC)}</p>\n')
 
 
@@ -6907,6 +6908,337 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(V10_VIDEO_RELEASE)),
 
 
 # ---------------------------------------------------------------------------
+# Article: Single life or joint life second death? Whole of life assurance and inheritance tax
+# Published on LinkedIn and on this site on 22 December 2026. The words are data/svj_article.md: the LinkedIn words, with
+# a stand-alone short answer at the top, the condition on 'never late' written out, and abbreviations spelled out.
+# ---------------------------------------------------------------------------
+
+SVJ_SLUG = "single-life-or-joint-life-second-death"
+SVJ_PATH = f"/{SVJ_SLUG}/"
+SVJ_URL = f"{SITE}{SVJ_PATH}"
+SVJ_PUBLISHED = "2026-12-22"
+SVJ_MODIFIED = SVJ_PUBLISHED
+SVJ_READ = "19 December 2026"
+SVJ_TITLE = "Single life or joint life second death? Whole of life assurance and inheritance tax"
+SVJ_SHORT_TITLE = "Single life or joint life second death? The article"
+SVJ_SEO_TITLE = "Whole of life for IHT: single or joint life second death?"
+SVJ_DESC = ("Single life or joint life second death whole of life assurance for UK inheritance tax? Total cost, who pays, "
+            "when the money arrives, and dated quotes compared.")
+SVJ_COVER = "/images/single-life-or-joint-life-second-death.jpg"
+SVJ_COVER_ALT = ("Split picture of the made-up Miggins family with a chest of gold sovereigns. Left, single life whole of life: "
+                 "Mr Miggins has died and the money has arrived while Mrs Miggins is alive. Right, joint life second death: "
+                 "both have died, the children are older, and the money has only now arrived.")
+SVJ_CAPTION = "Example: single life pays when Dad dies at 75. Joint life second death pays 17 years later, when Mum dies at 90."
+ARTICLES["svj"] = (
+    "Single life or joint life second death? For Whole of life (WOL) assurance and inheritance tax which is best?",
+    "https://www.linkedin.com/pulse/single-life-joint-second-death-whole-wol-assurance-hunt-acii-tep-ailte/",
+)
+
+
+def svj_parse():
+    """Read data/svj_article.md and return blocks: (kind, payload)."""
+    raw = open(os.path.join(HERE, "data", "svj_article.md"), encoding="utf-8").read()
+    parts = [b.strip("\n") for b in raw.split("\n\n") if b.strip()]
+    assert parts[0] == "# " + SVJ_TITLE, parts[0]
+    blocks, i = [], 1
+    while i < len(parts):
+        b = parts[i]
+        lines = b.split("\n")
+        if b.startswith("By Steve Hunt"):
+            pass
+        elif b.startswith("**The short answer.**"):
+            blocks.append(("short", b[len("**The short answer.**"):].strip()))
+        elif b.startswith("## "):
+            blocks.append(("h2", b[3:].strip()))
+        elif b.startswith(">"):
+            paras, cur = [], []
+            for l in lines:
+                s = l.lstrip(">").strip()
+                if not s:
+                    if cur:
+                        paras.append(" ".join(cur)); cur = []
+                else:
+                    cur.append(s)
+            if cur:
+                paras.append(" ".join(cur))
+            blocks.append(("box", paras))
+        elif all(l.startswith("|") for l in lines):
+            rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
+            assert set("".join(rows[1])) <= set("-: "), rows[1]
+            blocks.append(("table", (rows[0], rows[2:])))
+        elif all(l.startswith("- ") for l in lines):
+            blocks.append(("ul", [l[2:] for l in lines]))
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            blocks.append(("ol", [l.split(". ", 1)[1] for l in lines]))
+        else:
+            assert len(lines) == 1, b
+            blocks.append(("p", b))
+        i += 1
+    return blocks
+
+
+def svj_short_answer():
+    return [t for k, t in svj_parse() if k == "short"][0]
+
+
+def svj_faq(blocks):
+    faq, on = [], False
+    for k, t in blocks:
+        if k == "h2":
+            on = t.startswith("Quick questions")
+        elif on and k == "p" and t.startswith("**"):
+            q, a = t[2:].split("** ", 1)
+            faq.append((q, a))
+    assert len(faq) == 7, faq
+    return faq
+
+
+def svj_related_html():
+    title, link = ARTICLES["svj"]
+    more = ['<a href="/whole-of-life-assurance/guide/">Whole of life assurance and inheritance tax: the guide</a>',
+            '<a href="/can-life-insurance-pay-my-inheritance-tax-bill/">Can life insurance pay my inheritance tax bill?</a>',
+            f'<a href="{NEOIA_PATH}">{esc(NEOIA_TITLE)}</a>',
+            f'<a href="{NEOI_PATH}">{esc(NEOI_TITLE)}</a>']
+    return (f'<div class="related"><p><strong>On LinkedIn:</strong> <a href="{link}" target="_blank" rel="noopener">'
+            f'{esc(title)}</a>, the article, published {nice_date(date.fromisoformat(SVJ_PUBLISHED))}</p>'
+            f'<p><strong>More on this site:</strong> ' + " &middot; ".join(more) + '</p></div>')
+
+
+def svj_ld(faq, short):
+    url = SVJ_URL
+    cites = []
+    for k, t in svj_parse():
+        if k == "ol" and any("legislation.gov.uk" in x or "gov.uk" in x for x in t):
+            for x in t:
+                for m in _CMCI_URL.finditer(x):
+                    u = m.group(0).rstrip(".,);")
+                    if u not in [c["url"] for c in cites] and "inheritancetaxexplained" not in u:
+                        cites.append({"@type": "CreativeWork", "url": u})
+    page = {
+        "@type": ["WebPage", "Article"],
+        "@id": url, "url": url, "name": SVJ_TITLE, "headline": SVJ_TITLE,
+        "description": SVJ_DESC, "abstract": cmci_plain(short),
+        "image": {"@type": "ImageObject", "url": f"{SITE}{SVJ_COVER}", "width": 1600, "height": 900,
+                  "caption": SVJ_CAPTION, "description": SVJ_COVER_ALT},
+        "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": SVJ_PUBLISHED, "dateModified": SVJ_MODIFIED, "lastReviewed": SVJ_PUBLISHED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "video": {"@id": f"{url}#video"},
+        "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Inheritance tax", "Whole of life assurance", "Whole of life insurance", "Joint life second death",
+                   "Single life assurance", "Spouse exemption", "Life assurance held in trust", "Normal expenditure out of income")],
+        "keywords": "single life or joint life second death, whole of life assurance, whole of life insurance, inheritance tax, "
+                    "IHT, joint life second death, spouse exemption, life insurance in trust, ten-year charge, "
+                    "normal expenditure out of income, potentially exempt transfer, 6 April 2027",
+        "citation": cites,
+        "relatedLink": [ARTICLES["svj"][1], f"{SITE}/whole-of-life-assurance/guide/", f"{SITE}/can-life-insurance-pay-my-inheritance-tax-bill/", NEOIA_URL],
+    }
+    faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
+             "mainEntity": [{"@type": "Question", "name": q,
+                             "acceptedAnswer": {"@type": "Answer", "text": cmci_plain(a)}} for q, a in faq]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, svj_video_ld(), faqld]}
+
+
+def svj_home_html():
+    return f'<p><a href="{SVJ_PATH}">{esc(SVJ_TITLE)}</a> {esc(SVJ_DESC)}</p>\n'
+
+
+def svj_page():
+    blocks = svj_parse()
+    short = svj_short_answer()
+    faq = svj_faq(blocks)
+    assert len(SVJ_SEO_TITLE) <= 60 and len(SVJ_DESC) <= 160, (len(SVJ_SEO_TITLE), len(SVJ_DESC))
+    published = nice_date(date.fromisoformat(SVJ_PUBLISHED))
+    out, toc = [], []
+    notes = False
+    for k, t in blocks:
+        if k == "short":
+            out.append(svj_video_top())
+            out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
+            out.append(f'<figure class="cover"><img src="{SVJ_COVER}" alt="{esc(SVJ_COVER_ALT)}" width="1600" height="900" decoding="async">'
+                       f'<figcaption>{esc(SVJ_CAPTION)}</figcaption></figure>')
+            out.append('@@TOC@@')
+        elif k == "h2":
+            hid = slugify(t)
+            notes = (t == "Technical notes")
+            if notes:
+                toc.append('<li><a href="#transcript">Video: chapters and full transcript</a></li>')
+                out.append(svj_transcript_section())
+            toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
+            out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
+        elif k == "ul":
+            out.append("<ul>" + "".join(f"<li>{_cmci_inline(x)}</li>" for x in t) + "</ul>")
+        elif k == "ol":
+            cls = ' class="notes"' if notes else ""
+            out.append(f"<ol{cls}>" + "".join(f"<li>{_cmci_inline(x)}</li>" for x in t) + "</ol>")
+        elif k == "table":
+            head, rows = t
+            th = "".join(f'<th scope="col">{_cmci_inline(c)}</th>' for c in head)
+            body = "".join("<tr>" + "".join((f'<th scope="row">{_cmci_inline(c)}</th>' if j == 0 else f"<td>{_cmci_inline(c)}</td>")
+                                            for j, c in enumerate(r)) + "</tr>" for r in rows)
+            out.append(f'<div class="tablewrap"><table class="figures"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>')
+        elif k == "box":
+            out.append('<aside class="giftbox">' + "".join(f"<p>{_cmci_inline(p)}</p>" for p in t) + "</aside>")
+        else:
+            cls = ' class="note"' if notes else ""
+            out.append(f"<p{cls}>{_cmci_inline(t)}</p>")
+    toc_block = ('<nav class="toc" aria-label="On this page">\n<p>On this page</p>\n<ol>\n' + "\n".join(toc)
+                 + '\n</ol>\n</nav>')
+    body = "\n".join(toc_block if x == "@@TOC@@" else x for x in out)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(SVJ_SEO_TITLE)}</title>
+<meta name="description" content="{esc(SVJ_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{SVJ_URL}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(SVJ_TITLE)}">
+<meta property="og:description" content="{esc(SVJ_DESC)}">
+<meta property="og:url" content="{SVJ_URL}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{SITE}{SVJ_COVER}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="{esc(SVJ_COVER_ALT)}">
+<meta property="article:published_time" content="{SVJ_PUBLISHED}">
+<meta property="article:modified_time" content="{SVJ_MODIFIED}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{SVJ_COVER}">
+<meta name="twitter:image:alt" content="{esc(SVJ_COVER_ALT)}">
+<style>{CSS}{NEOI_CSS}{CMCI_CSS}</style>
+{ld_script(svj_ld(faq, short))}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">Whole of life assurance &middot; Article</p>
+<h1>{esc(SVJ_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {SVJ_READ} &middot; Last reviewed {published} &middot; Video {SVJ_VIDEO['duration_text']} and <a href="#transcript">full transcript</a> added {nice_date(date.fromisoformat(V11_VIDEO_RELEASE))}</p>
+{body}
+{svj_related_html()}
+</article>
+{author_box()}
+<p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This article describes the law and HMRC's published position as at {SVJ_READ}, which can change. Mr and Mrs Miggins are a made-up example; the quotes are real indicative quotes from 16 December 2026, and real premiums depend on health and underwriting. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(SVJ_PUBLISHED)),
+                           "A new article page was published. No answers changed.", [
+    (SVJ_SLUG, [
+        "Published: Single life or joint life second death? Whole of life assurance and inheritance tax. The article compares "
+        "total cost, who pays and when the money arrives, with three worked examples from quotes dated 16 December 2026 and "
+        "technical notes. The article was published on LinkedIn on the same day.",
+    ]),
+]))
+TODAY = max(TODAY, date.fromisoformat(SVJ_PUBLISHED))
+
+
+# Video 11, published on YouTube on 22 December 2026, sits on the article page above, with its chapters and full
+# transcript. data/v11_transcript.tsv holds the words of the timed captions published on YouTube, one line per caption,
+# with the start time of each caption (seconds rounded down, kept inside its chapter).
+V11_VIDEO_RELEASE = "2026-12-22"
+SVJ_VIDEO = {
+    "slug": SVJ_SLUG,
+    "id": "DJUh1vzmZqM",
+    "number": 11,
+    "title": "Whole of Life Insurance for IHT: Single or Joint Life Second Death?",
+    "meta_description": ("Which whole of life insurance is better for UK inheritance tax, single life or joint life second death? "
+                         "Neither is always better. Joint life second death costs less each year and pays on the second death, when "
+                         "the inheritance tax bill usually comes. Single life on the main breadwinner costs more each year and pays "
+                         "when he dies. Compared with quotes dated 16 December 2026 and Office for National Statistics death rates."),
+    "published_iso": "2026-12-22T14:05:00+00:00",  # time the video went Public on YouTube (about 14:05)
+    "duration_iso": "PT22M4S",
+    "seconds": 1324,
+    "duration_text": "22 min",
+    "keywords": ["whole of life insurance", "whole of life assurance", "joint life second death", "single life",
+                 "inheritance tax", "IHT", "life insurance in trust", "ONS life expectancy", "pensions and inheritance tax 2027"],
+    "chapters": [
+        (0, 'Whole of life insurance for IHT: single or joint life second death?'),
+        (77, 'The short answer: price, total cost and when it pays'),
+        (178, 'What is the difference between single life and joint life second death?'),
+        (244, 'Why is joint life second death the usual choice?'),
+        (315, 'Which costs less in total, single life or joint life?'),
+        (455, 'What does average UK life expectancy mean? (ONS figures)'),
+        (610, 'Who pays the premiums after the first death?'),
+        (781, 'Is the higher single life premium all extra cost?'),
+        (843, 'Can there be inheritance tax when the first of a couple dies?'),
+        (923, 'Why does it matter when the money arrives?'),
+        (999, 'Is the money in the trust taxed while it waits?'),
+        (1090, 'When is joint life second death the better choice?'),
+        (1144, 'Would two single life plans be better than one joint plan?'),
+        (1179, 'What is the catch with single life whole of life?'),
+        (1259, 'Roy Jenkins, and the next question: should I put my house into a lifetime trust?'),
+    ],
+    "notes": [
+        {"phrase": "when he referred to it as a voluntary levy",
+         "kind": "Source note",
+         "date": date(2026, 12, 22),
+         "text": "Hansard, House of Commons, 19 March 1986, volume 94, column 325. His words: \"If people die old, "
+                 "it is, broadly speaking, a voluntary levy paid by those who distrust their heirs more than they "
+                 "dislike the Inland Revenue.\"",
+         "sources": ["hansard1986", "fa1986s100"]},
+    ],
+    "transcript_file": "v11_transcript.tsv",
+}
+SVJ_VIDEO_THUMB = f"/images/{SVJ_SLUG}-video.jpg"
+
+
+def svj_video_top():
+    v = SVJ_VIDEO
+    return (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0" '
+            f'title="{esc(v["title"])}" allow="accelerometer; autoplay; clipboard-write; '
+            f'encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
+            f'allowfullscreen></iframe></div>\n'
+            f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
+            f'<a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a> &middot; '
+            f'<a href="#transcript">Chapters and full transcript</a></p>')
+
+
+def svj_transcript_section():
+    v = SVJ_VIDEO
+    chapters_html = "\n".join(
+        f'<li><a class="t" href="{yt_watch(v["id"], s) if s else yt_watch(v["id"])}" target="_blank" rel="noopener">{mmss(s)}</a> '
+        f'<a href="#t{s}">{esc(n)}</a></li>'
+        for s, n in v["chapters"]
+    )
+    return f"""<section class="transcript" id="transcript">
+<h2>Video: chapters and full transcript</h2>
+<p class="note">This is what is said in the video, with the figures written as numbers. Timestamps open the video at that point. The words are not changed after publication: where something said needs correcting or qualifying, a dated note sits beside it. The narration in the middle of the video uses a digital clone of Steve Hunt's voice. The words are his own.</p>
+<h3 id="chapters">In this video</h3>
+<ol class="chapters">
+{chapters_html}
+</ol>
+{transcript_html_for(v)}
+</section>"""
+
+
+def svj_video_ld():
+    ld = video_object_ld(SVJ_VIDEO)
+    ld["thumbnailUrl"] = [f"{SITE}{SVJ_VIDEO_THUMB}", f"https://i.ytimg.com/vi/{SVJ_VIDEO['id']}/maxresdefault.jpg"]
+    return ld
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(V11_VIDEO_RELEASE)),
+                           "A video was added to an article page. No answers changed.", [
+    (SVJ_SLUG, [
+        "Added: the video Whole of Life Insurance for IHT: Single or Joint Life Second Death?, with its chapters and full "
+        "transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference. The article text and its "
+        "answers were unchanged.",
+    ]),
+]))
+
+
+# ---------------------------------------------------------------------------
 # Steve Hunt's inheritance tax ideas and names: a dated record (published 21 December 2026)
 # Words agreed by Steve on 21 December 2026 after a 5AI round (ChatGPT, Grok, Perplexity, Gemini,
 # independent Claude). Each date is the date the original carries; the Wayback copies were saved 21 Dec 2026.
@@ -7234,6 +7566,7 @@ def sitemap():
             + ([(NAR_URL, NAR_UPDATED)] if INCLUDE_NAR else [])
             + [(NALG_URL, NALG_MODIFIED)]
             + [(CMCI_URL, CMCI_MODIFIED)]
+            + [(SVJ_URL, SVJ_MODIFIED)]
             + [(ABOUT_URL, ABOUT_MODIFIED.isoformat())]
             + [(IDEAS_URL, IDEAS_MODIFIED)]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
@@ -7285,7 +7618,8 @@ def llms_txt():
     lines += ["", "## Articles", "",
               f"- [{NEOIA_TITLE}]({NEOIA_URL}): {NEOIA_DESC}",
               f"- [{NALG_TITLE}]({NALG_URL}): {nalg_short_answer()}",
-              f"- [{CMCI_TITLE}]({CMCI_URL}): {cmci_plain(cmci_short_answer())}"]
+              f"- [{CMCI_TITLE}]({CMCI_URL}): {cmci_plain(cmci_short_answer())}",
+              f"- [{SVJ_TITLE}]({SVJ_URL}): {cmci_plain(svj_short_answer())}"]
     lines += ["", "## Ideas and names, with dates", "",
               f"- [{IDEAS_TITLE}]({IDEAS_URL}): " + IDEAS_SHORT.rsplit(" Each entry below", 1)[0] + " Each idea links to the original and to a Wayback Machine copy saved on 21 December 2026."]
     lines += [
@@ -7345,6 +7679,7 @@ def main():
     write(f"{NEOIA_SLUG}/index.html", neoia_page())
     write(f"{NALG_SLUG}/index.html", nalg_page())
     write(f"{CMCI_SLUG}/index.html", cmci_page())
+    write(f"{SVJ_SLUG}/index.html", svj_page())
     if INCLUDE_NAR:
         for _, _, ks in NAR_FAQ:
             for k in ks:
