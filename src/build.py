@@ -74,7 +74,7 @@ PAPER4_LD = {
     "archivedAt": "https://web.archive.org/web/20261222221725/https://zenodo.org/records/25545263",
     "about": [{"@type": "Thing", "name": n} for n in ("Whole of life assurance", "Inheritance tax", "Joint life second death",
                                                        "Single life assurance", "Ten-year charge")]}
-PAPER5_DOI = "10.5281/zenodo.25557106"
+PAPER5_DOI = "10.5281/zenodo.25558286"
 PAPER5_URL = f"https://doi.org/{PAPER5_DOI}"
 PAPER5_TITLE = ("The smart home income plan and UK inheritance tax: can a lifetime mortgage and a purchased life annuity "
                 "hold an estate under £2 million?")
@@ -84,7 +84,7 @@ PAPER5_LD = {
     "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": PAPER5_DOI, "url": PAPER5_URL},
     "publisher": {"@type": "Organization", "name": "Zenodo"},
     "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-    "archivedAt": "https://web.archive.org/web/20261223075222/https://zenodo.org/records/25557106",
+    "archivedAt": "https://web.archive.org/web/20261223082736/https://zenodo.org/records/25558286",
     "about": [{"@type": "Thing", "name": n} for n in ("Smart home income plan", "Inheritance tax", "Lifetime mortgage",
                                                        "Purchased life annuity", "Residence nil rate band taper")]}
 
