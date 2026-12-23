@@ -74,6 +74,19 @@ PAPER4_LD = {
     "archivedAt": "https://web.archive.org/web/20261222221725/https://zenodo.org/records/25545263",
     "about": [{"@type": "Thing", "name": n} for n in ("Whole of life assurance", "Inheritance tax", "Joint life second death",
                                                        "Single life assurance", "Ten-year charge")]}
+PAPER5_DOI = "10.5281/zenodo.25557106"
+PAPER5_URL = f"https://doi.org/{PAPER5_DOI}"
+PAPER5_TITLE = ("The smart home income plan and UK inheritance tax: can a lifetime mortgage and a purchased life annuity "
+                "hold an estate under £2 million?")
+PAPER5_LD = {
+    "@type": "ScholarlyArticle", "@id": PAPER5_URL, "headline": PAPER5_TITLE, "name": PAPER5_TITLE, "url": PAPER5_URL,
+    "datePublished": "2026-12-23", "author": {"@id": f"{SITE}/#steve-hunt"}, "inLanguage": "en-GB",
+    "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": PAPER5_DOI, "url": PAPER5_URL},
+    "publisher": {"@type": "Organization", "name": "Zenodo"},
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "archivedAt": "https://web.archive.org/web/20261223075222/https://zenodo.org/records/25557106",
+    "about": [{"@type": "Thing", "name": n} for n in ("Smart home income plan", "Inheritance tax", "Lifetime mortgage",
+                                                       "Purchased life annuity", "Residence nil rate band taper")]}
 
 
 def add_orcid(person):
@@ -1613,11 +1626,12 @@ VIDEOS = [
              "when she dies leaves her estate the day it is spent, but any guaranteed payments still due after her "
              "death count in her estate. The lender has to agree, there are fees, and the extra income has to be spent.",
              ["steve_hip3_example", "ihtm20634"]),
-            ("For a £1.5 million house, the dial can be set at £950,000, just under the £1 million a widow can leave "
-             "free of inheritance tax with both sets of allowances, so no inheritance tax is due. Below £1 million "
-             "there is no tax to share a fall in house prices, so a cold snap costs the family the full amount, and "
-             "paying the interest matters more.",
-             ["ihta8A", "ihtm46040", "steve_hip3_example"]),
+            ("For a £1.5 million house, the dial can be set at £1 million or a little more. £1 million is what a widow "
+             "can leave free of inheritance tax with both sets of allowances, so an estate of £1 million pays no "
+             "inheritance tax. Below £1 million there is no inheritance tax left to save, so each £1 the plan takes out "
+             "of the estate costs the family the full £1. There is also no tax to share a fall in house prices, so a "
+             "cold snap costs the family the full amount, and paying the interest matters more.",
+             ["ihta8A", "ihtm46040", "steve_hip3_example", "steve_paper5"]),
             ("The mansion tax is the High Value Council Tax Surcharge. From April 2028, owners of homes in England "
              "worth £2 million or more, valued at April 2026, pay a yearly charge on top of their council tax: £2,500 "
              "from £2 million, £3,500 from £2.5 million, £5,000 from £3.5 million and £7,500 from £5 million, going "
@@ -1720,12 +1734,13 @@ VIDEOS = [
              "up again.",
              ["steve_hip3_example", "ihtm20634"]),
             ("Does a smart home income plan work for a smaller house?",
-             "Yes, and it can work even better. Take a £1.5 million house and set the dial at £950,000, just under the "
-             "£1 million a widow can leave free of inheritance tax with both sets of allowances. Keep the estate "
-             "there, and the family pays no inheritance tax at all. The catch: below £1 million there is no tax to "
-             "share a fall in house prices, so a cold snap costs the family the full amount, and paying the interest "
-             "matters more.",
-             ["ihta8A", "ihtm46040", "steve_hip3_example"]),
+             "Yes, and it can work even better. Take a £1.5 million house and set the dial at £1 million or a little "
+             "more. £1 million is what a widow can leave free of inheritance tax with both sets of allowances. Hold the "
+             "estate at £1 million, and the family pays no inheritance tax at all. The catch: below £1 million there is "
+             "no inheritance tax left to save, so each £1 the plan takes out of the estate costs the family the full "
+             "£1. There is also no tax to share a fall in house prices, so a cold snap costs the family the full "
+             "amount, and paying the interest matters more.",
+             ["ihta8A", "ihtm46040", "steve_hip3_example", "steve_paper5"]),
             ("What is the mansion tax, and can it be deferred?",
              "The mansion tax is the government's High Value Council Tax Surcharge. From April 2028, owners of homes in "
              "England worth £2 million or more, valued at April 2026, will pay a yearly charge on top of their council "
@@ -3435,7 +3450,7 @@ def video_page(v):
         for k, note in v["articles"]
     )
     articles_heading = "Steve's LinkedIn articles behind this video"
-    if v.get("paper_ld"):  # a research paper on the same question, on a page with no LinkedIn article behind it
+    if v.get("paper_note"):  # a research paper on the same question, on a page with no LinkedIn article behind it
         assert not v["articles"], v["slug"]
         articles_heading = "Steve's research paper on this question"
         articles_html = (f'<li><a href="{v["paper_ld"]["url"]}" target="_blank" rel="noopener">{esc(v["paper_ld"]["name"])}</a> '
@@ -3453,6 +3468,9 @@ def video_page(v):
         guide_top = (f'\n<div class="related"><p><strong>Read the full guide:</strong> '
                      f'<a href="/{gslug}/">{esc(gtitle)}</a>, each answer with its sources.</p></div>\n')
         related_html = f'<p><strong>Full guide:</strong> <a href="/{gslug}/">{esc(gtitle)}</a></p>' + related_html
+    paper_top = ""
+    if v.get("paper_top"):  # a research paper on the same question, on a page that has LinkedIn articles behind it
+        paper_top = f'\n<div class="related"><p>{v["paper_top"]}</p></div>\n'
     transcript_html = transcript_html_for(v)
     ld = ld_script(video_ld(v))
 
@@ -3494,7 +3512,7 @@ def video_page(v):
 {''.join(f'<p>{esc(p)}</p>' for p in v['short_answer'])}
 {sources_html(v['short_sources'])}
 </section>
-{guide_top}
+{guide_top}{paper_top}
 
 <h2 id="chapters">In this video</h2>
 <ol class="chapters">
@@ -3937,7 +3955,7 @@ def pp_mention_html(slug):
     return (f'<p>Standard Life referred to Steve Hunt\'s work on nominees\' annuities in '
             f'<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">Professional Paraplanner, '
             f'10 December 2026</a>.</p>\n')
-ABOUT_MODIFIED = max(TODAY, date(2026, 12, 22))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record
+ABOUT_MODIFIED = max(TODAY, date(2026, 12, 23))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record
 
 
 def about_page():
@@ -4043,6 +4061,7 @@ def about_page():
 
 <h2 id="research">Research papers</h2>
 <ul>
+<li><a href="{PAPER5_URL}" target="_blank" rel="noopener">{esc(PAPER5_TITLE)}</a> (Paper 2026/05, Zenodo, 23 December 2026, DOI {PAPER5_DOI}).</li>
 <li><a href="{PAPER4_URL}" target="_blank" rel="noopener">{esc(PAPER4_TITLE)}</a> (Paper 2026/04, Zenodo, 22 December 2026, DOI {PAPER4_DOI}).</li>
 <li><a href="{PAPER3_URL}" target="_blank" rel="noopener">{esc(PAPER3_TITLE)}</a> (Paper 2026/03, Zenodo, 22 December 2026, DOI {PAPER3_DOI}).</li>
 <li><a href="{PAPER2_URL}" target="_blank" rel="noopener">{esc(PAPER2_TITLE)}</a> (Paper 2026/02, Zenodo, 22 December 2026, DOI {PAPER2_DOI}).</li>
@@ -7312,6 +7331,50 @@ CORRECTIONS_LOG.insert(0, ("22 December 2026",
 ]))
 
 
+# 23 December 2026: research paper 2026/05 tests the smart home income plan. The smart home income plan page (video 5)
+# gains a link to the paper, and its setting for a £1.5 million house is corrected from £950,000 to £1 million or a
+# little more. The video and its transcript still say £950,000: a dated correction note sits beside those words.
+SHIP_CORRECTION_DATE = "2026-12-23"
+TODAY = max(TODAY, date.fromisoformat(SHIP_CORRECTION_DATE))
+SOURCES.update({
+    "steve_paper5": ("Steve's analysis", "Hunt, S. (2026), The smart home income plan and UK inheritance tax, Paper "
+                     "2026/05, section 5 (Zenodo, 23 December 2026)", PAPER5_URL),
+})
+for _v in VIDEOS:
+    if _v["slug"] == "smart-home-income-plan":
+        _v["modified"] = SHIP_CORRECTION_DATE
+        _v["paper_ld"] = PAPER5_LD
+        _v["paper_top"] = (f'<strong>Research paper, 23 December 2026:</strong> <a href="{PAPER5_URL}" target="_blank" '
+                           f'rel="noopener">{esc(PAPER5_TITLE)}</a> (Paper 2026/05, Zenodo, DOI {PAPER5_DOI}). The paper '
+                           f'tests the smart home income plan year by year with death rates, and sets out what the '
+                           f'family gives up and when the annuity is worth having. The paper also corrects the setting '
+                           f'for a smaller house. The death rates and the calculation are published with the paper.')
+        _v["notes"] = _v["notes"] + [
+            {"phrase": "Set the dial at £950,000,",
+             "kind": "Correction",
+             "date": date(2026, 12, 23),
+             "text": "The video says £950,000. The dial for a £1.5 million house belongs at £1 million or a little more. "
+                     "Below £1 million there is no inheritance tax left to save, so each £1 the plan takes out of the "
+                     "estate costs the family the full £1. An estate of £1,050,000 pays £20,000 of inheritance tax and "
+                     "leaves the family £1,030,000. An estate of £950,000 pays no inheritance tax and leaves the family "
+                     f"£950,000. The working is in section 5 of [Steve's research paper of 23 December 2026]({PAPER5_URL}).",
+             "sources": ["ihta8A", "ihtm46040", "steve_paper5"]},
+        ]
+
+CORRECTIONS_LOG.insert(0, ("23 December 2026",
+                           "One key fact and one answer on the smart home income plan page were corrected, and a link to "
+                           "Steve's research paper on the smart home income plan was added. No other figures changed.", [
+    ("smart-home-income-plan", [
+        "The key fact and the answer on a smaller house said that, for a £1.5 million house, the dial can be set at "
+        "£950,000. Both now say £1 million or a little more. Below £1 million there is no inheritance tax left to save, "
+        "so each £1 the plan takes out of the estate costs the family the full £1. The video of 29 October 2026 and its "
+        "transcript still say £950,000: a dated correction note sits beside those words.",
+        "A link to Steve's research paper of 23 December 2026 (Paper 2026/05), which has the working, was added near "
+        "the top. The other answers were unchanged.",
+    ]),
+]))
+
+
 # ---------------------------------------------------------------------------
 # Steve Hunt's inheritance tax ideas and names: a dated record (published 21 December 2026)
 # Words agreed by Steve on 21 December 2026 after a 5AI round (ChatGPT, Grok, Perplexity, Gemini,
@@ -7321,7 +7384,7 @@ IDEAS_SLUG = "steve-hunt-inheritance-tax-ideas"
 IDEAS_PATH = f"/{IDEAS_SLUG}/"
 IDEAS_URL = f"{SITE}{IDEAS_PATH}"
 IDEAS_PUBLISHED = "2026-12-21"
-IDEAS_MODIFIED = "2026-12-22"
+IDEAS_MODIFIED = "2026-12-23"
 IDEAS_TITLE = "Steve Hunt's inheritance tax ideas and names: a dated record"
 IDEAS_DESC = ("Certainty³, Twice Removed, the smart home income plan, the sharing rule and more: what each is and "
               "the date Steve Hunt ACII TEP published it.")
@@ -7526,6 +7589,9 @@ def ideas_entry_html(n, idea):
     if idea["id"] == "single-life-or-joint-life-second-death":
         links.append(f'<a href="{PAPER4_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER4_TITLE)}</a> '
                      f'(Paper 2026/04, Zenodo, 22 December 2026, DOI {PAPER4_DOI})')
+    if idea["id"] == "smart-home-income-plan":
+        links.append(f'<a href="{PAPER5_URL}" target="_blank" rel="noopener">Read the research paper: {esc(PAPER5_TITLE)}</a> '
+                     f'(Paper 2026/05, Zenodo, 23 December 2026, DOI {PAPER5_DOI})')
     parts.append(f'<p><strong>Published:</strong> {esc(idea["published"])}</p>')
     parts.append("<ul>" + "".join(f"<li>{l}</li>" for l in links) + "</ul>")
     return "\n".join(parts)
@@ -7561,6 +7627,8 @@ def ideas_ld():
                     "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}]
             if idea["id"] == "sharing-rule":
                 term["subjectOf"] = [term["subjectOf"], {"@id": PAPER3_URL}]
+            if idea["id"] == "smart-home-income-plan":
+                term["subjectOf"] = [term["subjectOf"], {"@id": PAPER5_URL}]
             terms.append(term)
             item["about"] = {"@id": f"{url}#{idea['id']}"}
         items.append({"@type": "ListItem", "position": n, "name": idea["q"], "url": f"{url}#{idea['id']}", "item": item})
@@ -7596,7 +7664,7 @@ def ideas_ld():
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "About Steve Hunt", "item": ABOUT_URL},
         {"@type": "ListItem", "position": 3, "name": IDEAS_TITLE, "item": url}]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, PAPER2_LD, PAPER3_LD, PAPER4_LD, crumbs]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person, page, item_list, term_set, PAPER2_LD, PAPER3_LD, PAPER4_LD, PAPER5_LD, crumbs]}
 
 
 def ideas_page():
