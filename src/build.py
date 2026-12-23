@@ -1626,11 +1626,11 @@ VIDEOS = [
              "when she dies leaves her estate the day it is spent, but any guaranteed payments still due after her "
              "death count in her estate. The lender has to agree, there are fees, and the extra income has to be spent.",
              ["steve_hip3_example", "ihtm20634"]),
-            ("For a £1.5 million house, the dial can be set at £1 million or a little more. £1 million is what a widow "
-             "can leave free of inheritance tax with both sets of allowances, so an estate of £1 million pays no "
-             "inheritance tax. Below £1 million there is no inheritance tax left to save, so each £1 the plan takes out "
-             "of the estate costs the family the full £1. There is also no tax to share a fall in house prices, so a "
-             "cold snap costs the family the full amount, and paying the interest matters more.",
+            ("For a £1.5 million house, the dial can be set at £950,000, just under the £1 million a widow can leave "
+             "free of inheritance tax with both sets of allowances, so no inheritance tax is due. Below £1 million "
+             "there is no tax to share a fall in house prices, so a cold snap costs the family the full amount, and "
+             "paying the interest matters more. The £50,000 gap is a margin of safety in case the valuation is out, and the "
+             "margin costs the family £50,000, because below £1 million there is no inheritance tax left to save.",
              ["ihta8A", "ihtm46040", "steve_hip3_example", "steve_paper5"]),
             ("The mansion tax is the High Value Council Tax Surcharge. From April 2028, owners of homes in England "
              "worth £2 million or more, valued at April 2026, pay a yearly charge on top of their council tax: £2,500 "
@@ -1734,12 +1734,12 @@ VIDEOS = [
              "up again.",
              ["steve_hip3_example", "ihtm20634"]),
             ("Does a smart home income plan work for a smaller house?",
-             "Yes, and it can work even better. Take a £1.5 million house and set the dial at £1 million or a little "
-             "more. £1 million is what a widow can leave free of inheritance tax with both sets of allowances. Hold the "
-             "estate at £1 million, and the family pays no inheritance tax at all. The catch: below £1 million there is "
-             "no inheritance tax left to save, so each £1 the plan takes out of the estate costs the family the full "
-             "£1. There is also no tax to share a fall in house prices, so a cold snap costs the family the full "
-             "amount, and paying the interest matters more.",
+             "Yes, and it can work even better. Take a £1.5 million house and set the dial at £950,000, just under the "
+             "£1 million a widow can leave free of inheritance tax with both sets of allowances. Keep the estate "
+             "there, and the family pays no inheritance tax at all. The catch: below £1 million there is no tax to "
+             "share a fall in house prices, so a cold snap costs the family the full amount, and paying the interest "
+             "matters more. The £50,000 gap is a margin of safety in case the valuation is out, and the "
+             "margin costs the family £50,000, because below £1 million there is no inheritance tax left to save.",
              ["ihta8A", "ihtm46040", "steve_hip3_example", "steve_paper5"]),
             ("What is the mansion tax, and can it be deferred?",
              "The mansion tax is the government's High Value Council Tax Surcharge. From April 2028, owners of homes in "
@@ -7332,8 +7332,8 @@ CORRECTIONS_LOG.insert(0, ("22 December 2026",
 
 
 # 23 December 2026: research paper 2026/05 tests the smart home income plan. The smart home income plan page (video 5)
-# gains a link to the paper, and its setting for a £1.5 million house is corrected from £950,000 to £1 million or a
-# little more. The video and its transcript still say £950,000: a dated correction note sits beside those words.
+# gains a link to the paper, and one sentence on what the £50,000 margin of safety below £1 million costs. The £950,000
+# setting is Steve's own (19 October 2026) and stays.
 SHIP_CORRECTION_DATE = "2026-12-23"
 TODAY = max(TODAY, date.fromisoformat(SHIP_CORRECTION_DATE))
 SOURCES.update({
@@ -7347,30 +7347,28 @@ for _v in VIDEOS:
         _v["paper_top"] = (f'<strong>Research paper, 23 December 2026:</strong> <a href="{PAPER5_URL}" target="_blank" '
                            f'rel="noopener">{esc(PAPER5_TITLE)}</a> (Paper 2026/05, Zenodo, DOI {PAPER5_DOI}). The paper '
                            f'tests the smart home income plan year by year with death rates, and sets out what the '
-                           f'family gives up and when the annuity is worth having. The paper also corrects the setting '
-                           f'for a smaller house. The death rates and the calculation are published with the paper.')
+                           f'family gives up and when the annuity is worth having. The death rates and the calculation are published with the paper.')
         _v["notes"] = _v["notes"] + [
             {"phrase": "Set the dial at £950,000,",
-             "kind": "Correction",
+             "kind": "Update",
              "date": date(2026, 12, 23),
-             "text": "The video says £950,000. The dial for a £1.5 million house belongs at £1 million or a little more. "
-                     "Below £1 million there is no inheritance tax left to save, so each £1 the plan takes out of the "
-                     "estate costs the family the full £1. An estate of £1,050,000 pays £20,000 of inheritance tax and "
-                     "leaves the family £1,030,000. An estate of £950,000 pays no inheritance tax and leaves the family "
-                     f"£950,000. The working is in section 5 of [Steve's research paper of 23 December 2026]({PAPER5_URL}).",
+             "text": "The £50,000 gap between £950,000 and £1 million is a margin of safety in case the valuation is out. "
+                     "The margin costs the family £50,000, because below £1 million there is no inheritance tax left to "
+                     f"save. The working is in section 5 of [Steve's research paper of 23 December 2026]({PAPER5_URL}).",
              "sources": ["ihta8A", "ihtm46040", "steve_paper5"]},
         ]
 
 CORRECTIONS_LOG.insert(0, ("23 December 2026",
-                           "One key fact and one answer on the smart home income plan page were corrected, and a link to "
-                           "Steve's research paper on the smart home income plan was added. No other figures changed.", [
+                           "Update: one sentence was added to a key fact and an answer on the smart home income plan "
+                           "page, with a link to Steve's research paper. No figures changed.", [
     ("smart-home-income-plan", [
-        "The key fact and the answer on a smaller house said that, for a £1.5 million house, the dial can be set at "
-        "£950,000. Both now say £1 million or a little more. Below £1 million there is no inheritance tax left to save, "
-        "so each £1 the plan takes out of the estate costs the family the full £1. The video of 29 October 2026 and its "
-        "transcript still say £950,000: a dated correction note sits beside those words.",
-        "A link to Steve's research paper of 23 December 2026 (Paper 2026/05), which has the working, was added near "
-        "the top. The other answers were unchanged.",
+        "For a £1.5 million house, the page sets the dial at £950,000. The key fact and the answer on a smaller house now "
+        "also say that the £50,000 gap is a margin of safety in case the valuation is out, and that the margin costs the "
+        "family £50,000, because below £1 million there is no inheritance tax left to save. A dated note beside the "
+        "video's words says the same. For a short time on 23 December 2026 the page gave the setting as £1 million or a "
+        "little more. The £950,000 has been put back.",
+        "A link to Steve's research paper of 23 December 2026 (Paper 2026/05) was added near the top. The other answers "
+        "were unchanged.",
     ]),
 ]))
 
