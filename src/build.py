@@ -3505,7 +3505,7 @@ def video_page(v):
 <p class="byline">By <a href="#about-the-author">Steve Hunt ACII TEP</a> &middot; Published {pub_text} &middot; <a href="{CORRECTIONS_PATH}">Last reviewed {nice_date(v.get('reviewed_date', REVIEWED))}</a> &middot; Video {v['duration_text']} &middot; Full transcript below</p>
 
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}?rel=0" title="{esc(v['title'])}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<p class="watch"><a href="{yt_watch(v['id'])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a></p>
+<p class="watch"><a href="{yt_watch(v['id'])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a> &middot; <a href="{watch_path(v)}">This video on its own page</a></p>
 
 <section class="answer" id="short-answer">
 <h2>The short answer</h2>
@@ -5614,7 +5614,8 @@ def neoia_video_top():
             f'allowfullscreen></iframe></div>\n'
             f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
             f'<a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a> &middot; '
-            f'<a href="#transcript">Chapters and full transcript</a></p>')
+            f'<a href="#transcript">Chapters and full transcript</a> &middot; '
+            f'<a href="{watch_path(v)}">This video on its own page</a></p>')
 
 
 def neoia_transcript_section():
@@ -6947,7 +6948,8 @@ def cmci_video_top():
             f'allowfullscreen></iframe></div>\n'
             f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
             f'<a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a> &middot; '
-            f'<a href="#transcript">Chapters and full transcript</a></p>')
+            f'<a href="#transcript">Chapters and full transcript</a> &middot; '
+            f'<a href="{watch_path(v)}">This video on its own page</a></p>')
 
 
 def cmci_transcript_section():
@@ -7282,7 +7284,8 @@ def svj_video_top():
             f'allowfullscreen></iframe></div>\n'
             f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
             f'<a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a> &middot; '
-            f'<a href="#transcript">Chapters and full transcript</a></p>')
+            f'<a href="#transcript">Chapters and full transcript</a> &middot; '
+            f'<a href="{watch_path(v)}">This video on its own page</a></p>')
 
 
 def svj_transcript_section():
@@ -7731,6 +7734,138 @@ def ideas_page():
 
 
 
+# ---------------------------------------------------------------------------
+# Video watch pages (added 25 December 2026).
+# Google lists a video in its video results only when the video sits on a page whose main purpose is to show that one
+# video. Search Console reported "Video isn't on a watch page" for ten of the eleven full pages, and the re-check failed
+# on 24 December 2026. Each video keeps its full page (key facts, sources, transcript) and also has a short page at
+# /watch/<slug>/ that holds the video, the video's own description, its chapters and a link to the full page.
+# The watch pages carry no answers of their own, so nothing on them needs a Sources line.
+# ---------------------------------------------------------------------------
+WATCH_DIR = "watch"
+WATCH_PUBLISHED = "2026-12-25"
+
+
+def watch_path(v):
+    return f"/{WATCH_DIR}/{v['slug']}/"
+
+
+def watch_videos():
+    """Every video on the site: (video, thumbnail path, title of the full page)."""
+    rows = [(v, f"/images/{v['slug']}.jpg", v["title"]) for v in VIDEOS]
+    rows.append((NEOIA_VIDEO, NEOIA_THUMB, NEOIA_TITLE))
+    rows.append((CMCI_VIDEO, CMCI_VIDEO_THUMB, CMCI_TITLE))
+    rows.append((SVJ_VIDEO, SVJ_VIDEO_THUMB, SVJ_TITLE))
+    assert len({v["slug"] for v, _, _ in rows}) == len(rows)
+    assert len({v["id"] for v, _, _ in rows}) == len(rows)
+    return rows
+
+
+def watch_ld(v, thumb):
+    url = f"{SITE}{watch_path(v)}"
+    video = video_object_ld(v)
+    video["@id"] = f"{url}#video"
+    video["thumbnailUrl"] = [f"{SITE}{thumb}", f"https://i.ytimg.com/vi/{v['id']}/maxresdefault.jpg"]
+    page = {
+        "@type": "WebPage",
+        "@id": url,
+        "url": url,
+        "name": v["title"],
+        "description": v["meta_description"],
+        "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": WATCH_PUBLISHED,
+        "dateModified": WATCH_PUBLISHED,
+        "video": {"@id": f"{url}#video"},
+        "mainEntity": {"@id": f"{url}#video"},
+        "relatedLink": [f"{SITE}/{v['slug']}/"],
+    }
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, video]}
+
+
+def watch_page(v, thumb, full_title):
+    url = f"{SITE}{watch_path(v)}"
+    thumb_url = f"{SITE}{thumb}"
+    pub_text = nice_date(date.fromisoformat(v["published_iso"][:10]))
+    seo_description = f"Video, {v['duration_text']}. {v['meta_description']}"
+    chapters_html = "\n".join(
+        f'<li><a class="t" href="{yt_watch(v["id"], s) if s else yt_watch(v["id"])}" target="_blank" rel="noopener">{mmss(s)}</a> '
+        f'{esc(n)}</li>'
+        for s, n in v["chapters"]
+    )
+    ld = ld_script(watch_ld(v, thumb))
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>Video: {esc(v['title'])}</title>
+<meta name="description" content="{esc(seo_description)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(v['title'])}">
+<meta property="og:description" content="{esc(seo_description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{thumb_url}">
+<meta property="og:video:url" content="https://www.youtube-nocookie.com/embed/{v['id']}">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(v['title'])}">
+<meta name="twitter:description" content="{esc(seo_description)}">
+<meta name="twitter:image" content="{thumb_url}">
+<style>{CSS}</style>
+{ld}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">Video {v['number']} &middot; Inheritance tax explained</p>
+<h1>{esc(v['title'])}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a> &middot; Published {pub_text} &middot; Video {v['duration_text']}</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}?rel=0" title="{esc(v['title'])}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p class="watch"><a href="{yt_watch(v['id'])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a></p>
+
+<p>{esc(v['meta_description'])}</p>
+
+<div class="related"><p><strong>Key facts, sources and the full transcript:</strong> <a href="/{v['slug']}/">{esc(full_title)}</a></p></div>
+
+<h2 id="chapters">In this video</h2>
+<ol class="chapters" style="margin-bottom:2.5em">
+{chapters_html}
+</ol>
+</article>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+def video_sitemap():
+    rows = []
+    for v, thumb, _ in watch_videos():
+        rows.append(
+            "  <url>\n"
+            f"    <loc>{SITE}{watch_path(v)}</loc>\n"
+            "    <video:video>\n"
+            f"      <video:thumbnail_loc>{SITE}{thumb}</video:thumbnail_loc>\n"
+            f"      <video:title>{esc(v['title'])}</video:title>\n"
+            f"      <video:description>{esc(v['meta_description'])}</video:description>\n"
+            f"      <video:player_loc>https://www.youtube-nocookie.com/embed/{v['id']}</video:player_loc>\n"
+            f"      <video:duration>{v['seconds']}</video:duration>\n"
+            f"      <video:publication_date>{v['published_iso']}</video:publication_date>\n"
+            "    </video:video>\n"
+            "  </url>")
+    body = "\n".join(rows)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
+            f"{body}\n</urlset>\n")
+
+
 def sitemap():
     urls = ([(SITE + "/", TODAY.isoformat())]
             + [(f"{SITE}/{v['slug']}/", v["modified"]) for v in VIDEOS]
@@ -7744,7 +7879,8 @@ def sitemap():
             + [(ABOUT_URL, ABOUT_MODIFIED.isoformat())]
             + [(IDEAS_URL, IDEAS_MODIFIED)]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
-            + [(CORRECTIONS_URL, TODAY.isoformat())])
+            + [(CORRECTIONS_URL, TODAY.isoformat())]
+            + [(f"{SITE}{watch_path(v)}", WATCH_PUBLISHED) for v, _, _ in watch_videos()])
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
@@ -7756,6 +7892,7 @@ def robots():
         "User-agent: *\n"
         "Allow: /\n\n"
         f"Sitemap: {SITE}/sitemap.xml\n"
+        f"Sitemap: {SITE}/video-sitemap.xml\n"
     )
 
 
@@ -7863,7 +8000,11 @@ def main():
     if INCLUDE_EVIDENCE:
         write(f"{EVIDENCE_SLUG}/index.html", evidence_page())
     write("404.html", not_found_page())
+    for _v, _thumb, _full in watch_videos():
+        assert os.path.exists(os.path.join(HERE, "static", _thumb.lstrip("/"))), _thumb
+        write(f"{WATCH_DIR}/{_v['slug']}/index.html", watch_page(_v, _thumb, _full))
     write("sitemap.xml", sitemap())
+    write("video-sitemap.xml", video_sitemap())
     write("robots.txt", robots())
     write("llms.txt", llms_txt())
     import shutil
