@@ -4,3 +4,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://inheritancetaxexplained.co.uk/sitemap.xml
+Sitemap: https://inheritancetaxexplained.co.uk/video-sitemap.xml
