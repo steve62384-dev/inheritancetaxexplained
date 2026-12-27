@@ -108,6 +108,8 @@ FCA_PERSON = "https://register.fca.org.uk/s/individual?id=003b000000LUt9OAAT"
 FCA_EADON = "https://register.fca.org.uk/s/search?q=816029&type=Companies"
 FCA_TUTO = "https://register.fca.org.uk/s/search?q=492514&type=Companies"
 CH_ARTHUR_RAYMOND = "https://find-and-update.company-information.service.gov.uk/company/15189672"
+CH_ARTHUR_RAYMOND_OFFICERS = CH_ARTHUR_RAYMOND + "/officers"
+TUTO_WOL_PAGE = "https://www.tuto.org.uk/whole-of-life-insurance-inheritance-tax/"  # Tuto's own page, which names Steve as its adviser (hidden data only)
 TODAY = date(2026, 10, 3)
 
 
@@ -4018,10 +4020,17 @@ def about_page():
          "identifier": {"@type": "PropertyValue", "propertyID": "FCA firm reference number",
                         "value": "492514", "url": FCA_TUTO}},
         {"@type": "Organization", "name": "Arthur Raymond & Co Limited", "url": "https://arthur-raymond.co.uk/",
-         "description": "Trust and estate planning. Not regulated by the Financial Conduct Authority. Supervised by HMRC for anti-money laundering.",
+         "description": "Trust and estate planning. Companies House lists Stephen Hunt as its director. Not regulated by the Financial Conduct Authority. Supervised by HMRC for anti-money laundering.",
          "identifier": {"@type": "PropertyValue", "propertyID": "Companies House company number",
                         "value": "15189672", "url": CH_ARTHUR_RAYMOND}},
     ]
+    # 27 Dec 2026: Tuto's own page names Steve as its adviser. Hidden data only: the page is a sales page.
+    person["subjectOf"] = list(person["subjectOf"]) + [{
+        "@type": "WebPage",
+        "name": "Whole of life insurance for inheritance tax | Tuto Money",
+        "url": TUTO_WOL_PAGE,
+        "publisher": {"@type": "Organization", "name": "Tuto Money Limited"},
+    }]
     ld = {"@context": "https://schema.org", "@graph": [website_ld(), person, page]}
     return f"""<!doctype html>
 <html lang="en-GB">
@@ -4061,7 +4070,7 @@ def about_page():
 <p>Steve's full name is Stephen Hunt. The registers below list him under that name.</p>
 <ul>
 <li><strong>STEP:</strong> the STEP Directory lists Mr Stephen Hunt as a full member (TEP), with Raven Wealth as his firm. <a href="{STEP_PROFILE}" target="_blank" rel="noopener me">Stephen Hunt in the STEP Directory</a>.</li>
-<li><strong>The Financial Conduct Authority:</strong> the Financial Services Register lists Stephen Hunt, known as Steve, at Eadon &amp; Co Ltd, and records his membership of the Chartered Insurance Institute. <a href="{esc(FCA_PERSON)}" target="_blank" rel="noopener me">Stephen Hunt on the Financial Services Register</a>.</li>
+<li><strong>The Financial Conduct Authority:</strong> the Financial Services Register lists Stephen Hunt, known as Steve, at Eadon &amp; Co Ltd, the firm that trades as Raven Wealth, and records his membership of the Chartered Insurance Institute. <a href="{esc(FCA_PERSON)}" target="_blank" rel="noopener me">Stephen Hunt on the Financial Services Register</a>.</li>
 </ul>
 
 <h2 id="firms">Who Steve works through</h2>
@@ -4069,7 +4078,7 @@ def about_page():
 <ul>
 <li>Investment, pension, annuity and drawdown advice is given through Raven Wealth, a trading style of <a href="{esc(FCA_EADON)}" target="_blank" rel="noopener">Eadon &amp; Co Ltd</a>, which is authorised and regulated by the Financial Conduct Authority (FCA number 816029).</li>
 <li>Protection advice is given through <a href="{esc(FCA_TUTO)}" target="_blank" rel="noopener">Tuto Money Limited</a>, which is authorised and regulated by the Financial Conduct Authority (FCA number 492514).</li>
-<li>Trust and estate planning is provided through <a href="{CH_ARTHUR_RAYMOND}" target="_blank" rel="noopener">Arthur Raymond &amp; Co Limited</a> (company number 15189672). Arthur Raymond is not regulated by the Financial Conduct Authority. It is supervised by HMRC for anti-money laundering.</li>
+<li>Trust and estate planning is provided through <a href="{CH_ARTHUR_RAYMOND}" target="_blank" rel="noopener">Arthur Raymond &amp; Co Limited</a> (company number 15189672). <a href="{CH_ARTHUR_RAYMOND_OFFICERS}" target="_blank" rel="noopener">Companies House lists Stephen Hunt as its director</a>. Arthur Raymond is not regulated by the Financial Conduct Authority. It is supervised by HMRC for anti-money laundering.</li>
 </ul>
 
 <h2 id="experience">Experience</h2>
