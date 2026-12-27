@@ -102,6 +102,12 @@ ABOUT_PUBLISHED = "2026-10-03"
 CII_TITLES = "https://www.cii.co.uk/about-us/professional-standards/using-cii-designations-and-titles/"
 CIRM_REGISTER = "https://www.regulated-professions.service.gov.uk/professions/chartered-insurance-risk-manager"
 STEP_SITE = "https://www.step.org/"
+# 27 Dec 2026: public register pages that prove who Steve is and who he works through
+STEP_PROFILE = "https://www.step.org/directory/members/mr-stephen-hunt-0033c00002ktzhyaao"
+FCA_PERSON = "https://register.fca.org.uk/s/individual?id=003b000000LUt9OAAT"
+FCA_EADON = "https://register.fca.org.uk/s/search?q=816029&type=Companies"
+FCA_TUTO = "https://register.fca.org.uk/s/search?q=492514&type=Companies"
+CH_ARTHUR_RAYMOND = "https://find-and-update.company-information.service.gov.uk/company/15189672"
 TODAY = date(2026, 10, 3)
 
 
@@ -3955,7 +3961,7 @@ def pp_mention_html(slug):
     return (f'<p>Standard Life referred to Steve Hunt\'s work on nominees\' annuities in '
             f'<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">Professional Paraplanner, '
             f'10 December 2026</a>.</p>\n')
-ABOUT_MODIFIED = max(TODAY, date(2026, 12, 23))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record
+ABOUT_MODIFIED = max(TODAY, date(2026, 12, 27))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record; 27 Dec: where to check, and who Steve works through
 
 
 def about_page():
@@ -3999,6 +4005,23 @@ def about_page():
         "author": {"@type": "Person", "name": "Neil Jones", "jobTitle": "Senior Technical Engagement Manager, Standard Life"},
         "publisher": {"@type": "Organization", "name": "Professional Paraplanner"},
     }]
+    # 27 Dec 2026: the same person on the public registers, and the firms he works through
+    person["sameAs"] = list(person["sameAs"]) + [STEP_PROFILE, FCA_PERSON]
+    person["affiliation"] = [
+        {"@type": "Organization", "name": "Raven Wealth", "url": "https://www.ravenwealth.co.uk/",
+         "description": "A trading style of Eadon & Co Ltd, which is authorised and regulated by the Financial Conduct Authority (FCA number 816029).",
+         "parentOrganization": {"@type": "Organization", "name": "Eadon & Co Ltd",
+                                "identifier": {"@type": "PropertyValue", "propertyID": "FCA firm reference number",
+                                               "value": "816029", "url": FCA_EADON}}},
+        {"@type": "Organization", "name": "Tuto Money Limited", "url": "https://www.tuto.org.uk/",
+         "description": "Authorised and regulated by the Financial Conduct Authority (FCA number 492514).",
+         "identifier": {"@type": "PropertyValue", "propertyID": "FCA firm reference number",
+                        "value": "492514", "url": FCA_TUTO}},
+        {"@type": "Organization", "name": "Arthur Raymond & Co Limited", "url": "https://arthur-raymond.co.uk/",
+         "description": "Trust and estate planning. Not regulated by the Financial Conduct Authority. Supervised by HMRC for anti-money laundering.",
+         "identifier": {"@type": "PropertyValue", "propertyID": "Companies House company number",
+                        "value": "15189672", "url": CH_ARTHUR_RAYMOND}},
+    ]
     ld = {"@context": "https://schema.org", "@graph": [website_ld(), person, page]}
     return f"""<!doctype html>
 <html lang="en-GB">
@@ -4032,6 +4055,21 @@ def about_page():
 <li><strong>ACII:</strong> Associate of the Chartered Insurance Institute, the professional body for the insurance and financial planning profession. <a href="{CII_TITLES}" target="_blank" rel="noopener">The Institute's designations and titles</a>.</li>
 <li><strong>Chartered Insurance Risk Manager:</strong> a chartered title awarded by the Chartered Insurance Institute to qualified members. <a href="{CIRM_REGISTER}" target="_blank" rel="noopener">The title on the GOV.UK register of regulated professions</a>.</li>
 <li><strong>TEP:</strong> Trust and Estate Practitioner. Only full members of STEP, the Society of Trust and Estate Practitioners, can use these letters. <a href="{STEP_SITE}" target="_blank" rel="noopener">STEP</a>.</li>
+</ul>
+
+<h2 id="check">Where to check these facts</h2>
+<p>Steve's full name is Stephen Hunt. The registers below list him under that name.</p>
+<ul>
+<li><strong>STEP:</strong> the STEP Directory lists Mr Stephen Hunt as a full member (TEP), with Raven Wealth as his firm. <a href="{STEP_PROFILE}" target="_blank" rel="noopener me">Stephen Hunt in the STEP Directory</a>.</li>
+<li><strong>The Financial Conduct Authority:</strong> the Financial Services Register lists Stephen Hunt, known as Steve, at Eadon &amp; Co Ltd, and records his membership of the Chartered Insurance Institute. <a href="{esc(FCA_PERSON)}" target="_blank" rel="noopener me">Stephen Hunt on the Financial Services Register</a>.</li>
+</ul>
+
+<h2 id="firms">Who Steve works through</h2>
+<p>This website is Steve's own. It is not the website of any firm. Steve earns his living as an adviser. These are the firms he works through.</p>
+<ul>
+<li>Investment, pension, annuity and drawdown advice is given through Raven Wealth, a trading style of <a href="{esc(FCA_EADON)}" target="_blank" rel="noopener">Eadon &amp; Co Ltd</a>, which is authorised and regulated by the Financial Conduct Authority (FCA number 816029).</li>
+<li>Protection advice is given through <a href="{esc(FCA_TUTO)}" target="_blank" rel="noopener">Tuto Money Limited</a>, which is authorised and regulated by the Financial Conduct Authority (FCA number 492514).</li>
+<li>Trust and estate planning is provided through <a href="{CH_ARTHUR_RAYMOND}" target="_blank" rel="noopener">Arthur Raymond &amp; Co Limited</a> (company number 15189672). Arthur Raymond is not regulated by the Financial Conduct Authority. It is supervised by HMRC for anti-money laundering.</li>
 </ul>
 
 <h2 id="experience">Experience</h2>
@@ -7940,7 +7978,7 @@ def llms_txt():
         f"- [Sources, method and corrections]({CORRECTIONS_URL}): every answer links to the law on legislation.gov.uk "
         "and to HMRC guidance on GOV.UK, and each source is labelled " + ", ".join(LABEL_ORDER[:-1]) + " or "
         + LABEL_ORDER[-1] + ". Transcripts are not edited; dated notes sit beside any correction.",
-        f"- [About Steve Hunt ACII TEP]({ABOUT_URL}): who writes these answers, his qualifications and experience, "
+        f"- [About Steve Hunt ACII TEP]({ABOUT_URL}): who writes these answers, his qualifications and where to check them, the firms he works through, his experience, "
         "and his LinkedIn articles.",
     ] + ([
         f"- [The nominees' annuity example: what two insurers quoted in August 2026]({EVIDENCE_URL}): the figures "
