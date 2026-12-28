@@ -3522,7 +3522,7 @@ def video_page(v):
 <h2>The short answer</h2>
 {''.join(f'<p>{esc(p)}</p>' for p in v['short_answer'])}
 {sources_html(v['short_sources'])}
-</section>{chr(10) + nar_latest_html() if v['slug'] in NAR_LATEST_VIDEO_SLUGS else ''}
+</section>{chr(10) + nar_latest_html() if v['slug'] in NAR_LATEST_VIDEO_SLUGS else ''}{chr(10) + rt_latest_html('wol') if (INCLUDE_RT and v['slug'] in RT_LATEST_WOL_VIDEO_SLUGS) else ''}
 {guide_top}{paper_top}
 
 <h2 id="chapters">In this video</h2>
@@ -3756,7 +3756,7 @@ def guide_page(g):
 <h2>The short answer</h2>
 {''.join(f'<p>{esc(p)}</p>' for p in g['short_answer'])}
 {sources_html(g['short_sources'])}
-</section>{chr(10) + nar_latest_html() if g['slug'] == NAR_LATEST_GUIDE_SLUG else ''}
+</section>{chr(10) + nar_latest_html() if g['slug'] == NAR_LATEST_GUIDE_SLUG else ''}{chr(10) + rt_latest_html('wol') if (INCLUDE_RT and g['slug'] == RT_LATEST_WOL_GUIDE_SLUG) else ''}
 
 {video_html}
 
@@ -3842,7 +3842,7 @@ def home_page():
 {guides_only_html}
 {accountants_home_html()}
 {neoi_home_html()}
-{nar_home_html()}{nalg_home_html()}{author_box()}
+{nar_home_html()}{rt_home_html()}{nalg_home_html()}{author_box()}
 <p class="disclaimer">Everything on this site is education only. It is not advice, not a personal recommendation, and not an invitation to do business. Tax rules change, and nothing here takes account of your circumstances.</p>
 </main>
 {footer_html()}
@@ -3873,6 +3873,11 @@ def corrections_page():
     titles[PLA_SLUG] = PLA_SHORT_TITLE
     if INCLUDE_NAR:
         titles[NAR_SLUG] = "Nominees' annuity rates"
+    if INCLUDE_RT:
+        titles[RT_HUB_SLUG] = "UK Rates Monitor"
+        titles[PAR_SLUG] = "Pension annuity rates"
+        titles[PLR_SLUG] = "Purchased life annuity rates"
+        titles[WLR_SLUG] = "Whole of life assurance rates"
     if INCLUDE_EVIDENCE:
         titles[EVIDENCE_SLUG] = "Nominees' annuity quotations"
     for when, intro, groups in CORRECTIONS_LOG:
@@ -6920,6 +6925,8 @@ def cmci_page():
             out.append(cmci_video_top())
             out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
             out.append(nar_latest_html())
+            if INCLUDE_RT:
+                out.append(rt_latest_html("pa"))
             out.append(f'<figure class="cover"><img src="{CMCI_COVER}" alt="{esc(CMCI_COVER_ALT)}" width="1600" height="900" decoding="async">'
                        f'<figcaption>{esc(CMCI_CAPTION)}</figcaption></figure>')
             out.append('@@TOC@@')
@@ -7271,6 +7278,8 @@ def svj_page():
         if k == "short":
             out.append(svj_video_top())
             out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
+            if INCLUDE_RT:
+                out.append(rt_latest_html("wol"))
             out.append(f'<figure class="cover"><img src="{SVJ_COVER}" alt="{esc(SVJ_COVER_ALT)}" width="1600" height="900" decoding="async">'
                        f'<figcaption>{esc(SVJ_CAPTION)}</figcaption></figure>')
             out.append('@@TOC@@')
@@ -7997,6 +8006,8 @@ def pla_page():
     for k, t in blocks:
         if k == "short":
             out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
+            if INCLUDE_RT:
+                out.append(rt_latest_html("pla"))
             out.append('@@TOC@@')
         elif k == "h2":
             hid = slugify(t)
@@ -8090,6 +8101,1668 @@ CORRECTIONS_LOG.insert(0, ("28 December 2026",
     ]),
 ]))
 TODAY = max(TODAY, date.fromisoformat(PLA_PUBLISHED))
+
+
+# ---------------------------------------------------------------------------
+# The UK Rates Monitor, December 2026: an index page and three new rate tables (pension annuity, purchased life
+# annuity, whole of life assurance). Quotes run by hand on 28 December 2026 with made-up clients: the two annuity
+# tables on AMS (Raven Wealth login), the whole of life table on iPipeline SolutionBuilder (Tuto Money login).
+# Every figure was read on screen (for the purchased life annuity, on each insurer's own illustration) and typed
+# into a working file as each quote came back, then checked row by row.
+# The insurers are named on these three pages on Steve's instruction of 28 December 2026.
+# The layout follows the two five AI rounds of 28 December 2026: a full sentence for every row, separate tables for
+# one person and for a couple, the insurer beside each figure, "No quote" never blank, the basis and the date in
+# every caption, a method list, CSV and JSON downloads.
+# The nominees' annuity rates page is not changed by this section.
+# ---------------------------------------------------------------------------
+from decimal import Decimal, ROUND_HALF_UP
+
+RT_DRAFT = False  # published 28 December 2026 on Steve's yes (21:08)
+INCLUDE_RT = INCLUDE_DRAFTS or os.environ.get("INCLUDE_RT") == "1" or not RT_DRAFT
+RT_DATE = "2026-12-28"            # the day the quotes were run
+RT_NICE = "28 December 2026"
+RT_MONTH = "December 2026"
+RT_YM = "2026-12"
+RT_PUBLISHED = os.environ.get("RT_PUBLISHED", "2026-12-28")  # set to the real go-live date when published
+RT_NEXT = NAR_NEXT                # second Wednesday of each month, the same day as the nominees' annuity table
+RT_HUB_SLUG = "rates"
+PAR_SLUG = "pension-annuity-rates"
+PLR_SLUG = "purchased-life-annuity-rates"
+WLR_SLUG = "whole-of-life-assurance-rates"
+RT_HUB_NAME = "UK Rates Monitor"
+PAR_NAME = "UK Pension Annuity Rates Monitor"
+PLR_NAME = "UK Purchased Life Annuity Rates Monitor"
+WLR_NAME = "UK Whole of Life Assurance Rates Monitor"
+
+# --- the quotes, exactly as typed into the working file on 28 December 2026 ---
+# Real quotes obtained 28 December 2026. Source of truth: quotes_28dec.md (typed as each result came back).
+
+# Pension annuity, GBP 100,000, pounds a year. None = unable to quote.
+PA_INS = ["Scottish Widows", "Canada Life", "Standard Life", "Aviva", "Just", "Legal & General"]
+PA_SINGLE = {
+ 60: [7500.36, 7215.36, 7178.64, 7039.80, 6967.08, None],
+ 65: [8278.44, 7871.76, 7868.88, 7629.96, 7557.24, None],
+ 70: [8970.60, 8558.28, 8614.56, 8373.36, 8264.40, None],
+ 75: [10306.20, 9550.20, 9794.04, 9786.96, 9698.76, None],
+ 80: [12348.72, 11020.80, 11670.12, 11867.28, 12063.36, None],
+ 85: [15877.08, 14501.64, 14611.56, 15102.96, 16420.44, None],
+ 90: [23169.12, 19618.32, None, 19800.24, 24722.28, None],
+}
+PA_JOINT = {
+ (60,56): [6656.52, 6541.44, 6391.68, 6285.12, 6303.36, None],
+ (65,61): [6994.20, 6886.08, 6833.52, 6584.76, 6602.64, None],
+ (70,66): [7473.12, 7316.16, 7279.32, 7080.24, 7088.88, None],
+ (75,71): [8153.64, 7716.24, 7953.60, 7810.68, 7770.96, None],
+ (80,76): [9413.52, 8717.40, 9030.00, 8946.00, 8874.84, None],
+ (85,81): [11305.32, 10561.68, 10587.48, 10702.08, 10947.36, None],
+ (90,86): [14925.36, 13495.32, None, 13372.92, 14759.76, None],
+}
+
+# Purchased life annuity, GBP 100,000. Aviva: (yearly gross, monthly gross, monthly interest part, monthly tax at 20%, monthly after tax)
+# Canada Life: (yearly gross, capital element a year, percent shown, net a year shown)
+PLA_SINGLE = {
+ 65: ((7449.96, 620.83, 206.08, 41.21, 579.62), (5264.64, 4977.00, "94.54", 5207.16)),
+ 70: ((8289.84, 690.82, 168.98, 33.79, 657.03), (6194.40, 6194.40, "100.00", 6194.40)),
+ 75: ((9601.80, 800.15, 123.15, 24.63, 775.52), (7665.60, 7665.60, "100.00", 7665.60)),
+ 80: ((11810.28, 984.19, 79.52, 15.90, 968.29), (10003.20, 10003.20, "100.00", 10003.20)),
+ 85: ((15330.36, 1277.53, 37.86, 7.57, 1269.96), (14035.92, 14035.92, "100.00", 14035.92)),
+ 90: ((20987.64, 1748.97, 21.97, 4.40, 1744.57), (21311.76, 20977.00, "98.43", 21244.80)),
+}
+PLA_JOINT = {
+ (65,61): ((6576.84, 548.07, 238.98, 47.80, 500.27), (4418.76, 3709.00, "83.94", 4276.80)),
+ (70,66): ((7051.20, 587.60, 214.01, 42.80, 544.80), (4974.60, 4483.00, "90.12", 4876.32)),
+ (75,71): ((7771.32, 647.61, 182.86, 36.57, 611.04), (5776.92, 5577.00, "96.54", 5736.96)),
+ (80,76): ((8913.36, 742.78, 146.19, 29.24, 713.54), (7035.84, 7035.84, "100.00", 7035.84)),
+ (85,81): ((10861.32, 905.11, 115.02, 23.00, 882.11), (9148.56, 9148.56, "100.00", 9148.56)),
+ (90,86): ((14117.88, 1176.49, 100.82, 20.16, 1156.33), (12771.84, 12771.84, "100.00", 12771.84)),
+}
+
+# Whole of life, GBP 1,000,000, guaranteed premium, pounds a month. None = no quote.
+WOL_INS = ["Aviva", "Zurich", "Royal London", "Legal & General"]
+WOL_SINGLE = {
+ 65: [1813.43, 1833.31, 1830.98, None],
+ 70: [2421.19, 2414.58, 2449.00, None],
+ 75: [3426.57, 3310.26, 3421.94, None],
+ 80: [5119.16, 4775.39, 4751.03, None],
+ 85: [8309.84, None, 7380.92, None],
+}
+WOL_JL2D = {
+ (65,61): [1184.65, None, 1129.62, None],
+ (70,66): [1531.76, None, 1462.12, None],
+ (75,71): [2052.24, None, 1945.09, None],
+ (80,76): [2935.04, None, 2687.77, None],
+ (85,81): [4651.17, None, 3849.46, None],
+}
+# --- end of the quotes ---
+
+RT_PA_AZ = sorted(PA_INS)
+RT_WOL_AZ = sorted(WOL_INS)
+_RT_N = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def _dec(x):
+    return x if isinstance(x, Decimal) else Decimal(str(x))
+
+
+def _whole(x):
+    return int(_dec(x).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def _rtp(x):
+    """Pounds, rounded to the nearest pound."""
+    return f"£{_whole(x):,}"
+
+
+def _pence(x):
+    return str(_dec(x).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def _rtpp(x):
+    """Pounds and pence."""
+    return f"£{_dec(x).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):,}"
+
+
+def _rt_flat(a):
+    """An answer as one run of text. An answer is a string, or (lead, [one line for each insurer], tail)."""
+    return a if isinstance(a, str) else " ".join([a[0]] + list(a[1]) + [a[2]])
+
+
+def _rt_ans_html(a):
+    if isinstance(a, str):
+        return f"<p>{esc(a)}</p>"
+    return (f"<p>{esc(a[0])}</p>\n<ul>\n" + "\n".join(f"<li>{esc(x)}</li>" for x in a[1]) + f"\n</ul>\n<p>{esc(a[2])}</p>")
+
+
+def _rt_pct2(x):
+    """A yearly income for a price of £100,000, as a percentage of the price."""
+    return f"{(_dec(x) / 1000).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)}%"
+
+
+def _rt_share(part, whole):
+    return f"{int((_dec(part) * 100 / _dec(whole)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))}%"
+
+
+def _rt_join(xs):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def _rt_an(age):
+    return "an" if str(age)[0] == "8" else "a"
+
+
+def _rt_label(key):
+    return f"{key[0]} and {key[1]}" if isinstance(key, tuple) else str(key)
+
+
+for _k in ("ittoia717", "ita18", "fa2026s5", "ihtm20634"):
+    assert _k in SOURCES, _k  # already on the site, used again below
+_RT_NEW_SOURCES = {
+    "q_par_2026_12": ("Provider evidence", "Live pension annuity quotations from five UK insurers, obtained by Raven Wealth on the "
+                      "AMS adviser annuity quotation system on 28 December 2026, saved on the quotation system", None),
+    "q_plr_2026_12": ("Provider evidence", "Live purchased life annuity quotations from Aviva and Canada Life, obtained by Raven "
+                      "Wealth on the AMS adviser annuity quotation system on 28 December 2026, with each insurer's own "
+                      "illustration of the same date, saved on the quotation system", None),
+    "q_wlr_2026_12": ("Provider evidence", "Live whole of life quotations from Aviva, Royal London and Zurich, obtained by Tuto "
+                      "Money on the iPipeline SolutionBuilder adviser quotation system on 28 December 2026, saved on the "
+                      "quotation system", None),
+    "steve_rt_method": ("Steve's analysis", "The UK Rates Monitor: Steve Hunt's method. Every insurer asked is listed, on the "
+                        "same terms and the same day. Monthly figures, yearly figures and percentages are worked out "
+                        "from the quoted figures", None),
+    "eqa2012": ("Law", "Equality Act 2010 (Amendment) Regulations 2012 (SI 2012/2992), regs 2 and 3",
+                f"{LEG}/uksi/2012/2992/made"),
+    "itepa_p9": ("Law", "Income Tax (Earnings and Pensions) Act 2003, Part 9 (pension income)", f"{LEG}/ukpga/2003/1/part/9"),
+    "ittoia423": ("Law", "Income Tax (Trading and Other Income) Act 2005, s.423", f"{LEG}/ukpga/2005/5/section/423"),
+    "ittoia720": ("Law", "Income Tax (Trading and Other Income) Act 2005, s.720", f"{LEG}/ukpga/2005/5/section/720"),
+    "ihtm20633": ("HMRC", "HMRC Inheritance Tax Manual, IHTM20633 (annuities ceasing on death)", IHTM + "ihtm20633"),
+    "ihtm20635": ("HMRC", "HMRC Inheritance Tax Manual, IHTM20635 (joint annuities)", IHTM + "ihtm20635"),
+    "pla_page": ("Steve's analysis", "What is a purchased life annuity, how is it taxed, and can it reduce inheritance tax? "
+                 "(this website, 28 December 2026)", PLA_URL),
+    "wol_guide_page": ("Steve's analysis", "Whole of life assurance: every question answered (the guide on this website)",
+                       f"{SITE}/whole-of-life-assurance/guide/"),
+    "svj_page": ("Steve's analysis", "Single life or joint life second death? Whole of life assurance and inheritance tax "
+                 "(this website, 22 December 2026)", SVJ_URL),
+    "budget2026_savings": ("HMRC", "HMRC policy paper: Income Tax: changes to tax rates for property and savings income "
+                           "(Budget 2026)",
+                           "https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income/"
+                           "income-tax-changes-to-tax-rates-for-property-and-savings-income"),
+}
+assert not set(_RT_NEW_SOURCES) & set(SOURCES), set(_RT_NEW_SOURCES) & set(SOURCES)
+SOURCES.update(_RT_NEW_SOURCES)
+
+RT_NOQUOTE_NOTE = (f'"No quote" means the insurer returned no figure to this firm on this quotation system on {RT_NICE}. '
+                   "It does not mean the insurer never quotes at that age.")
+RT_UPDATE_ANSWER = (f"Once a month, using the same ages and the same terms each time. {RT_MONTH} is the first month, and "
+                    f"the quotes were run on {RT_NICE}. From January 2027 the table is updated on the second Wednesday "
+                    f"of each month, and the page shows the day the quotes were run. The next update is due on "
+                    f"{RT_NEXT}. From then on this page will also show how the figures have moved since the month "
+                    f"before, and each past month's figures will stay on the website at their own address. The CSV "
+                    f"and JSON files for {RT_MONTH} keep their own addresses.")
+
+
+def _rt_cite(name):
+    return (f"Yes. Please name the source as the {name}, by Steve Hunt ACII TEP, and link to this page. The figures are "
+            f"also free to download as a CSV file and as a JSON file. Cite as: Hunt, S. (2026). {name}: {RT_MONTH}. "
+            f"Inheritance Tax Explained.")
+
+
+RT_CSS = """
+table.rates.num thead th:nth-child(2){text-align:right}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px;margin:.6em 0 1em}
+"""
+
+
+def _rt_table(caption, head, rows, num=False):
+    """A plain table. The first cell of each row is the row heading. A cell given as a one-item tuple is text, set left."""
+    out = [f'<div class="tablewrap"><table class="rates{" num" if num else ""}">', f"<caption>{esc(caption)}</caption>",
+           "<thead><tr>"]
+    out += [f'<th scope="col">{esc(h)}</th>' for h in head]
+    out.append("</tr></thead><tbody>")
+    for r in rows:
+        assert len(r) == len(head), (caption, r)
+        cells = [f'<th scope="row">{esc(str(r[0]))}</th>']
+        for c in r[1:]:
+            assert c not in ("", None), (caption, r)
+            cells.append(f'<td class="age">{esc(c[0])}</td>' if isinstance(c, tuple) else f"<td>{esc(str(c))}</td>")
+        out.append("<tr>" + "".join(cells) + "</tr>")
+    out.append("</tbody></table></div>")
+    return "\n".join(out)
+
+
+def _rt_rows_html(hid, heading, qa, keys):
+    parts = [f'<h2 id="{hid}">{esc(heading)}</h2>', "<p>The same figures in words, one age at a time.</p>"]
+    for q, a in qa:
+        parts.append(f'<h3 id="{slugify(q)}">{esc(q)}</h3>\n{_rt_ans_html(a)}')
+    parts.append(sources_html(keys))
+    return "\n".join(parts)
+
+
+def _rt_downloads(csv_name, json_name):
+    return (f'<p class="dlrow"><a class="btn small" href="/downloads/{csv_name}">Download the figures (CSV)</a> '
+            f'<a class="btn small" href="/downloads/{json_name}">Download the figures (JSON)</a></p>')
+
+
+def _rt_page(slug, name, title, seo_title, desc, h2_short, short_paras, keyfacts, keyfact_keys, toc, body, basis,
+             faq, row_qa, row_keys, more, disclaimer, ld):
+    url = f"{SITE}/{slug}/"
+    assert len(seo_title) <= 60 and len(desc) <= 155, (seo_title, len(seo_title), len(desc))
+    published = nice_date(date.fromisoformat(RT_PUBLISHED))
+    faq_html = "\n".join(f'<h3 id="{slugify(q)}">{esc(q)}</h3>\n<p>{esc(a_)}</p>\n{sources_html(ks)}' for q, a_, ks in faq)
+    toc_html = "\n".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in toc)
+    kf = "\n".join(f"<li><strong>{esc(h)}</strong> {esc(t)}</li>" for h, t in keyfacts)
+    basis_html = "\n".join(f"<li>{esc(b)}</li>" for b in basis)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(seo_title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="{RT_PUBLISHED}">
+<meta property="article:modified_time" content="{RT_PUBLISHED}">
+<meta name="twitter:card" content="summary">
+<style>{CSS}{ACC_CSS}{NAR_CSS}{RT_CSS}</style>
+{ld_script(ld)}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">{esc(name)} &middot; {esc(RT_MONTH)}</p>
+<h1>{esc(title)}, {esc(RT_MONTH)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a> &middot; Quotes run {RT_NICE} &middot; Next update {RT_NEXT}</p>
+
+<section class="answer" id="short-answer">
+<h2>{esc(h2_short)}</h2>
+{chr(10).join((f"<p>{esc(p)}</p>" if isinstance(p, str) else f"<p>{esc(p[0])}</p>" + chr(10) + "<ul>" + chr(10) + chr(10).join(f"<li>{esc(x)}</li>" for x in p[1]) + chr(10) + "</ul>") for p in short_paras)}
+</section>
+<p class="byline">Steve Hunt ACII TEP is a Chartered Insurance Risk Manager and a Trust and Estate Practitioner, in the industry since 1980. <a href="{ABOUT_PATH}">About Steve, and where to check his qualifications</a>. Published {published}.</p>
+
+<section class="keyfacts" id="key-facts">
+<h2>Key facts: {esc(RT_MONTH)}</h2>
+<ul>
+{kf}
+</ul>
+{sources_html(keyfact_keys)}
+</section>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+{toc_html}
+</ol>
+</nav>
+
+{body}
+
+<section class="basis" id="basis">
+<h2 style="border:0;margin-top:.2em;padding-top:0">How were the quotes run?</h2>
+<ul>
+{basis_html}
+</ul>
+</section>
+<p class="next">Next update: {RT_NEXT}.</p>
+
+<h2 id="faq">Questions and answers</h2>
+{faq_html}
+{more}
+</article>
+{author_box(slug)}
+<p class="disclaimer">{esc(disclaimer)}</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+def _rt_ld(slug, name, title, desc, abstract, dataset_desc, technique, variables, csv_name, json_name, faq, row_qa,
+           row_keys, about, keywords):
+    url = f"{SITE}/{slug}/"
+    keys = unique([k for _, _, ks in faq for k in ks] + list(row_keys))
+    faqld = {
+        "@type": "FAQPage", "@id": f"{url}#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a, "citation": [source_ld(k) for k in unique(ks)]}}
+            for q, a, ks in faq
+        ] + [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": _rt_flat(a), "citation": [source_ld(k) for k in row_keys]}}
+            for q, a in row_qa
+        ],
+    }
+    dataset = {
+        "@type": "Dataset", "@id": f"{url}#dataset",
+        "name": f"{name}: {RT_MONTH}", "alternateName": name, "description": dataset_desc, "url": url,
+        "creator": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": RT_PUBLISHED, "dateModified": RT_PUBLISHED, "temporalCoverage": RT_DATE,
+        "spatialCoverage": {"@type": "Place", "name": "United Kingdom"},
+        "inLanguage": "en-GB", "isAccessibleForFree": True,
+        "license": f"{url}#can-i-quote-these-figures",
+        "keywords": keywords,
+        "measurementTechnique": technique,
+        "variableMeasured": [{"@type": "PropertyValue", "name": n, "unitText": u} for n, u in variables],
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/downloads/{csv_name}",
+             "name": f"{name}: {RT_MONTH} (CSV)"},
+            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE}/downloads/{json_name}",
+             "name": f"{name}: {RT_MONTH} (JSON)"},
+        ],
+    }
+    page = {
+        "@type": ["WebPage", "Article"], "@id": url, "url": url, "name": title, "headline": title,
+        "description": desc, "abstract": abstract, "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": RT_PUBLISHED, "dateModified": RT_PUBLISHED, "lastReviewed": RT_PUBLISHED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "mainEntity": {"@id": f"{url}#dataset"},
+        "about": [{"@type": "Thing", "name": n} for n in about],
+        "citation": [source_ld(k) for k in keys],
+    }
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, dataset, faqld]}
+
+
+def _rt_csv_line(cells):
+    out = []
+    for c in cells:
+        c = "" if c is None else str(c)
+        out.append('"' + c.replace('"', '""') + '"' if ("," in c or '"' in c) else c)
+    return ",".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Pension annuity rates
+# ---------------------------------------------------------------------------
+PAR_PATH = f"/{PAR_SLUG}/"
+PAR_URL = f"{SITE}{PAR_PATH}"
+PAR_TITLE = "Pension annuity rates: what £100,000 of pension money pays a year for life"
+PAR_SEO_TITLE = "Pension annuity rates UK: December 2026, ages 60 to 90"
+PAR_CSV_NAME = f"pension-annuity-rates-{RT_YM}.csv"
+PAR_JSON_NAME = f"pension-annuity-rates-{RT_YM}.json"
+PAR_BASIS_SHORT = ("£100,000 of pension money, level income for life, paid monthly in arrears, no guarantee period asked "
+                   "for, standard rates with no health details, before income tax")
+
+
+def _pa_split(vals):
+    """The insurers that quoted, highest first, and the insurers that gave no quote, A to Z."""
+    got = sorted(((v, n) for n, v in zip(PA_INS, vals) if v is not None), key=lambda t: (-t[0], t[1]))
+    none = sorted(n for n, v in zip(PA_INS, vals) if v is None)
+    assert len(got) >= 2 and got[0][0] > got[1][0], vals
+    return got, none
+
+
+def _pa_first(key, vals):
+    """One stand-alone sentence pair for a row: date, price, age, the highest quote and the insurer."""
+    got, _ = _pa_split(vals)
+    top, top_n = got[0]
+    money = f"{_rtp(top)} a year ({_rtp(_dec(top) / 12)} a month, {_rt_pct2(top)} of the £100,000)"
+    tail = f"{_rtp(top)} a year was the highest of the {_RT_N[len(got)]} quotes obtained, and came from {top_n}."
+    if isinstance(key, tuple):
+        return (f"On {RT_NICE}, £100,000 of pension money could buy a man of {key[0]} with a wife of {key[1]} a joint "
+                f"life pension annuity paying {money} for as long as either of them is alive. {tail}")
+    return (f"On {RT_NICE}, £100,000 of pension money could buy {_rt_an(key)} {key} year old a pension annuity paying "
+            f"{money} for life. {tail}")
+
+
+def _pa_answer(key, vals):
+    got, none = _pa_split(vals)
+    rest = got[1:]
+    s = _pa_first(key, vals)
+    s += (f" The other {_RT_N[len(rest)]} quotes, in pounds a year: "
+          + _rt_join([f"{n} {_rtp(v)}" for v, n in rest]) + ".")
+    assert any(n == "Aviva" for _, n in got)
+    s += " Aviva's figure includes a one year guarantee as standard."
+    if none:
+        s += f" {_rt_join(none)} gave no quote on {RT_NICE}."
+    s += (" The income is level, which means the same every year. The income is paid monthly, at the end of each "
+          "month, on standard rates with no health details, and is before income tax.")
+    return s
+
+
+def _pa_q(key):
+    if isinstance(key, tuple):
+        return f"What joint life pension annuity can a couple aged {key[0]} and {key[1]} buy with £100,000?"
+    return f"What pension annuity can {_rt_an(key)} {key} year old buy with £100,000?"
+
+
+PAR_ROW_QA_SINGLE = [(_pa_q(k), _pa_answer(k, v)) for k, v in PA_SINGLE.items()]
+PAR_ROW_QA_JOINT = [(_pa_q(k), _pa_answer(k, v)) for k, v in PA_JOINT.items()]
+_pa65, _pa65j = _pa_split(PA_SINGLE[65])[0][0], _pa_split(PA_JOINT[(65, 61)])[0][0]
+_pa_tops = {k: _pa_split(v)[0][0] for k, v in PA_SINGLE.items()}
+_pa_topj = {k: _pa_split(v)[0][0] for k, v in PA_JOINT.items()}
+# The words in the key facts below are written for these results. If a month's results differ, rewrite the words.
+assert [_pa_tops[a][1] for a in (60, 65, 70, 75, 80, 85, 90)] == ["Scottish Widows"] * 5 + ["Just"] * 2
+assert all(t[1] == "Scottish Widows" for t in _pa_topj.values())
+assert all(v[PA_INS.index("Legal & General")] is None for v in list(PA_SINGLE.values()) + list(PA_JOINT.values()))
+assert [k for k, v in PA_SINGLE.items() if v[PA_INS.index("Standard Life")] is None] == [90]
+assert [k for k, v in PA_JOINT.items() if v[PA_INS.index("Standard Life")] is None] == [(90, 86)]
+
+PAR_DESC = (f"{RT_NICE}: £100,000 of pension money could buy a 65 year old {_rtp(_pa65[0])} a year for life. "
+            f"Named UK insurers' quotes, ages 60 to 90.")
+_pa65_low = _pa_split(PA_SINGLE[65])[0][-1][0]
+PAR_SHORT = (f"On {RT_NICE}, £100,000 of pension money could buy a 65 year old a pension annuity paying "
+             f"{_rtp(_pa65[0])} a year ({_rtp(_dec(_pa65[0]) / 12)} a month) for life. {_rtp(_pa65[0])} a year was the highest "
+             f"of the five quotes obtained, and came from {_pa65[1]}. The five quotes ran from {_rtp(_pa65_low)} to "
+             f"{_rtp(_pa65[0])} a year. For a man of 65 with a wife of 61, with the full "
+             f"income paid for as long as either of them is alive, the highest quote was {_rtp(_pa65j[0])} a year "
+             f"({_rtp(_dec(_pa65j[0]) / 12)} a month), also from {_pa65j[1]}. The income is level, which means the same "
+             f"every year. The figures are before income tax, on standard rates with no health details given.")
+PAR_SOURCE = ("These are live quotes on " + RT_NICE + ", obtained by Raven Wealth, a trading style of Eadon & Co Ltd, "
+              "which is authorised and regulated by the Financial Conduct Authority, on the AMS adviser annuity "
+              "quotation system. Six UK insurers were asked. Five quoted: Aviva, Canada Life, Just, Scottish Widows and "
+              f"Standard Life. Legal & General gave no quote. Next update: {RT_NEXT}.")
+PAR_WHAT = ("A pension annuity, also called a lifetime annuity, is an income for life bought from an insurance company "
+            "with money that is still inside a pension. The tables on this page show ages 60 to 90 in five year steps, "
+            "for one person and for a couple.")
+
+assert RT_NICE == "28 December 2026"  # the questions and answers below carry this date in their words
+PAR_FAQ = [
+    ("What is a pension annuity?",
+     "A pension annuity, also called a lifetime annuity, is an income for life bought from an insurance company with "
+     "money that is still inside a pension. The pension money is swapped for the income and does not come back. A "
+     "pension annuity paid to the person who built up the pension is taxed as pension income.",
+     ["itepa_p9"]),
+    ("Which insurers quoted pension annuity rates on 28 December 2026?",
+     "Five of the six insurers asked: Aviva, Canada Life, Just, Scottish Widows and Standard Life. Legal & General "
+     "returned 'Unable to quote' on every quote. Standard Life returned 'Unable to quote' for one person of 90 and "
+     "for the couple aged 90 and 86. The quotation system gave no reason. " + RT_NOQUOTE_NOTE,
+     ["q_par_2026_12"]),
+    ("Why does this page name the insurers?",
+     "So that each figure can be checked. The tables list every insurer that was asked, with the figure each insurer "
+     "returned on the same terms on the same day. The tables do not recommend any insurer, and the highest quote on "
+     "one day is not a promise of the highest quote on another day.",
+     ["steve_rt_method"]),
+    ("Are pension annuity rates the same for men and women?",
+     "In these quotes, yes. On 28 December 2026 a man of 65 and a woman of 65 got the same figure from every insurer "
+     "that quoted. Regulations made in 2012 removed the insurance exception from the Equality Act 2010, which covers "
+     "England, Wales and Scotland, for contracts made on or after 21 December 2012. That exception had let insurers "
+     "set different premiums and benefits for men and women.",
+     ["q_par_2026_12", "eqa2012"]),
+    ("Does Aviva's figure include a guarantee?",
+     "Yes. No guarantee period was asked for, but Aviva's quotes said they include a one year guarantee as standard. "
+     "The other insurers' quotes have no guarantee period. So Aviva's figures are not exactly like for like with "
+     "the other insurers' figures.",
+     ["q_par_2026_12"]),
+    ("Is the income from a pension annuity taxed?",
+     "Yes. A pension annuity paid to the person who built up the pension is taxed as pension income. The figures "
+     "in the tables are before income tax.",
+     ["itepa_p9"]),
+    ("Can I take my tax-free cash first?",
+     "Yes. The quotes are for £100,000 of pension money going into the annuity. Any tax-free cash is taken out of "
+     "the pension before the annuity is bought, and is on top of the £100,000.",
+     ["q_par_2026_12"]),
+    ("What happens to a pension annuity when I die, and does it count for inheritance tax?",
+     "For deaths on or after 6 April 2027, most unused pension money will count for inheritance tax. A pension annuity "
+     "on one life with no guarantee period and no value protection has no death benefit, so there is nothing left in "
+     "the annuity to count when the person dies. Payments that carry on to someone else under a guarantee period do "
+     "count. A dependants' annuity for a husband, wife or civil partner, bought together with the person's own "
+     "annuity, is on the list of pension benefits that do not count.",
+     ["ihta150A", "fa2026s66", "tn322", "tn333", "tn2_ex1"]),
+    ("Is the income safe if the insurer goes bust?",
+     "Annuities from UK-regulated insurers are protected by the Financial Services Compensation Scheme (FSCS). Where "
+     "the FSCS can pay compensation, it covers an annuity at 100%, with no upper limit.",
+     ["fscs_pensions"]),
+    ("How often is the table updated?", RT_UPDATE_ANSWER, ["steve_rt_method"]),
+    ("Can I quote these figures?", _rt_cite(PAR_NAME), ["steve_rt_method"]),
+]
+
+
+def _pa_tables(table, joint):
+    who = "a couple, a man with a wife four years younger, full income paid while either is alive" if joint else "one person"
+    first = "Ages (man and wife)" if joint else "Age"
+    t1 = _rt_table(
+        f"Pension annuity rates on {RT_NICE}, {who}: {PAR_BASIS_SHORT}. The highest quote obtained at each age. "
+        f"Aviva's figures include a one year guarantee as standard",
+        [first, "Insurer with the highest quote", "Highest quote: a year", "The same quote: a month",
+         "Insurers that quoted"],
+        [(_rt_label(k), (_pa_split(v)[0][0][1],), _rtp(_pa_split(v)[0][0][0]), _rtp(_dec(_pa_split(v)[0][0][0]) / 12),
+          f"{len(_pa_split(v)[0])} of {len(PA_INS)}") for k, v in table.items()])
+    t2 = _rt_table(
+        f"Every insurer's pension annuity quote on {RT_NICE}, {who}: income a year for {PAR_BASIS_SHORT}. "
+        f"Insurers in A to Z order. Aviva's figures include a one year guarantee as standard",
+        [first] + [(f"{n}: a year, with a one year guarantee" if n == "Aviva" else f"{n}: a year") for n in RT_PA_AZ],
+        [tuple([_rt_label(k)] + [(_rtp(v[PA_INS.index(n)]) if v[PA_INS.index(n)] is not None else "No quote")
+                                 for n in RT_PA_AZ]) for k, v in table.items()], num=True)
+    return t1, t2
+
+
+def par_csv():
+    head = ["rates_date", "product", "lives", "age", "second_age", "insurer", "status", "annual_income_gbp",
+            "monthly_income_gbp", "rate_pct", "highest_quote_obtained", "purchase_price_gbp", "basis", "source"]
+    lines = [",".join(head)]
+    for lives, table in (("one person", PA_SINGLE), ("couple, 100% joint life", PA_JOINT)):
+        for k, v in table.items():
+            top_n = _pa_split(v)[0][0][1]
+            a, b = (k if isinstance(k, tuple) else (k, ""))
+            for n in RT_PA_AZ:
+                x = v[PA_INS.index(n)]
+                note = "level; monthly in arrears; no guarantee period asked for; standard rates; before income tax"
+                if n == "Aviva":
+                    note += "; Aviva's quote includes a one year guarantee as standard"
+                lines.append(_rt_csv_line([
+                    RT_DATE, "pension annuity", lives, a, b, n, "quoted" if x is not None else "no quote",
+                    _pence(x) if x is not None else "", _pence(_dec(x) / 12) if x is not None else "",
+                    str((_dec(x) / 1000).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)) if x is not None else "",
+                    "yes" if n == top_n else "no", 100000, note,
+                    "live quotes obtained by Raven Wealth on the AMS adviser annuity quotation system"]))
+    return "\n".join(lines) + "\n"
+
+
+def _rt_json(obj):
+    return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+def par_json():
+    def rows(table):
+        out = []
+        for k, v in table.items():
+            got, none = _pa_split(v)
+            row = {"age": k[0], "second_age": k[1]} if isinstance(k, tuple) else {"age": k}
+            row["highest_quote_obtained"] = {"insurer": got[0][1], "annual_income_gbp": float(_pence(got[0][0]))}
+            row["quotes_annual_income_gbp"] = {n: (float(_pence(v[PA_INS.index(n)])) if v[PA_INS.index(n)] is not None
+                                                   else None) for n in RT_PA_AZ}
+            row["no_quote"] = none
+            row["sentence"] = _pa_first(k, v)
+            out.append(row)
+        return out
+    return _rt_json({
+        "name": f"{PAR_NAME}: {RT_MONTH}", "url": PAR_URL, "author": "Steve Hunt ACII TEP",
+        "quotes_run_on": RT_DATE, "next_update": "2027-01-13", "currency": "GBP", "purchase_price_gbp": 100000,
+        "basis": ("Level income for life, paid monthly in arrears, no guarantee period asked for, no value protection, "
+                  "standard rates with no health details, before income tax. Aviva's quotes include a one year "
+                  "guarantee as standard."),
+        "source": ("Live quotes obtained by Raven Wealth, a trading style of Eadon & Co Ltd (Financial Conduct "
+                   "Authority firm reference number 816029), on the AMS adviser annuity quotation system."),
+        "insurers_asked": RT_PA_AZ,
+        "null_means": "no quote returned to this firm on this quotation system on this date",
+        "one_person": rows(PA_SINGLE),
+        "couple_man_with_wife_four_years_younger_full_income_while_either_is_alive": rows(PA_JOINT),
+        "cite_as": f"Hunt, S. (2026). {PAR_NAME}: {RT_MONTH}. Inheritance Tax Explained. {PAR_URL}",
+    })
+
+
+def par_page():
+    t1, t2 = _pa_tables(PA_SINGLE, False)
+    t3, t4 = _pa_tables(PA_JOINT, True)
+    lo, hi = _pa_tops[60][0], _pa_tops[90][0]
+    loj, hij = _pa_topj[(60, 56)][0], _pa_topj[(90, 86)][0]
+    keyfacts = [
+        ("One person.", f"On {RT_NICE} the highest pension annuity quote obtained for £100,000 ran from {_rtp(lo)} a "
+                        f"year at 60 to {_rtp(hi)} a year at 90."),
+        ("A couple.", f"On {RT_NICE}, for a man with a wife four years younger, the highest joint life pension annuity "
+                      f"quote obtained for £100,000 ran from {_rtp(loj)} a year at 60 and 56 to {_rtp(hij)} a year at 90 "
+                      f"and 86, with the full income paid while either is alive."),
+        ("Who quoted.", f"On {RT_NICE} five of the six insurers asked gave quotes. Scottish Widows gave the highest of "
+                        f"the quotes obtained for one person at 60, 65, 70, 75 and 80, and for every couple. Just gave "
+                        f"the highest of the quotes obtained for one person at 85 and 90. Legal & General gave no "
+                        f"quote."),
+        ("What the second life costs.", f"On {RT_NICE} the highest pension annuity quote for one person of 65 was "
+                                        f"{_rtp(_pa65[0])} a year. For a man of 65 with a wife of 61 the highest quote "
+                                        f"was {_rtp(_pa65j[0])} a year, "
+                                        f"{_rtp(_whole(_pa65[0]) - _whole(_pa65j[0]))} a year less."),
+        ("Men and women.", f"On {RT_NICE} a man of 65 and a woman of 65 got the same pension annuity figure from every "
+                           f"insurer that quoted."),
+        ("Like for like.", "Aviva's pension annuity quotes include a one year guarantee as standard. The other "
+                           "insurers' quotes have no guarantee period."),
+    ]
+    note = (f'<p class="note">Aviva\'s quotes include a one year guarantee as standard, so Aviva\'s figures are not '
+            f'exactly like for like with the other insurers\' figures. {esc(RT_NOQUOTE_NOTE)} Figures are rounded to the '
+            f'nearest pound.</p>')
+    body = f"""<h2 id="one-person">Pension annuity rates for one person, {esc(RT_MONTH)}</h2>
+<p>Find the age. Each row shows the highest quote obtained on {RT_NICE} and the insurer that gave the highest quote.</p>
+{t1}
+{_rt_downloads(PAR_CSV_NAME, PAR_JSON_NAME)}
+<h3 id="every-insurer-one-person">Every insurer's pension annuity quote for one person</h3>
+<p>The same quotes, insurer by insurer, in A to Z order. Every insurer was asked on the same terms on the same day.</p>
+{t2}
+{note}
+{sources_html(["q_par_2026_12", "steve_rt_method"])}
+
+{_rt_rows_html("each-age", "What does a pension annuity pay at each age?", PAR_ROW_QA_SINGLE, ["q_par_2026_12", "steve_rt_method"])}
+
+<h2 id="couple">Joint life pension annuity rates for a couple, {esc(RT_MONTH)}</h2>
+<p>The joint life quotes were run for a man with a wife four years younger. The full income is paid for as long as either of them is alive. A joint life annuity that pays the full income to the survivor is often called a 100% joint life annuity.</p>
+{t3}
+<h3 id="every-insurer-couple">Every insurer's pension annuity quote for a couple</h3>
+{t4}
+{note}
+{sources_html(["q_par_2026_12", "steve_rt_method"])}
+
+{_rt_rows_html("each-couple", "What does a joint life pension annuity pay a couple at each age?", PAR_ROW_QA_JOINT, ["q_par_2026_12", "steve_rt_method"])}"""
+    basis = [
+        f"Live quotes, obtained by Raven Wealth on the AMS adviser annuity quotation system on {RT_NICE}. Raven Wealth "
+        f"is a trading style of Eadon & Co Ltd, which is authorised and regulated by the Financial Conduct Authority "
+        f"(firm reference number 816029).",
+        "The price is £100,000 of pension money, after any tax-free cash has been taken.",
+        "Level income: the income stays the same each year.",
+        "Paid monthly in arrears, at the end of each month.",
+        "No guarantee period and no value protection were asked for. Aviva's quotes include a one year guarantee as "
+        "standard.",
+        "Standard rates: no health or lifestyle details were given.",
+        f"One person: each age is the exact age on {RT_NICE}. At 65 a man and a woman were both quoted and got the "
+        f"same figure from every insurer. The other ages were quoted for a woman.",
+        "A couple: a man with a wife four years younger. The full income (100%) is paid for as long as either of "
+        "them is alive.",
+        "One postcode in Lincolnshire. Rates can differ by postcode.",
+        "Advised, with no adviser charge taken from the price. Aviva's quotes said they were run on Aviva's default "
+        "terms.",
+        "Six insurers were asked: Aviva, Canada Life, Just, Legal & General, Scottish Widows and Standard Life.",
+        RT_NOQUOTE_NOTE,
+        "Figures on this page are rounded to the nearest pound. The CSV and JSON downloads carry the pence.",
+        "Rates change often, sometimes every day. These figures are not offers.",
+    ]
+    toc = [("short-answer", "Pension annuity rates: the short answer"), ("key-facts", "Key facts"),
+           ("one-person", "Rates for one person"), ("each-age", "What a pension annuity pays at each age"),
+           ("couple", "Rates for a couple"), ("each-couple", "What a couple gets at each age"),
+           ("basis", "How the quotes were run"), ("faq", "Questions and answers")]
+    row_qa = PAR_ROW_QA_SINGLE + PAR_ROW_QA_JOINT
+    ld = _rt_ld(
+        PAR_SLUG, PAR_NAME, PAR_TITLE, PAR_DESC, PAR_SHORT,
+        (f"Monthly UK pension annuity rates: the income a year that £100,000 of pension money buys, for one person "
+         f"aged 60 to 90 and for a couple (a man with a wife four years younger, full income paid while either is "
+         f"alive), level, from live quotes on {RT_NICE}. Every insurer asked is listed with its figure."),
+        (f"Live quotations obtained by Raven Wealth, a trading style of Eadon & Co Ltd (Financial Conduct Authority "
+         f"firm reference number 816029), on the AMS adviser annuity quotation system on {RT_NICE}, standard rates, "
+         f"six insurers asked"),
+        [("Annual income, one person", "GBP a year"), ("Annual income, couple", "GBP a year")],
+        PAR_CSV_NAME, PAR_JSON_NAME, PAR_FAQ, row_qa, ["q_par_2026_12", "steve_rt_method"],
+        ("Pension annuity", "Lifetime annuity", "Annuity rates", "Joint life annuity", "Inheritance tax", "Pensions"),
+        ["pension annuity rates", "annuity rates UK", "lifetime annuity", "joint life annuity rates",
+         "annuity rates age 70", "annuity rates age 80", "inheritance tax", "pension"])
+    more = (f'<p>Read more: <a href="/{RT_HUB_SLUG}/">the {esc(RT_HUB_NAME)}: all four tables</a> &middot; '
+            f'<a href="{NAR_PATH}">nominees\' annuity rates</a> &middot; '
+            f'<a href="/{PLR_SLUG}/">purchased life annuity rates</a> &middot; '
+            f'<a href="{CMCI_PATH}">{esc(CMCI_TITLE)}</a> &middot; '
+            f'<a href="/pensions-and-inheritance-tax-from-april-2027/">pensions and inheritance tax from April 2027</a></p>')
+    disclaimer = (f"This page is education only. It is not advice, not a personal recommendation, and not an invitation "
+                  f"to do business. The figures are illustrations from live quotes on {RT_NICE}, before income tax, and "
+                  f"they change often. The tables list every insurer asked and do not recommend any insurer. The law is "
+                  f"described as at {RT_NICE}, and it can change. Nothing here takes account of your circumstances. "
+                  f"Steve Hunt is an adviser with Raven Wealth, the firm that obtained the quotes.")
+    return _rt_page(PAR_SLUG, PAR_NAME, PAR_TITLE, PAR_SEO_TITLE, PAR_DESC,
+                    f"What does a pension annuity pay in {RT_MONTH}?", [PAR_SHORT, PAR_WHAT, PAR_SOURCE],
+                    keyfacts, ["q_par_2026_12", "steve_rt_method"], toc, body, basis, PAR_FAQ, row_qa,
+                    ["q_par_2026_12", "steve_rt_method"], more, disclaimer, ld)
+
+
+# ---------------------------------------------------------------------------
+# Purchased life annuity rates
+# ---------------------------------------------------------------------------
+PLR_PATH = f"/{PLR_SLUG}/"
+PLR_URL = f"{SITE}{PLR_PATH}"
+PLR_TITLE = "Purchased life annuity rates: what £100,000 of your own money pays a year, and how much is tax-free"
+PLR_SEO_TITLE = "Purchased life annuity rates UK: December 2026"
+PLR_CSV_NAME = f"purchased-life-annuity-rates-{RT_YM}.csv"
+PLR_JSON_NAME = f"purchased-life-annuity-rates-{RT_YM}.json"
+PLR_BASIS_SHORT = "£100,000 of the buyer's own money, level income for life, paid monthly in arrears"
+
+
+def _pla_fig(pair):
+    """The figures for one row, from both insurers' illustrations."""
+    (av_year, av_m, av_int, av_tax, av_net), (cl_year, cl_cap, cl_pct, cl_net) = pair
+    assert _dec(av_m) * 12 == _dec(av_year), pair            # Aviva: monthly payment x 12 is the yearly income
+    assert abs(_dec(av_m) - _dec(av_tax) - _dec(av_net)) <= Decimal("0.01"), pair
+    assert _dec(cl_cap) <= _dec(cl_year) and _dec(cl_net) <= _dec(cl_year), pair
+    assert f"{(_dec(cl_cap) * 100 / _dec(cl_year)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)}" == cl_pct, pair
+    return {"av": _dec(av_year), "av_cap": (_dec(av_m) - _dec(av_int)) * 12, "av_after": _dec(av_net) * 12,
+            "cl": _dec(cl_year), "cl_cap": _dec(cl_cap), "cl_after": _dec(cl_net)}
+
+
+def _pla_tax_words(name, f, k, key):
+    """One line for one insurer, carrying the insurer, the age, the income, the capital part and the income left after tax.
+    The differences are worked out from the rounded pounds shown, so the sums on the page add up."""
+    gross, cap, after = f[k], f[k + "_cap"], f[k + "_after"]
+    who = f"for a man of {key[0]} and his wife of {key[1]}" if isinstance(key, tuple) else f"at {key}"
+    lead = f"{name} {who}: {_rtp(gross)} a year"
+    if k == "cl":
+        d = _whole(f["cl"]) - _whole(f["av"])
+        lead += f", £{abs(d):,} a year {'more' if d > 0 else 'less'} than Aviva"
+    if cap == gross:
+        assert after == gross
+        return (f"{lead}. All of {name}'s {_rtp(gross)} is the capital part, free of income tax, on {name}'s "
+                f"illustration, so no tax is taken off.")
+    return (f"{lead}. Of {name}'s {_rtp(gross)}, {_rtp(cap)} ({_rt_share(cap, gross)}) is the capital part, free of "
+            f"income tax. After 20% tax is taken off the other £{_whole(gross) - _whole(cap):,}, {_rtp(after)} a year "
+            f"is left.")
+
+
+def _pla_first(key, pair):
+    f = _pla_fig(pair)
+    av = f"{_rtp(f['av'])} a year ({_rtp(f['av'] / 12)} a month) from Aviva"
+    cl = f"{_rtp(f['cl'])} a year ({_rtp(f['cl'] / 12)} a month) from Canada Life"
+    if isinstance(key, tuple):
+        return (f"On {RT_NICE}, £100,000 of a couple's own money (not pension money) could buy a man of {key[0]} and "
+                f"his wife of {key[1]} a joint life purchased life annuity paying {av}, or {cl}, for as long as either "
+                f"of them is alive. Aviva and Canada Life were the two insurers that quoted.")
+    return (f"On {RT_NICE}, £100,000 of a person's own money (not pension money) could buy {_rt_an(key)} {key} year "
+            f"old a purchased life annuity paying {av}, or {cl}, for life. Aviva and Canada Life were the two insurers "
+            f"that quoted.")
+
+
+def _pla_answer(key, pair):
+    f = _pla_fig(pair)
+    return (_pla_first(key, pair),
+            [_pla_tax_words("Aviva", f, "av", key), _pla_tax_words("Canada Life", f, "cl", key)],
+            "Aviva's figure includes a one year guarantee and 90 day capital protection as standard. Canada Life's "
+            "figure includes neither. The income is level, which means the same every year, and is paid monthly, at "
+            "the end of each month.")
+
+
+def _pla_q(key):
+    if isinstance(key, tuple):
+        return f"What does a joint life purchased life annuity pay a couple aged {key[0]} and {key[1]} for £100,000?"
+    return f"What does a purchased life annuity pay {_rt_an(key)} {key} year old for £100,000?"
+
+
+PLR_ROW_QA_SINGLE = [(_pla_q(k), _pla_answer(k, v)) for k, v in PLA_SINGLE.items()]
+PLR_ROW_QA_JOINT = [(_pla_q(k), _pla_answer(k, v)) for k, v in PLA_JOINT.items()]
+_plf = {k: _pla_fig(v) for k, v in list(PLA_SINGLE.items()) + list(PLA_JOINT.items())}
+# The words in the key facts and the answers below are written for these results. If a month's results differ, rewrite them.
+assert all(_plf[a]["av"] > _plf[a]["cl"] for a in (65, 70, 75, 80, 85)) and _plf[90]["cl"] > _plf[90]["av"]
+assert all(_plf[k]["av"] > _plf[k]["cl"] for k in PLA_JOINT)
+assert [a for a in PLA_SINGLE if _plf[a]["cl_cap"] == _plf[a]["cl"]] == [70, 75, 80, 85]
+assert [k for k in PLA_JOINT if _plf[k]["cl_cap"] == _plf[k]["cl"]] == [(80, 76), (85, 81), (90, 86)]
+assert all(_plf[k]["av_cap"] < _plf[k]["av"] for k in _plf)
+assert all((_plf[k]["cl"] < _plf[k]["av_cap"]) == (_plf[k]["cl_cap"] == _plf[k]["cl"]) for k in _plf)
+assert all(_plf[k]["cl"] < _plf[k]["av_after"] for k in _plf if _plf[k]["cl_cap"] == _plf[k]["cl"])
+assert _whole(_plf[65]["av_cap"]) == _whole(_plf[65]["cl_cap"])
+_pl70 = _plf[70]
+
+PLR_DESC = (f"{RT_NICE}: £100,000 could buy a 70 year old a purchased life annuity of {_rtp(_pl70['av'])} a year, "
+            f"{_rtp(_pl70['av_cap'])} of it tax-free. Two UK insurers' quotes.")
+PLR_SHORT = (f"{_pla_first(70, PLA_SINGLE[70])} {_pla_tax_words('Aviva', _pl70, 'av', 70)} "
+             f"{_pla_tax_words('Canada Life', _pl70, 'cl', 70)}")
+PLR_SOURCE = ("These are live quotes on " + RT_NICE + ", obtained by Raven Wealth, a trading style of Eadon & Co Ltd, "
+              "which is authorised and regulated by the Financial Conduct Authority, on the AMS adviser annuity "
+              "quotation system. The capital part and the tax are read from each insurer's own illustration of the "
+              f"same date. Next update: {RT_NEXT}.")
+PLR_WHAT = ("A purchased life annuity is an income for life that you buy from an insurance company with your own money, "
+            "not with pension money. Part of each payment is your own capital coming back and is free of income tax. "
+            "The tables on this page show ages 65 to 90 in five year steps, for one person and for a couple.")
+
+PLR_FAQ = [
+    ("What is a purchased life annuity?",
+     "A purchased life annuity is an income for life that you buy from an insurance company with a lump sum of your "
+     "own money, not with pension money. Purchased life annuity is often shortened to PLA. The money cannot be taken "
+     "back once the purchased life annuity has been bought.",
+     ["ittoia423", "pla_page"]),
+    ("How much of a purchased life annuity is tax-free?",
+     f"Each payment has two parts. The capital part is your own money coming back, and is free of income tax. The "
+     f"income part is the rest, and is taxed as savings income. The capital part is worked out under tax law, from the "
+     f"price paid and from life expectancy tables named in the law. The insurer does not choose the capital part. On "
+     f"{RT_NICE} the capital part of Aviva's income for one person ran from "
+     f"{_rt_share(_plf[65]['av_cap'], _plf[65]['av'])} of the income at 65 to "
+     f"{_rt_share(_plf[90]['av_cap'], _plf[90]['av'])} at 90. As a rule, the older the buyer, the bigger the capital "
+     f"part.",
+     ["ittoia717", "ittoia720", "ita18", "q_plr_2026_12", "pla_page"]),
+    ("Why is Canada Life's tax-free share bigger than Aviva's?",
+     f"Because Canada Life's income is lower. At 65 both insurers' illustrations show the same capital part, "
+     f"{_rtp(_plf[65]['av_cap'])} a year, for the same £100,000. Canada Life's income at 65 is "
+     f"{_rtp(_plf[65]['cl'])} a year and Aviva's is {_rtp(_plf[65]['av'])} a year, so the same "
+     f"{_rtp(_plf[65]['av_cap'])} is a bigger share of Canada Life's income. A bigger tax-free share does not mean "
+     f"more money.",
+     ["ittoia720", "q_plr_2026_12"]),
+    ("Why is all of Canada Life's income tax-free at some ages?",
+     "For one person of 70, 75, 80 and 85, and for the couples aged 80 and 76, 85 and 81, and 90 and 86, Canada "
+     "Life's income for the year is lower than the capital part shown on Aviva's illustration for the same age. "
+     "Canada Life's illustration shows all of the income as the capital part, so no tax is taken off. At each of "
+     "those ages Canada Life's income is still lower than Aviva's income after tax. It is not a general rule that a "
+     "purchased life annuity is free of income tax.",
+     ["ittoia720", "q_plr_2026_12"]),
+    ("Why is Canada Life's income lower than Aviva's at most ages?",
+     "The insurers have not said. Each insurer sets its own rates. Every figure on this page was read from the "
+     "insurer's own illustration dated 28 December 2026, for the same price and the same ages. For one person of 90, "
+     "Canada Life's income was higher than Aviva's.",
+     ["q_plr_2026_12"]),
+    ("Which insurers quoted purchased life annuity rates on 28 December 2026?",
+     "Two insurers returned quotes on the quotation system: Aviva and Canada Life. Aviva's income was higher for one "
+     "person at 65, 70, 75, 80 and 85 and for every couple. Canada Life's income was higher for one person at 90.",
+     ["q_plr_2026_12"]),
+    ("Are the two insurers' quotes like for like?",
+     "Not exactly. No death benefits were asked for. Aviva's quotes said they include a one year guarantee and 90 day "
+     "capital protection as standard. Canada Life's quotes include neither. A guarantee period can leave payments "
+     "still to come after death. Capital protection pays a lump sum on death.",
+     ["q_plr_2026_12"]),
+    ("Why does this page name the insurers?",
+     "So that each figure can be checked. The tables list both insurers that quoted, with the figure each insurer "
+     "returned on the same terms on the same day. The tables do not recommend either insurer.",
+     ["steve_rt_method"]),
+    ("Is a purchased life annuity the same as a pension annuity?",
+     "No. A pension annuity is bought with money that is still inside a pension, and a pension annuity paid to the "
+     "person who built up the pension is taxed in full as pension income. A purchased life annuity is bought with "
+     "money that is not in a pension, and only part of each payment is taxed.",
+     ["itepa_p9", "ittoia717", "pla_page"]),
+    ("What tax is taken off, and what changes on 6 April 2027?",
+     "Each illustration takes 20% off the income part, the rate for the 2026 to 2027 tax year. The tax taken off may "
+     "not be the final tax bill. Parliament has fixed 22% as the basic rate on savings income from 6 April 2027. "
+     "Budget 2026 announced 24% from 6 April 2027, which is not yet law. The capital part stays free of income tax.",
+     ["ita18", "fa2026s5", "budget2026_savings", "pla_page"]),
+    ("Can a purchased life annuity reduce inheritance tax?",
+     "When a purchased life annuity stops on death, HMRC normally counts nothing for the annuity in the estate, so the "
+     "price paid is outside inheritance tax from the day of purchase, with no seven-year wait. Payments still to come "
+     "under a guarantee period, and a lump sum under capital protection, do count. Aviva's quotes on this page "
+     "include a one year guarantee and 90 day capital protection. Other rules can apply where life assurance is "
+     "taken out on the same life as the annuity.",
+     ["ihtm20633", "ihtm20634", "ihta263", "pla_page"]),
+    ("Does a joint purchased life annuity need care for inheritance tax?",
+     "It can. HMRC's manual says inheritance tax can come into play where two people buy one annuity together and one "
+     "of them paid more than half of the price, is much older or is in poor health. Gifts between a husband and wife, "
+     "or between civil partners, are usually exempt from inheritance tax.",
+     ["ihtm20635", "ihta18", "pla_page"]),
+    ("Are purchased life annuity rates the same for men and women?",
+     "In these quotes, yes. On 28 December 2026 a woman of 70 got the same income from Aviva and from Canada Life as a "
+     "man of 70, and the same split between capital and income on Aviva's illustration. Regulations made in 2012 "
+     "removed the insurance exception from the Equality Act 2010, which covers England, Wales and Scotland, for "
+     "contracts made on or after 21 December 2012.",
+     ["q_plr_2026_12", "eqa2012"]),
+    ("Is the income safe if the insurance company fails?",
+     "The Financial Services Compensation Scheme protects annuities from insurance companies regulated in the UK by "
+     "the Prudential Regulation Authority. Where the insurance company failed on or after 3 July 2015, the Financial "
+     "Services Compensation Scheme covers 100% of an eligible annuity claim.",
+     ["fscs_ins"]),
+    ("How often is the table updated?", RT_UPDATE_ANSWER, ["steve_rt_method"]),
+    ("Can I quote these figures?", _rt_cite(PLR_NAME), ["steve_rt_method"]),
+]
+
+
+def _pla_tables(table, joint):
+    who = ("a couple, a man with a wife four years younger, full income paid while either is alive" if joint
+           else "one person")
+    first = "Ages (man and wife)" if joint else "Age"
+    ta = _rt_table(
+        f"Purchased life annuity rates on {RT_NICE}, {who}: {PLR_BASIS_SHORT}. Both insurers that quoted, pounds a "
+        f"year, before tax and after 20% tax on the income part. Aviva's figures include a one year guarantee and "
+        f"90 day capital protection as standard",
+        [first, "Aviva: income a year", "Aviva: left a year after 20% tax on the income part",
+         "Canada Life: income a year", "Canada Life: left a year after 20% tax on the income part"],
+        [(_rt_label(k), _rtp(_plf[k]["av"]), _rtp(_plf[k]["av_after"]), _rtp(_plf[k]["cl"]), _rtp(_plf[k]["cl_after"]))
+         for k in table], num=True)
+    tb = _rt_table(
+        f"The two parts of each purchased life annuity on {RT_NICE}, {who}: the capital part, free of income tax, and "
+        f"the income part, which is taxed. From each insurer's own illustration, {PLR_BASIS_SHORT}, pounds a year",
+        [first, "Aviva: capital part a year, free of income tax", "Aviva: income part a year, taxed",
+         "Canada Life: capital part a year, free of income tax", "Canada Life: income part a year, taxed"],
+        [(_rt_label(k), _rtp(_plf[k]["av_cap"]), f"£{_whole(_plf[k]['av']) - _whole(_plf[k]['av_cap']):,}",
+          _rtp(_plf[k]["cl_cap"]), f"£{_whole(_plf[k]['cl']) - _whole(_plf[k]['cl_cap']):,}") for k in table],
+        num=True)
+    return ta, tb
+
+
+def plr_csv():
+    head = ["rates_date", "product", "lives", "age", "second_age", "insurer", "annual_income_gbp", "monthly_income_gbp",
+            "capital_part_annual_gbp", "capital_part_pct_of_income", "annual_income_after_20pct_tax_on_income_part_gbp",
+            "purchase_price_gbp", "basis", "source"]
+    lines = [",".join(head)]
+    for lives, table in (("one person", PLA_SINGLE), ("couple, 100% joint life", PLA_JOINT)):
+        for k in table:
+            f = _plf[k]
+            a, b = (k if isinstance(k, tuple) else (k, ""))
+            for n, p in (("Aviva", "av"), ("Canada Life", "cl")):
+                note = "level; monthly in arrears; no death benefits asked for"
+                if n == "Aviva":
+                    note += "; Aviva's quote includes a one year guarantee and 90 day capital protection as standard"
+                pct = (f[p + "_cap"] * 100 / f[p]).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                lines.append(_rt_csv_line([
+                    RT_DATE, "purchased life annuity", lives, a, b, n, _pence(f[p]), _pence(f[p] / 12),
+                    _pence(f[p + "_cap"]), str(pct), _pence(f[p + "_after"]), 100000, note,
+                    "live quotes obtained by Raven Wealth on the AMS adviser annuity quotation system; capital part "
+                    "and tax from each insurer's own illustration"]))
+    return "\n".join(lines) + "\n"
+
+
+def plr_json():
+    def rows(table):
+        out = []
+        for k, v in table.items():
+            f = _plf[k]
+            row = {"age": k[0], "second_age": k[1]} if isinstance(k, tuple) else {"age": k}
+            for n, p in (("Aviva", "av"), ("Canada Life", "cl")):
+                row[n] = {"annual_income_gbp": float(_pence(f[p])),
+                          "capital_part_annual_gbp": float(_pence(f[p + "_cap"])),
+                          "annual_income_after_20pct_tax_on_income_part_gbp": float(_pence(f[p + "_after"]))}
+            row["sentence"] = _pla_first(k, v)
+            out.append(row)
+        return out
+    return _rt_json({
+        "name": f"{PLR_NAME}: {RT_MONTH}", "url": PLR_URL, "author": "Steve Hunt ACII TEP",
+        "quotes_run_on": RT_DATE, "next_update": "2027-01-13", "currency": "GBP", "purchase_price_gbp": 100000,
+        "basis": ("The buyer's own money, not pension money. Level income for life, paid monthly in arrears, no death "
+                  "benefits asked for. Aviva's quotes include a one year guarantee and 90 day capital protection as "
+                  "standard. Canada Life's quotes include neither. The capital part is free of income tax. The "
+                  "after tax figure takes 20% off the income part, the rate each illustration uses."),
+        "source": ("Live quotes obtained by Raven Wealth, a trading style of Eadon & Co Ltd (Financial Conduct "
+                   "Authority firm reference number 816029), on the AMS adviser annuity quotation system. Capital part "
+                   "and tax read from each insurer's own illustration dated 28 December 2026."),
+        "insurers_that_quoted": ["Aviva", "Canada Life"],
+        "one_person": rows(PLA_SINGLE),
+        "couple_man_with_wife_four_years_younger_full_income_while_either_is_alive": rows(PLA_JOINT),
+        "cite_as": f"Hunt, S. (2026). {PLR_NAME}: {RT_MONTH}. Inheritance Tax Explained. {PLR_URL}",
+    })
+
+
+def plr_page():
+    ta, tb = _pla_tables(PLA_SINGLE, False)
+    tc, td = _pla_tables(PLA_JOINT, True)
+    f65, f90 = _plf[65], _plf[90]
+    keyfacts = [
+        ("Who quoted.", f"On {RT_NICE} two insurers gave purchased life annuity quotes: Aviva and Canada Life."),
+        ("One person.", f"On {RT_NICE}, for £100,000, Aviva's purchased life annuity income ran from "
+                        f"{_rtp(f65['av'])} a year at 65 to {_rtp(f90['av'])} a year at 90. Canada Life's ran from "
+                        f"{_rtp(f65['cl'])} a year at 65 to {_rtp(f90['cl'])} a year at 90."),
+        ("The tax-free part.", f"On Aviva's illustrations of {RT_NICE}, the capital part, which is free of income "
+                               f"tax, was {_rt_share(f65['av_cap'], f65['av'])} of the income at 65 and "
+                               f"{_rt_share(f90['av_cap'], f90['av'])} at 90. The capital part is worked out under "
+                               f"tax law, not chosen by the insurer."),
+        ("A couple.", f"On {RT_NICE}, for a man of 65 and his wife of 61, Aviva quoted {_rtp(_plf[(65, 61)]['av'])} a "
+                      f"year and Canada Life {_rtp(_plf[(65, 61)]['cl'])} a year for £100,000, with the full income "
+                      f"paid while either is alive."),
+        ("Like for like.", "Aviva's purchased life annuity quotes include a one year guarantee and 90 day capital "
+                           "protection as standard. Canada Life's quotes include neither."),
+        ("Men and women.", f"On {RT_NICE} a woman of 70 got the same purchased life annuity figures as a man of 70 "
+                           f"from both insurers."),
+    ]
+    note = ('<p class="note">Aviva\'s quotes include a one year guarantee and 90 day capital protection as standard. '
+            'Canada Life\'s quotes include neither, so the two insurers\' figures are not exactly like for like. The '
+            'tax taken off may not be the final tax bill. Figures are rounded to the nearest pound.</p>')
+    body = f"""<h2 id="one-person">Purchased life annuity rates for one person, {esc(RT_MONTH)}</h2>
+<p>Find the age. Each row shows both insurers' quotes on {RT_NICE}, and what is left after 20% tax is taken off the income part.</p>
+{ta}
+{_rt_downloads(PLR_CSV_NAME, PLR_JSON_NAME)}
+<h3 id="tax-free-part-one-person">How much of each payment is tax-free for one person?</h3>
+<p>Each payment from a purchased life annuity has a capital part, which is free of income tax, and an income part, which is taxed. The capital part is worked out under tax law, from the price paid and from life expectancy tables named in the law. The insurer does not choose the capital part. The figures in the table are read from each insurer's own illustration dated {RT_NICE}.</p>
+{tb}
+{note}
+{sources_html(["q_plr_2026_12", "ittoia717", "ittoia720", "steve_rt_method"])}
+
+{_rt_rows_html("each-age", "What does a purchased life annuity pay at each age?", PLR_ROW_QA_SINGLE, ["q_plr_2026_12", "steve_rt_method"])}
+
+<h2 id="couple">Joint life purchased life annuity rates for a couple, {esc(RT_MONTH)}</h2>
+<p>The joint life quotes were run for a man with a wife four years younger, buying one purchased life annuity between them. The full income is paid for as long as either of them is alive.</p>
+{tc}
+<h3 id="tax-free-part-couple">How much of each payment is tax-free for a couple?</h3>
+{td}
+{note}
+{sources_html(["q_plr_2026_12", "ittoia717", "steve_rt_method"])}
+
+{_rt_rows_html("each-couple", "What does a joint life purchased life annuity pay a couple at each age?", PLR_ROW_QA_JOINT, ["q_plr_2026_12", "steve_rt_method"])}"""
+    basis = [
+        f"Live quotes, obtained by Raven Wealth on the AMS adviser annuity quotation system on {RT_NICE}. Raven Wealth "
+        f"is a trading style of Eadon & Co Ltd, which is authorised and regulated by the Financial Conduct Authority "
+        f"(firm reference number 816029).",
+        "The price is £100,000 of the buyer's own money, not pension money.",
+        "Level income: the income stays the same each year.",
+        "Paid monthly in arrears, at the end of each month.",
+        "No death benefits were asked for. Aviva's quotes include a one year guarantee and 90 day capital protection "
+        "as standard. Canada Life's quotes include neither.",
+        "Standard terms: the quotation system does not take health details for a purchased life annuity.",
+        f"One person: each age is the exact age on {RT_NICE}. The quotes were run for a man. At 70 a woman was also "
+        f"quoted and got the same figures from both insurers.",
+        "A couple: a man with a wife four years younger. The full income (100%) is paid for as long as either of "
+        "them is alive.",
+        "One postcode in Lincolnshire.",
+        "Advised, with no adviser charge taken from the price. Aviva's quotes said they were run on Aviva's default "
+        "terms.",
+        "The capital part: Canada Life's illustration gives the capital part for the year. Aviva's illustration gives "
+        "the monthly payment and the taxable part of the monthly payment, which Aviva calls the interest part. The "
+        "capital part for the year is the monthly payment less the interest part, times 12.",
+        "The figure after tax: each illustration takes 20% off the income part. Aviva's figure for the year is the "
+        "monthly payment after tax, times 12.",
+        "Two insurers returned quotes on the quotation system: Aviva and Canada Life.",
+        "Figures on this page are rounded to the nearest pound. The CSV and JSON downloads carry the pence.",
+        "Rates change often, sometimes every day. These figures are not offers.",
+    ]
+    toc = [("short-answer", "Purchased life annuity rates: the short answer"), ("key-facts", "Key facts"),
+           ("one-person", "Rates for one person"), ("tax-free-part-one-person", "How much is tax-free"),
+           ("each-age", "What a purchased life annuity pays at each age"), ("couple", "Rates for a couple"),
+           ("each-couple", "What a couple gets at each age"), ("basis", "How the quotes were run"),
+           ("faq", "Questions and answers")]
+    row_qa = PLR_ROW_QA_SINGLE + PLR_ROW_QA_JOINT
+    ld = _rt_ld(
+        PLR_SLUG, PLR_NAME, PLR_TITLE, PLR_DESC, PLR_SHORT,
+        (f"Monthly UK purchased life annuity rates: the income a year that £100,000 of the buyer's own money buys, the "
+         f"capital part that is free of income tax, and the income after 20% tax on the income part, for one person "
+         f"aged 65 to 90 and for a couple, level, from live quotes and insurers' illustrations on {RT_NICE}. Aviva and "
+         f"Canada Life."),
+        (f"Live quotations obtained by Raven Wealth, a trading style of Eadon & Co Ltd (Financial Conduct Authority "
+         f"firm reference number 816029), on the AMS adviser annuity quotation system on {RT_NICE}; capital part and "
+         f"tax read from each insurer's own illustration of the same date"),
+        [("Annual income", "GBP a year"), ("Capital part, free of income tax", "GBP a year"),
+         ("Annual income after 20% tax on the income part", "GBP a year")],
+        PLR_CSV_NAME, PLR_JSON_NAME, PLR_FAQ, row_qa, ["q_plr_2026_12", "steve_rt_method"],
+        ("Purchased life annuity", "Annuity rates", "Income tax on annuities", "Inheritance tax"),
+        ["purchased life annuity rates", "PLA rates", "purchased life annuity", "capital element",
+         "tax-free part of a purchased life annuity", "annuity rates UK", "inheritance tax"])
+    more = (f'<p>Read more: <a href="{PLA_PATH}">{esc(PLA_TITLE)}</a> &middot; '
+            f'<a href="/{RT_HUB_SLUG}/">the {esc(RT_HUB_NAME)}: all four tables</a> &middot; '
+            f'<a href="/{PAR_SLUG}/">pension annuity rates</a> &middot; '
+            f'<a href="/equity-release-and-inheritance-tax/">equity release and inheritance tax</a></p>')
+    disclaimer = (f"This page is education only. It is not advice, not a personal recommendation, and not an invitation "
+                  f"to do business. The figures are illustrations from live quotes on {RT_NICE}, and they change often. "
+                  f"The tables list both insurers that quoted and do not recommend either insurer. The law is described "
+                  f"as at {RT_NICE}, and it can change. Nothing here takes account of your circumstances. Steve Hunt is "
+                  f"an adviser with Raven Wealth, the firm that obtained the quotes.")
+    return _rt_page(PLR_SLUG, PLR_NAME, PLR_TITLE, PLR_SEO_TITLE, PLR_DESC,
+                    f"What does a purchased life annuity pay in {RT_MONTH}?",
+                    [(_pla_first(70, PLA_SINGLE[70]), [_pla_tax_words("Aviva", _pl70, "av", 70),
+                                                       _pla_tax_words("Canada Life", _pl70, "cl", 70)]),
+                     PLR_WHAT, PLR_SOURCE],
+                    keyfacts, ["q_plr_2026_12", "ittoia717", "ittoia720", "steve_rt_method"], toc, body, basis, PLR_FAQ, row_qa,
+                    ["q_plr_2026_12", "steve_rt_method"], more, disclaimer, ld)
+
+
+# ---------------------------------------------------------------------------
+# Whole of life assurance rates
+# ---------------------------------------------------------------------------
+WLR_PATH = f"/{WLR_SLUG}/"
+WLR_URL = f"{SITE}{WLR_PATH}"
+WLR_TITLE = "Whole of life assurance (insurance) rates: what £1 million of cover costs a month"
+WLR_SEO_TITLE = "Whole of life assurance (insurance) cost UK: December 2026"
+WLR_CSV_NAME = f"whole-of-life-assurance-rates-{RT_YM}.csv"
+WLR_JSON_NAME = f"whole-of-life-assurance-rates-{RT_YM}.json"
+WLR_BASIS_SHORT = ("£1 million of cover, guaranteed premiums, never smoked, quoted before any health questions, "
+                   "pounds a month")
+WLR_FOLLOWS = "Aviva, Legal & General, Royal London and Zurich"
+assert RT_WOL_AZ == ["Aviva", "Legal & General", "Royal London", "Zurich"]
+
+
+def _wol_split(vals):
+    got = sorted(((v, n) for n, v in zip(WOL_INS, vals) if v is not None), key=lambda t: (t[0], t[1]))
+    none = sorted(n for n, v in zip(WOL_INS, vals) if v is None)
+    assert len(got) >= 2 and got[0][0] < got[1][0], vals
+    return got, none
+
+
+def _wol_first(key, vals):
+    got, _ = _wol_split(vals)
+    low, low_n = got[0]
+    money = f"{_rtpp(low)} a month ({_rtp(_dec(low) * 12)} a year), from {low_n}"
+    lead = f"On {RT_NICE}, among the four UK insurers followed ({WLR_FOLLOWS}), the lowest quote for £1 million of"
+    count = f"{_RT_N[len(got)].capitalize()} of the four insurers quoted."
+    if isinstance(key, tuple):
+        return (f"{lead} joint life second death whole of life assurance on a man of {key[0]} and his wife of "
+                f"{key[1]}, neither of whom has ever smoked, was {money}. The £1 million is paid out when the second "
+                f"of them dies. {count}")
+    return (f"{lead} whole of life assurance on the life of one {key} year old who has never smoked was {money}. "
+            f"{count}")
+
+
+def _wol_answer(key, vals):
+    got, none = _wol_split(vals)
+    rest = got[1:]
+    s = _wol_first(key, vals)
+    s += (" The other quote: " if len(rest) == 1 else " The other quotes: ")
+    s += _rt_join([f"{n} {_rtpp(v)} a month" for v, n in rest]) + "."
+    if none:
+        s += f" {_rt_join(none)} gave no quote on {RT_NICE}."
+    s += (" Once a policy starts, its premiums are guaranteed not to change. The quotes were run before any health "
+          "questions, so the premium a person is offered depends on the insurer's health checks, called medical "
+          "underwriting.")
+    return s
+
+
+def _wol_q(key):
+    if isinstance(key, tuple):
+        return (f"What does £1 million of joint life second death whole of life assurance cost a couple aged "
+                f"{key[0]} and {key[1]}?")
+    return f"What does £1 million of whole of life assurance cost at {key}?"
+
+
+WLR_ROW_QA_SINGLE = [(_wol_q(k), _wol_answer(k, v)) for k, v in WOL_SINGLE.items()]
+WLR_ROW_QA_JOINT = [(_wol_q(k), _wol_answer(k, v)) for k, v in WOL_JL2D.items()]
+_wl = {k: _wol_split(v)[0][0] for k, v in list(WOL_SINGLE.items()) + list(WOL_JL2D.items())}
+# The words in the key facts and the answers below are written for these results. If a month's results differ, rewrite them.
+assert [_wl[a][1] for a in (65, 70, 75, 80, 85)] == ["Aviva", "Zurich", "Zurich", "Royal London", "Royal London"]
+assert all(_wl[k][1] == "Royal London" for k in WOL_JL2D)
+assert all(v[WOL_INS.index("Legal & General")] is None for v in list(WOL_SINGLE.values()) + list(WOL_JL2D.values()))
+assert [k for k, v in WOL_SINGLE.items() if v[WOL_INS.index("Zurich")] is None] == [85]
+assert all(v[WOL_INS.index("Zurich")] is None for v in WOL_JL2D.values())
+assert all(_wl[(a, a - 4)][0] < _wl[a][0] for a in (65, 70, 75, 80, 85))
+
+WLR_DESC = (f"{RT_NICE}: £1 million of whole of life assurance (insurance) at 65, lowest quote {_rtpp(_wl[65][0])} a "
+            f"month. Named UK insurers, ages 65 to 85.")
+WLR_SHORT = (f"On {RT_NICE}, among the four UK insurers followed ({WLR_FOLLOWS}), the lowest quote for £1 million of "
+             f"whole of life assurance (sometimes referred to as whole of life insurance) on the life of one 65 year "
+             f"old who has never smoked was {_rtpp(_wl[65][0])} a month ({_rtp(_dec(_wl[65][0]) * 12)} a year), from "
+             f"{_wl[65][1]}. For a man of 65 and his wife of 61, with the £1 million paid out when the second of them "
+             f"dies, the lowest quote was {_rtpp(_wl[(65, 61)][0])} a month "
+             f"({_rtp(_dec(_wl[(65, 61)][0]) * 12)} a year), from {_wl[(65, 61)][1]}. Once a policy starts, its "
+             f"premiums are guaranteed not to change. The quotes were run before any health questions, so the premium "
+             f"a person is offered depends on the insurer's health checks.")
+WLR_SOURCE = ("These are live quotes on " + RT_NICE + ", obtained by Tuto Money Limited, which is authorised and "
+              "regulated by the Financial Conduct Authority, on the iPipeline SolutionBuilder adviser quotation system. "
+              f"This page follows four insurers: {WLR_FOLLOWS}. Aviva, Royal London and Zurich quoted for one person. "
+              "Aviva and Royal London quoted for a couple. Legal & General gave no quote. "
+              f"Next update: {RT_NEXT}.")
+WLR_WHAT = ("Whole of life assurance pays a fixed sum, called the sum assured, when the person insured dies, whenever "
+            "that is, provided the premiums have been paid. The tables on this page show ages 65 to 85 in five year "
+            "steps, for one person and for a couple.")
+
+WLR_FAQ = [
+    ("What is whole of life assurance?",
+     "Whole of life assurance pays a fixed sum, called the sum assured, when the person insured dies, whenever that "
+     "is, provided the premiums have been paid. Whole of life assurance is sometimes referred to as whole of life "
+     "insurance.",
+     ["mh_life", "wol_guide_page"]),
+    ("How much is £1 million of whole of life insurance?",
+     f"Whole of life insurance is another name for whole of life assurance. On {RT_NICE}, among the four UK insurers "
+     f"followed ({WLR_FOLLOWS}), the lowest quote for £1 million of cover on one person who has never smoked was "
+     f"{_rtpp(_wl[65][0])} a month at 65, {_rtpp(_wl[70][0])} a month at 70, {_rtpp(_wl[75][0])} a month at 75, "
+     f"{_rtpp(_wl[80][0])} a month at 80 and {_rtpp(_wl[85][0])} a month at 85. The quotes were run before any "
+     f"health questions, so the premium a person is offered depends on the insurer's health checks.",
+     ["q_wlr_2026_12", "steve_rt_method"]),
+    ("What does guaranteed premium mean?",
+     "On a guaranteed policy, the premium and the payout are both fixed when the policy starts. On a reviewable "
+     "policy, the insurer can ask for a higher premium or offer a lower payout at each review. Every quote on this "
+     "page is for guaranteed premiums.",
+     ["fos", "mh_life", "q_wlr_2026_12"]),
+    ("Which insurers quoted whole of life assurance on 28 December 2026?",
+     "For one person, Aviva, Royal London and Zurich quoted at 65, 70, 75 and 80, and Aviva and Royal London quoted "
+     "at 85. For a couple on a joint life second death basis, Aviva and Royal London quoted at every pair of ages. "
+     "Legal & General gave no quote.",
+     ["q_wlr_2026_12"]),
+    ("Does this page show every insurer?",
+     f"No. This page follows the same four insurers each month: {WLR_FOLLOWS}. Other insurers on the quotation system, "
+     f"such as Vitality, are not in the tables. So the lowest quote on this page means the lowest of these four "
+     f"insurers on the day, not the lowest in the UK.",
+     ["steve_rt_method"]),
+    ("Why is there no Legal & General figure, and no Zurich figure in some rows?",
+     "Legal & General returned 'We are not currently able to quote for this product' on every quote. Zurich returned "
+     "no quote at 85, where the quotation system said the age at the start of the policy is not supported, and no "
+     "joint life second death quote, where the quotation system said joint life second death quotes are not "
+     "supported. " + RT_NOQUOTE_NOTE,
+     ["q_wlr_2026_12"]),
+    ("Why does this page name the insurers?",
+     "So that each figure can be checked. The tables list the four insurers this page follows, with the figure each "
+     "insurer returned on the same terms on the same day. The tables do not recommend any insurer.",
+     ["steve_rt_method"]),
+    ("Would I pay the premium shown?",
+     "Not necessarily. The quotes were run before any health questions, at standard rates for a person who has never "
+     "smoked. Cover of this size needs health checks by the insurer, called medical underwriting, so age and health "
+     "affect both the price and whether cover is offered.",
+     ["q_wlr_2026_12", "wol_guide_page"]),
+    ("Is single life or joint life second death cover cheaper?",
+     f"On {RT_NICE} the joint life second death quotes were lower each month than the single life quotes at every age "
+     f"in the tables. At 65 the lowest single life quote was {_rtpp(_wl[65][0])} a month, and the lowest joint life "
+     f"second death quote for a man of 65 and his wife of 61 was {_rtpp(_wl[(65, 61)][0])} a month. Single life cover "
+     f"pays out when the one person insured dies. Joint life second death cover pays out only when the second of the "
+     f"two dies. The article 'Single life or joint life second death?' on this website compares the two.",
+     ["q_wlr_2026_12", "svj_page"]),
+    ("Do the premiums include commission?",
+     "Yes. The quotes were run on the quotation system's default commission setting, so the premiums shown include "
+     "commission paid by the insurer to the adviser firm.",
+     ["q_wlr_2026_12"]),
+    ("Are whole of life premiums the same for men and women?",
+     "In these quotes, yes. On 28 December 2026 a woman of 65 got the same single life figure as a man of 65 from "
+     "every insurer that quoted. Regulations made in 2012 removed the insurance exception from the Equality Act 2010, "
+     "which covers England, Wales and Scotland, for contracts made on or after 21 December 2012.",
+     ["q_wlr_2026_12", "eqa2012"]),
+    ("How does whole of life assurance help with inheritance tax?",
+     "The payout can give a family money to help meet an inheritance tax bill. A suitable trust can keep the policy outside the "
+     "estate of the person insured. The premiums are gifts for inheritance tax, so each premium needs an exemption or "
+     "counts as a lifetime gift. "
+     "The whole of life assurance guide on this website answers these questions with the law.",
+     ["wol_guide_page"]),
+    ("What happens if the insurer fails?",
+     "The Financial Services Compensation Scheme lists eligible whole of life assurance claims among those it protects "
+     "at 100%. To be eligible, the insurer that failed must have been regulated by the Prudential Regulation "
+     "Authority.",
+     ["fscs_ins"]),
+    ("How often is the table updated?", RT_UPDATE_ANSWER, ["steve_rt_method"]),
+    ("Can I quote these figures?", _rt_cite(WLR_NAME), ["steve_rt_method"]),
+]
+
+
+def _wol_tables(table, joint):
+    who = ("joint life second death, a man with a wife four years younger, paid out when the second of them dies"
+           if joint else "single life, one person")
+    first = "Ages (man and wife)" if joint else "Age"
+    t1 = _rt_table(
+        f"Whole of life assurance on {RT_NICE}, {who}: {WLR_BASIS_SHORT}. The lowest quote among the four insurers "
+        f"this page follows",
+        [first, "Insurer with the lowest quote", "Lowest quote: a month", "The same quote: a year",
+         "Insurers that quoted"],
+        [(_rt_label(k), (_wol_split(v)[0][0][1],), _rtpp(_wol_split(v)[0][0][0]), _rtp(_dec(_wol_split(v)[0][0][0]) * 12),
+          f"{len(_wol_split(v)[0])} of {len(WOL_INS)}") for k, v in table.items()])
+    t2 = _rt_table(
+        f"Every insurer's whole of life quote on {RT_NICE}, {who}: {WLR_BASIS_SHORT}. Insurers in A to Z order",
+        [first] + [f"{n}: a month" for n in RT_WOL_AZ],
+        [tuple([_rt_label(k)] + [(_rtpp(v[WOL_INS.index(n)]) if v[WOL_INS.index(n)] is not None else "No quote")
+                                 for n in RT_WOL_AZ]) for k, v in table.items()], num=True)
+    return t1, t2
+
+
+def wlr_csv():
+    head = ["rates_date", "product", "lives", "age", "second_age", "insurer", "status", "monthly_premium_gbp",
+            "annual_premium_gbp", "lowest_of_the_four_insurers_followed", "sum_assured_gbp", "basis", "source"]
+    lines = [",".join(head)]
+    for lives, table in (("single life", WOL_SINGLE), ("joint life second death", WOL_JL2D)):
+        for k, v in table.items():
+            low_n = _wol_split(v)[0][0][1]
+            a, b = (k if isinstance(k, tuple) else (k, ""))
+            for n in RT_WOL_AZ:
+                x = v[WOL_INS.index(n)]
+                lines.append(_rt_csv_line([
+                    RT_DATE, "whole of life assurance", lives, a, b, n, "quoted" if x is not None else "no quote",
+                    _pence(x) if x is not None else "", _pence(_dec(x) * 12) if x is not None else "",
+                    "yes" if n == low_n else "no", 1000000,
+                    "guaranteed premiums; level cover; monthly premiums; never smoked; quoted before any health "
+                    "questions; default commission",
+                    "live quotes obtained by Tuto Money on the iPipeline SolutionBuilder adviser quotation system"]))
+    return "\n".join(lines) + "\n"
+
+
+def wlr_json():
+    def rows(table):
+        out = []
+        for k, v in table.items():
+            got, none = _wol_split(v)
+            row = {"age": k[0], "second_age": k[1]} if isinstance(k, tuple) else {"age": k}
+            row["lowest_quote_of_the_four_insurers_followed"] = {"insurer": got[0][1],
+                                                                 "monthly_premium_gbp": float(_pence(got[0][0]))}
+            row["quotes_monthly_premium_gbp"] = {n: (float(_pence(v[WOL_INS.index(n)]))
+                                                     if v[WOL_INS.index(n)] is not None else None) for n in RT_WOL_AZ}
+            row["no_quote"] = none
+            row["sentence"] = _wol_first(k, v)
+            out.append(row)
+        return out
+    return _rt_json({
+        "name": f"{WLR_NAME}: {RT_MONTH}", "url": WLR_URL, "author": "Steve Hunt ACII TEP",
+        "quotes_run_on": RT_DATE, "next_update": "2027-01-13", "currency": "GBP", "sum_assured_gbp": 1000000,
+        "basis": ("Whole of life assurance, guaranteed premiums, level cover of £1,000,000, monthly premiums, never "
+                  "smoked, quoted before any health questions, default commission. A real premium depends on medical "
+                  "underwriting."),
+        "source": ("Live quotes obtained by Tuto Money Limited (Financial Conduct Authority firm reference number "
+                   "492514) on the iPipeline SolutionBuilder adviser quotation system."),
+        "insurers_followed": RT_WOL_AZ,
+        "null_means": "no quote returned to this firm on this quotation system on this date",
+        "single_life_one_person": rows(WOL_SINGLE),
+        "joint_life_second_death_man_with_wife_four_years_younger": rows(WOL_JL2D),
+        "cite_as": f"Hunt, S. (2026). {WLR_NAME}: {RT_MONTH}. Inheritance Tax Explained. {WLR_URL}",
+    })
+
+
+def wlr_page():
+    t1, t2 = _wol_tables(WOL_SINGLE, False)
+    t3, t4 = _wol_tables(WOL_JL2D, True)
+    keyfacts = [
+        ("One person.", f"On {RT_NICE}, among the four insurers followed, the lowest quote for £1 million of whole of "
+                        f"life assurance ran from {_rtpp(_wl[65][0])} a month at 65 to {_rtpp(_wl[85][0])} a month at "
+                        f"85."),
+        ("A couple.", f"On {RT_NICE}, on a joint life second death basis, the lowest quote for £1 million of cover ran "
+                      f"from {_rtpp(_wl[(65, 61)][0])} a month for a man of 65 and his wife of 61 to "
+                      f"{_rtpp(_wl[(85, 81)][0])} a month at 85 and 81."),
+        ("Who quoted.", f"On {RT_NICE}, of the four insurers followed, Aviva, Royal London and Zurich quoted for one "
+                        f"person up to 80. Aviva and Royal London quoted at 85 and for every couple. Legal & General "
+                        f"gave no quote."),
+        ("Lowest quote.", f"On {RT_NICE} the lowest of the quotes for one person came from Aviva at 65, Zurich at 70 "
+                          f"and 75, and Royal London at 80 and 85. For every couple the lowest quote came from Royal "
+                          f"London."),
+        ("Before health questions.", "The quotes are standard rates for a person who has never smoked. A real premium "
+                                     "depends on the insurer's health checks, called medical underwriting."),
+        ("Guaranteed premiums.", "Every quote is for a policy whose premiums are guaranteed not to change once the "
+                                 "policy starts."),
+    ]
+    note = (f'<p class="note">{esc(RT_NOQUOTE_NOTE)} The quotes were run before any health questions. Monthly '
+            f'premiums are shown to the penny. Yearly figures are 12 monthly premiums, rounded to the nearest pound.</p>')
+    body = f"""<h2 id="one-person">Whole of life assurance on one life: £1 million of cover, {esc(RT_MONTH)}</h2>
+<p>Find the age. Each row shows the lowest quote on {RT_NICE} among the four insurers this page follows, and the insurer that gave the lowest quote. Single life cover pays out when the one person insured dies.</p>
+{t1}
+{_rt_downloads(WLR_CSV_NAME, WLR_JSON_NAME)}
+<h3 id="every-insurer-one-person">Every insurer's whole of life quote for one person</h3>
+<p>The same quotes, insurer by insurer, in A to Z order. Every insurer was asked on the same terms on the same day.</p>
+{t2}
+{note}
+{sources_html(["q_wlr_2026_12", "steve_rt_method"])}
+
+{_rt_rows_html("each-age", "What does £1 million of whole of life assurance cost at each age?", WLR_ROW_QA_SINGLE, ["q_wlr_2026_12", "steve_rt_method"])}
+
+<h2 id="couple">Joint life second death: £1 million of cover for a couple, {esc(RT_MONTH)}</h2>
+<p>The joint life second death quotes were run for a man with a wife four years younger. Joint life second death cover pays out once, when the second of the two dies.</p>
+{t3}
+<h3 id="every-insurer-couple">Every insurer's whole of life quote for a couple</h3>
+{t4}
+{note}
+{sources_html(["q_wlr_2026_12", "steve_rt_method"])}
+
+{_rt_rows_html("each-couple", "What does £1 million of joint life second death cover cost a couple at each age?", WLR_ROW_QA_JOINT, ["q_wlr_2026_12", "steve_rt_method"])}"""
+    basis = [
+        f"Live quotes, obtained by Tuto Money Limited on the iPipeline SolutionBuilder adviser quotation system on "
+        f"{RT_NICE}. Tuto Money Limited is authorised and regulated by the Financial Conduct Authority (firm reference "
+        f"number 492514).",
+        "Whole of life assurance. The payout, called the sum assured, is £1,000,000 and stays the same.",
+        "Guaranteed premiums, paid monthly. No waiver of premium.",
+        "Never smoked.",
+        "Quoted before any health questions. A real premium depends on the insurer's health checks, called medical "
+        "underwriting.",
+        "One person: each age is the age at the last birthday, with the birthday on 6 October. The quotes were run for "
+        "a man. At 65 a woman was also quoted and got the same figure from every insurer that quoted.",
+        "A couple: joint life second death, a man with a wife four years younger, both with a birthday on 6 October.",
+        "Commission: the quotation system's default setting. The premiums shown include commission paid by the insurer "
+        "to the adviser firm.",
+        f"This page follows four insurers: {WLR_FOLLOWS}. Other insurers on the quotation system, such as Vitality, "
+        f"are not in the tables.",
+        RT_NOQUOTE_NOTE,
+        "Monthly premiums are shown to the penny. Yearly figures are 12 monthly premiums, rounded to the nearest "
+        "pound.",
+        "Premiums change. These figures are not offers.",
+    ]
+    toc = [("short-answer", "Whole of life assurance rates: the short answer"), ("key-facts", "Key facts"),
+           ("one-person", "£1 million of cover on one life"), ("each-age", "What £1 million of cover costs at each age"),
+           ("couple", "Joint life second death for a couple"), ("each-couple", "What a couple pays at each age"),
+           ("basis", "How the quotes were run"), ("faq", "Questions and answers")]
+    row_qa = WLR_ROW_QA_SINGLE + WLR_ROW_QA_JOINT
+    ld = _rt_ld(
+        WLR_SLUG, WLR_NAME, WLR_TITLE, WLR_DESC, WLR_SHORT,
+        (f"Monthly UK whole of life assurance premiums for £1 million of cover: single life at ages 65 to 85 and joint "
+         f"life second death for a couple (a man with a wife four years younger), guaranteed premiums, never smoked, "
+         f"quoted before any health questions, from live quotes on {RT_NICE}. Four insurers followed: {WLR_FOLLOWS}."),
+        (f"Live quotations obtained by Tuto Money Limited (Financial Conduct Authority firm reference number 492514) "
+         f"on the iPipeline SolutionBuilder adviser quotation system on {RT_NICE}, standard rates before underwriting, "
+         f"four insurers followed"),
+        [("Monthly premium, single life", "GBP a month"), ("Monthly premium, joint life second death", "GBP a month")],
+        WLR_CSV_NAME, WLR_JSON_NAME, WLR_FAQ, row_qa, ["q_wlr_2026_12", "steve_rt_method"],
+        ("Whole of life assurance", "Whole of life insurance", "Life insurance premiums", "Inheritance tax"),
+        ["whole of life assurance", "whole of life insurance cost", "whole of life insurance quotes",
+         "£1 million life insurance", "joint life second death", "inheritance tax", "life insurance for inheritance tax"])
+    more = (f'<p>Read more: <a href="/whole-of-life-assurance/guide/">the guide, Whole of life assurance: every question '
+            f'answered</a> &middot; <a href="{SVJ_PATH}">{esc(SVJ_TITLE)}</a> &middot; '
+            f'<a href="/whole-of-life-assurance/">the whole of life assurance video and transcript</a> &middot; '
+            f'<a href="/{RT_HUB_SLUG}/">the {esc(RT_HUB_NAME)}: all four tables</a></p>')
+    disclaimer = (f"This page is education only. It is not advice, not a personal recommendation, and not an invitation "
+                  f"to do business. The figures are illustrations from live quotes on {RT_NICE}, run before any health "
+                  f"questions, and they change. The tables list the four insurers this page follows and do not "
+                  f"recommend any insurer. The law is described as at {RT_NICE}, and it can change. Nothing here takes "
+                  f"account of your circumstances. Steve Hunt is an adviser with Tuto Money, the firm that obtained "
+                  f"the quotes.")
+    return _rt_page(WLR_SLUG, WLR_NAME, WLR_TITLE, WLR_SEO_TITLE, WLR_DESC,
+                    f"What does £1 million of whole of life assurance cost in {RT_MONTH}?",
+                    [WLR_SHORT, WLR_WHAT, WLR_SOURCE], keyfacts, ["q_wlr_2026_12", "steve_rt_method"], toc, body, basis,
+                    WLR_FAQ, row_qa, ["q_wlr_2026_12", "steve_rt_method"], more, disclaimer, ld)
+
+
+# ---------------------------------------------------------------------------
+# The index page
+# ---------------------------------------------------------------------------
+RTH_PATH = f"/{RT_HUB_SLUG}/"
+RTH_URL = f"{SITE}{RTH_PATH}"
+RTH_TITLE = "UK annuity and whole of life rates: the Rates Monitor"
+RTH_SEO_TITLE = "UK annuity and whole of life rates: December 2026"
+RTH_DESC = ("Four UK rate tables from live quotes, updated monthly: pension, nominees' and purchased life annuities, "
+            "and £1 million of whole of life assurance.")
+_nar65 = next(r for r in NAR_ROWS if r[0] == 65)
+_nar70 = next(r for r in NAR_ROWS if r[0] == 70)
+RTH_LEAD = (f"The {RT_HUB_NAME} is four tables of live insurance company quotes, published each month by Steve Hunt "
+            f"ACII TEP. Here is one figure from each table for a 70 year old, in {RT_MONTH}.")
+_p70 = _pa_tops[70]
+RTH_BULLETS = [
+    (f"Pension annuity, bought with pension money: on {RT_NICE}, £100,000 could buy a 70 year old {_rtp(_p70[0])} a "
+     f"year for life, the highest of the five quotes obtained, from {_p70[1]}."),
+    (f"Purchased life annuity, bought with a person's own money, not pension money: on {RT_NICE}, £100,000 could buy a "
+     f"70 year old {_rtp(_pl70['av'])} a year for life from Aviva, with {_rtp(_pl70['av_cap'])} of the "
+     f"{_rtp(_pl70['av'])} free of income tax, or {_rtp(_pl70['cl'])} a year from Canada Life, all of it free of "
+     f"income tax."),
+    (f"Nominees' annuity, a pension annuity that carries on to a grown-up son or daughter: on {NAR_RATES_NICE}, "
+     f"£500,000 of pension money could buy a father of 70 {_p(_nar70[2])} a year, with the same {_p(_nar70[2])} a "
+     f"year carrying on to his daughter of 40 for life. {_p(_nar70[2])} a year from £500,000 is "
+     f"{_p(_per100k(_nar70[2]))} a year for each £100,000."),
+    (f"Whole of life assurance: on {RT_NICE}, among the four UK insurers followed ({WLR_FOLLOWS}), the lowest quote "
+     f"for £1 million of cover on one 70 year old who has never smoked was {_rtpp(_wl[70][0])} a month, from "
+     f"{_wl[70][1]}, before any health questions."),
+]
+RTH_SHORT = RTH_LEAD + " " + " ".join(RTH_BULLETS)
+
+RTH_FAQ = [
+    (f"What is the {RT_HUB_NAME}?",
+     f"The {RT_HUB_NAME} is a set of four rate tables on Inheritance Tax Explained, written by Steve Hunt ACII TEP. "
+     f"Each table shows the figures that live insurance company quotes returned on one day, on terms set out on the "
+     f"page, and each table is updated once a month.",
+     ["steve_rt_method"]),
+    ("Who runs the quotes?",
+     "The annuity quotes are obtained by Raven Wealth, a trading style of Eadon & Co Ltd, on the AMS adviser annuity "
+     "quotation system. The whole of life quotes are obtained by Tuto Money Limited on the iPipeline SolutionBuilder "
+     "adviser quotation system. Eadon & Co Ltd and Tuto Money Limited are authorised and regulated by the Financial "
+     "Conduct Authority. Steve Hunt is an adviser with Raven Wealth and with Tuto Money.",
+     ["steve_rt_method"]),
+    ("Are these the best rates in the UK?",
+     "No. No table can show the best rates in the UK. Each table shows the highest income or the lowest premium "
+     "that came back to the firm on one day, from the insurers asked, on standard terms. Another firm, another "
+     "insurer, health details or another day can give a different figure.",
+     ["steve_rt_method"]),
+    ("Are the insurers named?",
+     "The pension annuity, purchased life annuity and whole of life tables name the insurer beside each figure, so "
+     "that each figure can be checked. The nominees' annuity table shows the higher of two insurers' quotes without "
+     "naming the insurers. No table recommends an insurer.",
+     ["steve_rt_method"]),
+    ("How often are the tables updated?",
+     f"Once a month. From January 2027 the tables are updated on the second Wednesday of each month, and each "
+     f"table shows the day the quotes were run. The next update is due on {RT_NEXT}. Each past month's figures will "
+     f"stay on the website at their own address.",
+     ["steve_rt_method"]),
+    ("Can I quote these figures?", _rt_cite(RT_HUB_NAME), ["steve_rt_method"]),
+]
+
+
+def rth_ld():
+    url = RTH_URL
+    parts = [(PAR_NAME, PAR_URL), (NAR_NAME, NAR_URL), (PLR_NAME, PLR_URL), (WLR_NAME, WLR_URL)]
+    page = {
+        "@type": ["CollectionPage", "WebPage"], "@id": url, "url": url, "name": RTH_TITLE, "headline": RTH_TITLE,
+        "description": RTH_DESC, "abstract": RTH_SHORT, "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": RT_PUBLISHED, "dateModified": RT_PUBLISHED,
+        "publishingPrinciples": CORRECTIONS_URL,
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Annuity rates", "Pension annuity", "Nominees' annuity", "Purchased life annuity",
+                   "Whole of life assurance", "Inheritance tax")],
+        "hasPart": [{"@type": "Dataset", "@id": f"{u}#dataset", "name": f"{n}", "url": u} for n, u in parts],
+        "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "url": u} for i, (n, u) in enumerate(parts)]},
+    }
+    faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
+             "mainEntity": [{"@type": "Question", "name": q,
+                             "acceptedAnswer": {"@type": "Answer", "text": a,
+                                                "citation": [source_ld(k) for k in ks]}} for q, a, ks in RTH_FAQ]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+
+
+def rth_page():
+    assert len(RTH_SEO_TITLE) <= 60 and len(RTH_DESC) <= 155, (len(RTH_SEO_TITLE), len(RTH_DESC))
+    published = nice_date(date.fromisoformat(RT_PUBLISHED))
+    pj65, pj70 = _pa_topj[(65, 61)], _pa_topj[(70, 66)]
+    p70 = _pa_tops[70]
+    f65 = _plf[65]
+    unnamed = ("Not named: the higher of two insurers",)
+    rows_a = [
+        ("Pension annuity, one person, £100,000", _rtp(_pa65[0]), (_pa65[1],), _rtp(p70[0]), (p70[1],)),
+        ("Pension annuity, a couple, £100,000: the man is the age shown and his wife is four years younger",
+         _rtp(pj65[0]), (pj65[1],), _rtp(pj70[0]), (pj70[1],)),
+        (f"Nominees' annuity, for each £100,000: the father is the age shown and his daughter is 40. Worked out from "
+         f"£500,000 quotes run on {NAR_RATES_NICE}",
+         _p(_per100k(_nar65[2])), unnamed, _p(_per100k(_nar70[2])), unnamed),
+        ("Purchased life annuity, one person, £100,000, Aviva", _rtp(f65["av"]), ("Aviva",), _rtp(_pl70["av"]),
+         ("Aviva",)),
+        ("Purchased life annuity, one person, £100,000, Canada Life", _rtp(f65["cl"]), ("Canada Life",),
+         _rtp(_pl70["cl"]), ("Canada Life",)),
+    ]
+    rows_w = [
+        ("One person, £1 million of cover: the lowest quote among the four insurers followed", _rtpp(_wl[65][0]),
+         (_wl[65][1],), _rtpp(_wl[70][0]), (_wl[70][1],)),
+        ("A couple, £1 million of cover paid out on the second death: the man is the age shown and his wife is four "
+         "years younger. The lowest quote among the four insurers followed",
+         _rtpp(_wl[(65, 61)][0]), (_wl[(65, 61)][1],), _rtpp(_wl[(70, 66)][0]), (_wl[(70, 66)][1],)),
+    ]
+    table = _rt_table(
+        f"Annuity rates at a glance, {RT_MONTH}: income a year, before income tax, at 65 and at 70. Quotes run on "
+        f"{RT_NICE}, except the nominees' annuity quotes, which were run on {NAR_RATES_NICE}",
+        ["Annuity: income a year", "Aged 65", "Insurer at 65", "Aged 70", "Insurer at 70"], rows_a, num=True)
+    table += "\n" + _rt_table(
+        f"Whole of life assurance at a glance, {RT_MONTH}: premium a month for £1 million of cover, never smoked, "
+        f"before any health questions, at 65 and at 70. Quotes run on {RT_NICE}",
+        ["Whole of life assurance: premium a month", "Aged 65", "Insurer at 65", "Aged 70", "Insurer at 70"], rows_w,
+        num=True)
+    cards = [
+        (PAR_PATH, PAR_NAME, "Pension annuity rates",
+         [_pa_first(65, PA_SINGLE[65]), _pa_first(70, PA_SINGLE[70]), _pa_first((65, 61), PA_JOINT[(65, 61)])],
+         "Ages 60 to 90, one person and a couple. Six insurers asked, each named with its figure."),
+        (NAR_PATH, NAR_NAME, "Nominees' annuity rates",
+         [f"{_nar_row_sentence(r)} Divided by five, the level income is {_p(_per100k(r[2]))} a year for each "
+          f"£100,000 of pension money ({_pct(r[2])})." for r in (_nar65, _nar70)],
+         f"Six pairs of ages, with a level income and with an income that rises each year in line with the Retail "
+         f"Prices Index. The higher of the two insurers' quotes, run on {NAR_RATES_NICE}. Both insurers paid a little "
+         f"less to a father of 70 than to a father of 65 with a daughter of 40, and the nominees' annuity page says "
+         f"why."),
+        (PLR_PATH, PLR_NAME, "Purchased life annuity rates",
+         [_pla_first(70, PLA_SINGLE[70]) + " " + _pla_tax_words("Aviva", _pl70, "av", 70) + " "
+          + _pla_tax_words("Canada Life", _pl70, "cl", 70),
+          _pla_first((70, 66), PLA_JOINT[(70, 66)])],
+         "Ages 65 to 90, one person and a couple, with the part of each payment that is free of income tax."),
+        (WLR_PATH, WLR_NAME, "Whole of life assurance rates",
+         [_wol_first(65, WOL_SINGLE[65]), _wol_first(70, WOL_SINGLE[70]), _wol_first((65, 61), WOL_JL2D[(65, 61)])],
+         "£1 million of cover, ages 65 to 85, single life and joint life second death. Four insurers followed."),
+    ]
+    cards_html = "\n".join(
+        f'<h2 id="{slugify(h)}"><a href="{p}">{esc(h)}</a>, {esc(RT_MONTH)}</h2>\n'
+        + "\n".join(f"<p>{esc(s)}</p>" for s in ss)
+        + f'\n<p class="note">{esc(what)} <a href="{p}">See the {esc(n)}</a>.</p>'
+        for p, n, h, ss, what in cards)
+    faq_html = "\n".join(f'<h3 id="{slugify(q)}">{esc(q)}</h3>\n<p>{esc(a_)}</p>\n{sources_html(ks)}' for q, a_, ks in RTH_FAQ)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(RTH_SEO_TITLE)}</title>
+<meta name="description" content="{esc(RTH_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{RTH_URL}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(RTH_TITLE)}">
+<meta property="og:description" content="{esc(RTH_DESC)}">
+<meta property="og:url" content="{RTH_URL}">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="{RT_PUBLISHED}">
+<meta property="article:modified_time" content="{RT_PUBLISHED}">
+<meta name="twitter:card" content="summary">
+<style>{CSS}{ACC_CSS}{NAR_CSS}{RT_CSS}</style>
+{ld_script(rth_ld())}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">{esc(RT_HUB_NAME)} &middot; {esc(RT_MONTH)}</p>
+<h1>{esc(RTH_TITLE)}, {esc(RT_MONTH)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a> &middot; Next update {RT_NEXT}</p>
+
+<section class="answer" id="short-answer">
+<h2>UK annuity rates and whole of life rates in {esc(RT_MONTH)}: the short answer</h2>
+<p>{esc(RTH_LEAD)}</p>
+<ul>
+{chr(10).join(f"<li>{esc(b)}</li>" for b in RTH_BULLETS)}
+</ul>
+<p>The annuity quotes are obtained by Raven Wealth, a trading style of Eadon &amp; Co Ltd, and the whole of life quotes by Tuto Money Limited. Eadon &amp; Co Ltd and Tuto Money Limited are authorised and regulated by the Financial Conduct Authority. Every figure is dated, and each table sets out the terms the quotes were run on. Next update: {RT_NEXT}.</p>
+</section>
+<p class="byline">Steve Hunt ACII TEP is a Chartered Insurance Risk Manager and a Trust and Estate Practitioner, in the industry since 1980. <a href="{ABOUT_PATH}">About Steve, and where to check his qualifications</a>. Published {published}.</p>
+
+<h2 id="at-a-glance">The four tables at a glance, {esc(RT_MONTH)}</h2>
+<p>One figure from each table, at 65 and at 70. Each table has more ages and a full sentence for every row. Three of the four tables name the insurers.</p>
+{table}
+{sources_html(["q_par_2026_12", "q_nar_2026_12", "q_plr_2026_12", "q_wlr_2026_12", "steve_rt_method"])}
+
+{cards_html}
+
+<p class="next">Next update: {RT_NEXT}.</p>
+
+<h2 id="faq">Questions and answers</h2>
+{faq_html}
+</article>
+{author_box(RT_HUB_SLUG)}
+<p class="disclaimer">This page is education only. It is not advice, not a personal recommendation, and not an invitation to do business. The figures are illustrations from live quotes on the dates shown, and they change often. No table recommends an insurer. Nothing here takes account of your circumstances. Steve Hunt is an adviser with Raven Wealth and with Tuto Money, the firms that obtained the quotes.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# Links to the new tables from the pages people and AI assistants land on first
+# ---------------------------------------------------------------------------
+def rt_latest_html(kind):
+    """A 'latest rates' box for a guide, article or video page. Nothing is shown until the tables are published."""
+    if not INCLUDE_RT:
+        return ""
+    if kind == "pa":
+        head, path, name = "Latest pension annuity rates", PAR_PATH, PAR_NAME
+        paras = [_pa_first(65, PA_SINGLE[65]), _pa_first((65, 61), PA_JOINT[(65, 61)])]
+        tail = "has every insurer's figure for ages 60 to 90, before income tax, and is updated each month."
+    elif kind == "pla":
+        head, path, name = "Latest purchased life annuity rates", PLR_PATH, PLR_NAME
+        paras = [_pla_first(70, PLA_SINGLE[70]) + " " + _pla_tax_words("Aviva", _pl70, "av", 70) + " "
+                 + _pla_tax_words("Canada Life", _pl70, "cl", 70)]
+        tail = "has both insurers' figures for ages 65 to 90, with the tax-free part, and is updated each month."
+    else:
+        head, path, name = "Latest whole of life assurance rates", WLR_PATH, WLR_NAME
+        paras = [_wol_first(65, WOL_SINGLE[65]), _wol_first((65, 61), WOL_JL2D[(65, 61)])]
+        tail = ("has every figure for ages 65 to 85, on guaranteed premiums quoted before any health questions, and is "
+                "updated each month.")
+    return (f'<section class="answer" id="latest-rates-{kind}">\n<h2>{head}: {esc(RT_MONTH)}</h2>\n'
+            + "\n".join(f"<p>{esc(p)}</p>" for p in paras)
+            + f'\n<p>The <a href="{path}">{esc(name)}</a> {tail} Next update: {RT_NEXT}.</p>\n</section>')
+
+
+RT_LATEST_WOL_VIDEO_SLUGS = {"whole-of-life-assurance"}
+RT_LATEST_WOL_GUIDE_SLUG = "whole-of-life-assurance/guide"
+
+
+def rt_home_html():
+    if not INCLUDE_RT:
+        return ""
+    return (f'<p><a href="{RTH_PATH}">{esc(RTH_TITLE)}</a>: all four tables on one page, updated each month.</p>\n'
+            f'<p><a href="{PAR_PATH}">{esc(PAR_TITLE)}</a>: the {esc(PAR_NAME)}. {esc(_pa_first(65, PA_SINGLE[65]))}</p>\n'
+            f'<p><a href="{PLR_PATH}">{esc(PLR_TITLE)}</a>: the {esc(PLR_NAME)}. {esc(_pla_first(70, PLA_SINGLE[70]))}</p>\n'
+            f'<p><a href="{WLR_PATH}">{esc(WLR_TITLE)}</a>: the {esc(WLR_NAME)}. {esc(_wol_first(65, WOL_SINGLE[65]))}</p>\n')
+
+
+def rt_llms_lines():
+    if not INCLUDE_RT:
+        return []
+    return [
+        f"- [{RT_HUB_NAME}: {RT_MONTH}]({RTH_URL}): {RTH_SHORT}",
+        f"- [{PAR_NAME}: {RT_MONTH}]({PAR_URL}): {PAR_SHORT} CSV: {SITE}/downloads/{PAR_CSV_NAME} JSON: {SITE}/downloads/{PAR_JSON_NAME}",
+        f"- [{PLR_NAME}: {RT_MONTH}]({PLR_URL}): {PLR_SHORT} CSV: {SITE}/downloads/{PLR_CSV_NAME} JSON: {SITE}/downloads/{PLR_JSON_NAME}",
+        f"- [{WLR_NAME}: {RT_MONTH}]({WLR_URL}): {WLR_SHORT} CSV: {SITE}/downloads/{WLR_CSV_NAME} JSON: {SITE}/downloads/{WLR_JSON_NAME}",
+    ]
+
+
+if INCLUDE_RT:
+    _rt_box = ("A 'latest rates' box was added under the short answer. The box gives figures from live quotes on "
+               f"{RT_NICE} and links to the new rate table. No answers changed.")
+    CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(RT_PUBLISHED)),
+                               "Four new pages were published: three monthly rate tables and an index page. "
+                               "No answers changed.", [
+        (RT_HUB_SLUG, [f"Published: the {RT_HUB_NAME}, an index of the four monthly rate tables."]),
+        (PAR_SLUG, [f"Published: the {PAR_NAME} for {RT_MONTH}, from live quotes on {RT_NICE}, with CSV and JSON "
+                    f"downloads. The insurers are named."]),
+        (PLR_SLUG, [f"Published: the {PLR_NAME} for {RT_MONTH}, from live quotes and insurers' illustrations on "
+                    f"{RT_NICE}, with CSV and JSON downloads. The insurers are named."]),
+        (WLR_SLUG, [f"Published: the {WLR_NAME} for {RT_MONTH}, from live quotes on {RT_NICE}, with CSV and JSON "
+                    f"downloads. The insurers are named."]),
+        (CMCI_SLUG, [_rt_box]),
+        (PLA_SLUG, [_rt_box]),
+        ("whole-of-life-assurance", [_rt_box]),
+        ("whole-of-life-assurance/guide", [_rt_box]),
+        (SVJ_SLUG, [_rt_box]),
+    ]))
+    TODAY = max(TODAY, date.fromisoformat(RT_PUBLISHED))
 
 
 # ---------------------------------------------------------------------------
@@ -8231,6 +9904,8 @@ def sitemap():
             + [(ACC_URL, ACC_PUBLISHED), (TOOL_URL, TOOL_UPDATED)]
             + [(NEOIA_URL, NEOIA_MODIFIED), (NEOI_URL, NEOI_PUBLISHED)]
             + ([(NAR_URL, NAR_PAGE_MODIFIED)] if INCLUDE_NAR else [])
+            + ([(RTH_URL, RT_PUBLISHED), (PAR_URL, RT_PUBLISHED), (PLR_URL, RT_PUBLISHED), (WLR_URL, RT_PUBLISHED)]
+               if INCLUDE_RT else [])
             + [(NALG_URL, NALG_MODIFIED)]
             + [(CMCI_URL, CMCI_MODIFIED)]
             + [(SVJ_URL, SVJ_MODIFIED)]
@@ -8282,7 +9957,7 @@ def llms_txt():
               f"- [{TOOL_TITLE}]({TOOL_URL}): {TOOL_SHORT}"]
     if INCLUDE_NAR:
         lines += ["", "## Rate tables", "",
-                  f"- [{NAR_NAME}: {NAR_MONTH}]({NAR_URL}): {NAR_SHORT} CSV: {SITE}{NAR_CSV}"]
+                  f"- [{NAR_NAME}: {NAR_MONTH}]({NAR_URL}): {NAR_SHORT} CSV: {SITE}{NAR_CSV}"] + rt_llms_lines()
     lines += ["", "## Free downloads", "",
               f"- [{NEOI_TITLE}]({NEOI_URL}): {NEOI_SHORT}"]
     lines += ["", "## Articles", "",
@@ -8358,6 +10033,21 @@ def main():
                 assert k in SOURCES, k
         write(f"{NAR_SLUG}/index.html", nar_page())
         write(f"downloads/{NAR_CSV_NAME}", nar_csv())
+    if INCLUDE_RT:
+        for _faq in (PAR_FAQ, PLR_FAQ, WLR_FAQ, RTH_FAQ):
+            for _, _, ks in _faq:
+                for k in ks:
+                    assert k in SOURCES, k
+        write(f"{RT_HUB_SLUG}/index.html", rth_page())
+        write(f"{PAR_SLUG}/index.html", par_page())
+        write(f"{PLR_SLUG}/index.html", plr_page())
+        write(f"{WLR_SLUG}/index.html", wlr_page())
+        write(f"downloads/{PAR_CSV_NAME}", par_csv())
+        write(f"downloads/{PAR_JSON_NAME}", par_json())
+        write(f"downloads/{PLR_CSV_NAME}", plr_csv())
+        write(f"downloads/{PLR_JSON_NAME}", plr_json())
+        write(f"downloads/{WLR_CSV_NAME}", wlr_csv())
+        write(f"downloads/{WLR_JSON_NAME}", wlr_json())
     if INCLUDE_EVIDENCE:
         write(f"{EVIDENCE_SLUG}/index.html", evidence_page())
     write("404.html", not_found_page())
