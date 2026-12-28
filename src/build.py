@@ -3522,7 +3522,7 @@ def video_page(v):
 <h2>The short answer</h2>
 {''.join(f'<p>{esc(p)}</p>' for p in v['short_answer'])}
 {sources_html(v['short_sources'])}
-</section>
+</section>{chr(10) + nar_latest_html() if v['slug'] in NAR_LATEST_VIDEO_SLUGS else ''}
 {guide_top}{paper_top}
 
 <h2 id="chapters">In this video</h2>
@@ -3756,7 +3756,7 @@ def guide_page(g):
 <h2>The short answer</h2>
 {''.join(f'<p>{esc(p)}</p>' for p in g['short_answer'])}
 {sources_html(g['short_sources'])}
-</section>
+</section>{chr(10) + nar_latest_html() if g['slug'] == NAR_LATEST_GUIDE_SLUG else ''}
 
 {video_html}
 
@@ -4306,6 +4306,7 @@ def evidence_page():
 
 <h2 id="today">Today's rates</h2>
 <p>The quotation guarantees expired by 24 September 2026. These are historical illustrations, not current offers. A new quotation would need to be obtained; its income and terms could differ according to the rates and case details at that time. Canada Life's quotation points readers to MoneyHelper, the free guidance service backed by government, to compare annuities from different insurers: <a href="https://www.moneyhelper.org.uk/en/pensions-and-retirement/taking-your-pension/compare-annuities" target="_blank" rel="noopener">MoneyHelper: Compare annuities</a>.</p>
+{nar_today_html()}
 
 {related}
 
@@ -6008,6 +6009,67 @@ NAR_WHAT = ("A nominees' annuity, sometimes called a non-dependant's annuity, is
             "daughter, or a nominee annuity. As at 9 December 2026 we could "
             "not find any other published UK table of nominees' annuity rates, so this page publishes one each month.")
 
+# 28 December 2026: the page (not the rates) was changed, to add one full sentence for each row of the table.
+NAR_PAGE_MODIFIED = "2026-12-28"
+NAR_LATEST_VIDEO_SLUGS = {"nominees-annuity", "what-is-a-nominees-annuity"}
+NAR_LATEST_GUIDE_SLUG = "nominees-annuity/guide"
+
+
+def _nar_row_sentence(r):
+    """One stand-alone sentence for a row of the table: date, price, both ages, level income, what carries on."""
+    m, n, ly, lm, ry, rm, _ = r
+    return (f"On {NAR_RATES_NICE}, £500,000 of pension money could buy a father of {m} a level nominees' annuity of "
+            f"{_p(ly)} a year ({_p(lm)} a month), with the same {_p(ly)} a year carrying on to his daughter of {n} "
+            f"for the rest of her life.")
+
+
+def _nar_row_answer(r):
+    m, n, ly, lm, ry, rm, _ = r
+    return (f"{_nar_row_sentence(r)} Divided by five, the level income is {_p(_per100k(ly))} a year for each "
+            f"£100,000 of pension money ({_pct(ly)}). With full RPI increases, the income for a father of {m} and a "
+            f"daughter of {n} starts at {_p(ry)} a year ({_p(rm)} a month) from £500,000. Each figure is the higher "
+            f"of the two UK insurers' quotes, before income tax.")
+
+
+NAR_ROW_QA = [(f"What does a nominees' annuity pay a father of {r[0]} with a daughter of {r[1]}?", _nar_row_answer(r))
+              for r in NAR_ROWS]
+
+
+def nar_rows_html():
+    parts = ['<h2 id="each-age">What does a nominees\' annuity pay at each age?</h2>',
+             '<p>Each answer below is one row of the table, written out in full.</p>']
+    for q, a in NAR_ROW_QA:
+        parts.append(f'<h3 id="{slugify(q)}">{esc(q)}</h3>\n<p>{esc(a)}</p>')
+    parts.append(sources_html(["q_nar_2026_12", "steve_nar_method"]))
+    return "\n".join(parts)
+
+
+def nar_latest_html():
+    """The latest monthly figures, for the nominees' annuity pages that people and AI assistants land on first."""
+    if not INCLUDE_NAR:
+        return ""
+    r70 = next(r for r in NAR_ROWS if r[0] == 70)
+
+    def one(r):
+        return (f"{_nar_row_sentence(r)} Divided by five, the level income is {_p(_per100k(r[2]))} a year for each "
+                f"£100,000 of pension money ({_pct(r[2])}).")
+    return (f'<section class="answer" id="latest-rates">\n'
+            f'<h2>Latest nominees\' annuity rates: {esc(NAR_MONTH)}</h2>\n'
+            f'<p>{esc(one(_EX))}</p>\n<p>{esc(one(r70))}</p>\n'
+            f'<p>Each figure is the higher of the two UK insurers\' quotes, before income tax. The '
+            f'<a href="{NAR_PATH}">{esc(NAR_NAME)}</a> has the full table for six pairs of ages and is updated each '
+            f'month. Next update: {NAR_NEXT}.</p>\n</section>')
+
+
+def nar_today_html():
+    """One paragraph for the August 2026 quotations page, pointing to the monthly figures."""
+    if not INCLUDE_NAR:
+        return ""
+    return (f'<p>New quotes are published each month in the <a href="{NAR_PATH}">{esc(NAR_NAME)}</a>. On '
+            f'{NAR_RATES_NICE} the {esc(NAR_NAME)} showed {_p(_GAP[2])} a year, level, for £500,000 of pension money '
+            f'with a father of 75 and a daughter of 45: the higher of the two UK insurers\' quotes, before income tax, '
+            f'on the terms set out on the Rates Monitor page.</p>')
+
 NAR_FAQ = [
     ("What is a nominees' annuity?",
      "A nominees' annuity, sometimes called a non-dependant's annuity, is an annuity paid to someone a pension member "
@@ -6110,6 +6172,11 @@ def nar_ld():
             {"@type": "Question", "name": q,
              "acceptedAnswer": {"@type": "Answer", "text": a, "citation": [source_ld(k) for k in unique(ks)]}}
             for q, a, ks in NAR_FAQ
+        ] + [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a,
+                                "citation": [source_ld(k) for k in ("q_nar_2026_12", "steve_nar_method")]}}
+            for q, a in NAR_ROW_QA
         ],
     }
     dataset = {
@@ -6156,7 +6223,7 @@ def nar_ld():
         "author": {"@id": f"{SITE}/#steve-hunt"},
         "publisher": {"@id": f"{SITE}/#steve-hunt"},
         "datePublished": NAR_PUBLISHED,
-        "dateModified": NAR_UPDATED,
+        "dateModified": NAR_PAGE_MODIFIED,
         "lastReviewed": NAR_UPDATED,
         "reviewedBy": {"@id": f"{SITE}/#steve-hunt"},
         "publishingPrinciples": CORRECTIONS_URL,
@@ -6224,7 +6291,8 @@ def nar_page():
     faq_html = "\n".join(f'<h3 id="{slugify(q)}">{esc(q)}</h3>\n<p>{esc(a_)}</p>\n{sources_html(ks)}'
                          for q, a_, ks in NAR_FAQ)
     toc = [("short-answer", "Nominees' annuity rates: the short answer"), ("key-facts", "Key facts"),
-           ("rates", f"The rate table, {NAR_MONTH}"), ("per-100000", "Rates for each £100,000"),
+           ("rates", f"The rate table, {NAR_MONTH}"), ("each-age", "What it pays at each age"),
+           ("per-100000", "Rates for each £100,000"),
            ("father-alone", "How much less than an annuity for one person"), ("basis", "How the quotes were run"),
            ("faq", "Questions and answers")]
     toc_html = "\n".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in toc)
@@ -6242,7 +6310,7 @@ def nar_page():
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="en_GB">
 <meta property="article:published_time" content="{NAR_PUBLISHED}">
-<meta property="article:modified_time" content="{NAR_UPDATED}">
+<meta property="article:modified_time" content="{NAR_PAGE_MODIFIED}">
 <meta name="twitter:card" content="summary">
 <style>{CSS}{ACC_CSS}{NAR_CSS}</style>
 {ld_script(nar_ld())}
@@ -6286,6 +6354,8 @@ def nar_page():
 {t1}
 <p class="note">Full RPI means the income goes up each year in line with the Retail Prices Index, with no cap. The table shows the income for the first year. From February 2030 the UK Statistics Authority plans to bring the methods of CPIH, which has usually risen more slowly than RPI, into RPI, so a full RPI income may rise more slowly after 2030 than RPI has in the past. <a class="btn small" href="{NAR_CSV}">Download the figures (CSV)</a></p>
 {sources_html(["q_nar_2026_12", "steve_nar_method", "uksa_rpi_2030"])}
+
+{nar_rows_html()}
 
 <h2 id="per-100000">Nominees' annuity rates for each £100,000</h2>
 <p>These figures are the £500,000 quotes divided by five, not separate £100,000 quotes. A real quote for a different sum may differ.</p>
@@ -6849,6 +6919,7 @@ def cmci_page():
         if k == "short":
             out.append(cmci_video_top())
             out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
+            out.append(nar_latest_html())
             out.append(f'<figure class="cover"><img src="{CMCI_COVER}" alt="{esc(CMCI_COVER_ALT)}" width="1600" height="900" decoding="async">'
                        f'<figcaption>{esc(CMCI_CAPTION)}</figcaption></figure>')
             out.append('@@TOC@@')
@@ -7998,6 +8069,26 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(PLA_PUBLISHED)),
         "A link to the new purchased life annuity page was added under the related links. No answers changed.",
     ]),
 ]))
+
+
+CORRECTIONS_LOG.insert(0, ("28 December 2026",
+                           "Update: the nominees' annuity rates page now has one full answer for each row of its "
+                           "table, and five other nominees' annuity pages now point to the latest monthly figures. "
+                           "No figure changed.", [
+    (NAR_SLUG, [
+        "A new section, 'What does a nominees' annuity pay at each age?', writes out each row of the 9 December 2026 "
+        "table as a full answer. The figures are the same figures as the table. The structured data lists the same "
+        "questions.",
+    ]),
+    ("nominees-annuity/guide", ["A 'Latest nominees' annuity rates' box was added under the short answer. The box gives the 9 December 2026 figures for a father of 65 and a father of 70, each with a daughter of 40, and links to the UK Nominees' Annuity Rates Monitor. No answers changed."]),
+    ("nominees-annuity", ["A 'Latest nominees' annuity rates' box was added under the short answer. The box gives the 9 December 2026 figures for a father of 65 and a father of 70, each with a daughter of 40, and links to the UK Nominees' Annuity Rates Monitor. No answers changed."]),
+    ("what-is-a-nominees-annuity", ["A 'Latest nominees' annuity rates' box was added under the short answer. The box gives the 9 December 2026 figures for a father of 65 and a father of 70, each with a daughter of 40, and links to the UK Nominees' Annuity Rates Monitor. No answers changed."]),
+    ("can-my-children-inherit-my-annuity", ["A 'Latest nominees' annuity rates' box was added under the short answer. The box gives the 9 December 2026 figures for a father of 65 and a father of 70, each with a daughter of 40, and links to the UK Nominees' Annuity Rates Monitor. No answers changed."]),
+    ("nominees-annuity/quotations", [
+        "The 'Today's rates' section now links to the UK Nominees' Annuity Rates Monitor and gives its 9 December "
+        "2026 figure for a father of 75 and a daughter of 45. The August 2026 quotations were not changed.",
+    ]),
+]))
 TODAY = max(TODAY, date.fromisoformat(PLA_PUBLISHED))
 
 
@@ -8139,7 +8230,7 @@ def sitemap():
             + [(f"{SITE}/{g['slug']}/", g["modified"]) for g in GUIDES]
             + [(ACC_URL, ACC_PUBLISHED), (TOOL_URL, TOOL_UPDATED)]
             + [(NEOIA_URL, NEOIA_MODIFIED), (NEOI_URL, NEOI_PUBLISHED)]
-            + ([(NAR_URL, NAR_UPDATED)] if INCLUDE_NAR else [])
+            + ([(NAR_URL, NAR_PAGE_MODIFIED)] if INCLUDE_NAR else [])
             + [(NALG_URL, NALG_MODIFIED)]
             + [(CMCI_URL, CMCI_MODIFIED)]
             + [(SVJ_URL, SVJ_MODIFIED)]
