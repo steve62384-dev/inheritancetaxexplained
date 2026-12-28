@@ -1,0 +1,300 @@
+{
+ "name": "UK Pension Annuity Rates Monitor: December 2026",
+ "url": "https://inheritancetaxexplained.co.uk/pension-annuity-rates/",
+ "author": "Steve Hunt ACII TEP",
+ "quotes_run_on": "2026-12-28",
+ "next_update": "2027-01-13",
+ "currency": "GBP",
+ "purchase_price_gbp": 100000,
+ "basis": "Level income for life, paid monthly in arrears, no guarantee period asked for, no value protection, standard rates with no health details, before income tax. Aviva's quotes include a one year guarantee as standard.",
+ "source": "Live quotes obtained by Raven Wealth, a trading style of Eadon & Co Ltd (Financial Conduct Authority firm reference number 816029), on the AMS adviser annuity quotation system.",
+ "insurers_asked": [
+  "Aviva",
+  "Canada Life",
+  "Just",
+  "Legal & General",
+  "Scottish Widows",
+  "Standard Life"
+ ],
+ "null_means": "no quote returned to this firm on this quotation system on this date",
+ "one_person": [
+  {
+   "age": 60,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 7500.36
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 7039.8,
+    "Canada Life": 7215.36,
+    "Just": 6967.08,
+    "Legal & General": null,
+    "Scottish Widows": 7500.36,
+    "Standard Life": 7178.64
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a 60 year old a pension annuity paying £7,500 a year (£625 a month, 7.50% of the £100,000) for life. £7,500 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 65,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 8278.44
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 7629.96,
+    "Canada Life": 7871.76,
+    "Just": 7557.24,
+    "Legal & General": null,
+    "Scottish Widows": 8278.44,
+    "Standard Life": 7868.88
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a 65 year old a pension annuity paying £8,278 a year (£690 a month, 8.28% of the £100,000) for life. £8,278 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 70,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 8970.6
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 8373.36,
+    "Canada Life": 8558.28,
+    "Just": 8264.4,
+    "Legal & General": null,
+    "Scottish Widows": 8970.6,
+    "Standard Life": 8614.56
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a 70 year old a pension annuity paying £8,971 a year (£748 a month, 8.97% of the £100,000) for life. £8,971 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 75,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 10306.2
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 9786.96,
+    "Canada Life": 9550.2,
+    "Just": 9698.76,
+    "Legal & General": null,
+    "Scottish Widows": 10306.2,
+    "Standard Life": 9794.04
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a 75 year old a pension annuity paying £10,306 a year (£859 a month, 10.31% of the £100,000) for life. £10,306 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 80,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 12348.72
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 11867.28,
+    "Canada Life": 11020.8,
+    "Just": 12063.36,
+    "Legal & General": null,
+    "Scottish Widows": 12348.72,
+    "Standard Life": 11670.12
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy an 80 year old a pension annuity paying £12,349 a year (£1,029 a month, 12.35% of the £100,000) for life. £12,349 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 85,
+   "highest_quote_obtained": {
+    "insurer": "Just",
+    "annual_income_gbp": 16420.44
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 15102.96,
+    "Canada Life": 14501.64,
+    "Just": 16420.44,
+    "Legal & General": null,
+    "Scottish Widows": 15877.08,
+    "Standard Life": 14611.56
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy an 85 year old a pension annuity paying £16,420 a year (£1,368 a month, 16.42% of the £100,000) for life. £16,420 a year was the highest of the five quotes obtained, and came from Just."
+  },
+  {
+   "age": 90,
+   "highest_quote_obtained": {
+    "insurer": "Just",
+    "annual_income_gbp": 24722.28
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 19800.24,
+    "Canada Life": 19618.32,
+    "Just": 24722.28,
+    "Legal & General": null,
+    "Scottish Widows": 23169.12,
+    "Standard Life": null
+   },
+   "no_quote": [
+    "Legal & General",
+    "Standard Life"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a 90 year old a pension annuity paying £24,722 a year (£2,060 a month, 24.72% of the £100,000) for life. £24,722 a year was the highest of the four quotes obtained, and came from Just."
+  }
+ ],
+ "couple_man_with_wife_four_years_younger_full_income_while_either_is_alive": [
+  {
+   "age": 60,
+   "second_age": 56,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 6656.52
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 6285.12,
+    "Canada Life": 6541.44,
+    "Just": 6303.36,
+    "Legal & General": null,
+    "Scottish Widows": 6656.52,
+    "Standard Life": 6391.68
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a man of 60 with a wife of 56 a joint life pension annuity paying £6,657 a year (£555 a month, 6.66% of the £100,000) for as long as either of them is alive. £6,657 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 65,
+   "second_age": 61,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 6994.2
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 6584.76,
+    "Canada Life": 6886.08,
+    "Just": 6602.64,
+    "Legal & General": null,
+    "Scottish Widows": 6994.2,
+    "Standard Life": 6833.52
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a man of 65 with a wife of 61 a joint life pension annuity paying £6,994 a year (£583 a month, 6.99% of the £100,000) for as long as either of them is alive. £6,994 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 70,
+   "second_age": 66,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 7473.12
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 7080.24,
+    "Canada Life": 7316.16,
+    "Just": 7088.88,
+    "Legal & General": null,
+    "Scottish Widows": 7473.12,
+    "Standard Life": 7279.32
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a man of 70 with a wife of 66 a joint life pension annuity paying £7,473 a year (£623 a month, 7.47% of the £100,000) for as long as either of them is alive. £7,473 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 75,
+   "second_age": 71,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 8153.64
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 7810.68,
+    "Canada Life": 7716.24,
+    "Just": 7770.96,
+    "Legal & General": null,
+    "Scottish Widows": 8153.64,
+    "Standard Life": 7953.6
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a man of 75 with a wife of 71 a joint life pension annuity paying £8,154 a year (£679 a month, 8.15% of the £100,000) for as long as either of them is alive. £8,154 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 80,
+   "second_age": 76,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 9413.52
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 8946.0,
+    "Canada Life": 8717.4,
+    "Just": 8874.84,
+    "Legal & General": null,
+    "Scottish Widows": 9413.52,
+    "Standard Life": 9030.0
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a man of 80 with a wife of 76 a joint life pension annuity paying £9,414 a year (£784 a month, 9.41% of the £100,000) for as long as either of them is alive. £9,414 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 85,
+   "second_age": 81,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 11305.32
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 10702.08,
+    "Canada Life": 10561.68,
+    "Just": 10947.36,
+    "Legal & General": null,
+    "Scottish Widows": 11305.32,
+    "Standard Life": 10587.48
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a man of 85 with a wife of 81 a joint life pension annuity paying £11,305 a year (£942 a month, 11.31% of the £100,000) for as long as either of them is alive. £11,305 a year was the highest of the five quotes obtained, and came from Scottish Widows."
+  },
+  {
+   "age": 90,
+   "second_age": 86,
+   "highest_quote_obtained": {
+    "insurer": "Scottish Widows",
+    "annual_income_gbp": 14925.36
+   },
+   "quotes_annual_income_gbp": {
+    "Aviva": 13372.92,
+    "Canada Life": 13495.32,
+    "Just": 14759.76,
+    "Legal & General": null,
+    "Scottish Widows": 14925.36,
+    "Standard Life": null
+   },
+   "no_quote": [
+    "Legal & General",
+    "Standard Life"
+   ],
+   "sentence": "On 28 December 2026, £100,000 of pension money could buy a man of 90 with a wife of 86 a joint life pension annuity paying £14,925 a year (£1,244 a month, 14.93% of the £100,000) for as long as either of them is alive. £14,925 a year was the highest of the four quotes obtained, and came from Scottish Widows."
+  }
+ ],
+ "cite_as": "Hunt, S. (2026). UK Pension Annuity Rates Monitor: December 2026. Inheritance Tax Explained. https://inheritancetaxexplained.co.uk/pension-annuity-rates/"
+}

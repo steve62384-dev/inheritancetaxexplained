@@ -1,0 +1,204 @@
+{
+ "name": "UK Whole of Life Assurance Rates Monitor: December 2026",
+ "url": "https://inheritancetaxexplained.co.uk/whole-of-life-assurance-rates/",
+ "author": "Steve Hunt ACII TEP",
+ "quotes_run_on": "2026-12-28",
+ "next_update": "2027-01-13",
+ "currency": "GBP",
+ "sum_assured_gbp": 1000000,
+ "basis": "Whole of life assurance, guaranteed premiums, level cover of £1,000,000, monthly premiums, never smoked, quoted before any health questions, default commission. A real premium depends on medical underwriting.",
+ "source": "Live quotes obtained by Tuto Money Limited (Financial Conduct Authority firm reference number 492514) on the iPipeline SolutionBuilder adviser quotation system.",
+ "insurers_followed": [
+  "Aviva",
+  "Legal & General",
+  "Royal London",
+  "Zurich"
+ ],
+ "null_means": "no quote returned to this firm on this quotation system on this date",
+ "single_life_one_person": [
+  {
+   "age": 65,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Aviva",
+    "monthly_premium_gbp": 1813.43
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 1813.43,
+    "Legal & General": null,
+    "Royal London": 1830.98,
+    "Zurich": 1833.31
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of whole of life assurance on the life of one 65 year old who has never smoked was £1,813.43 a month (£21,761 a year), from Aviva. Three of the four insurers quoted."
+  },
+  {
+   "age": 70,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Zurich",
+    "monthly_premium_gbp": 2414.58
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 2421.19,
+    "Legal & General": null,
+    "Royal London": 2449.0,
+    "Zurich": 2414.58
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of whole of life assurance on the life of one 70 year old who has never smoked was £2,414.58 a month (£28,975 a year), from Zurich. Three of the four insurers quoted."
+  },
+  {
+   "age": 75,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Zurich",
+    "monthly_premium_gbp": 3310.26
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 3426.57,
+    "Legal & General": null,
+    "Royal London": 3421.94,
+    "Zurich": 3310.26
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of whole of life assurance on the life of one 75 year old who has never smoked was £3,310.26 a month (£39,723 a year), from Zurich. Three of the four insurers quoted."
+  },
+  {
+   "age": 80,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Royal London",
+    "monthly_premium_gbp": 4751.03
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 5119.16,
+    "Legal & General": null,
+    "Royal London": 4751.03,
+    "Zurich": 4775.39
+   },
+   "no_quote": [
+    "Legal & General"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of whole of life assurance on the life of one 80 year old who has never smoked was £4,751.03 a month (£57,012 a year), from Royal London. Three of the four insurers quoted."
+  },
+  {
+   "age": 85,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Royal London",
+    "monthly_premium_gbp": 7380.92
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 8309.84,
+    "Legal & General": null,
+    "Royal London": 7380.92,
+    "Zurich": null
+   },
+   "no_quote": [
+    "Legal & General",
+    "Zurich"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of whole of life assurance on the life of one 85 year old who has never smoked was £7,380.92 a month (£88,571 a year), from Royal London. Two of the four insurers quoted."
+  }
+ ],
+ "joint_life_second_death_man_with_wife_four_years_younger": [
+  {
+   "age": 65,
+   "second_age": 61,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Royal London",
+    "monthly_premium_gbp": 1129.62
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 1184.65,
+    "Legal & General": null,
+    "Royal London": 1129.62,
+    "Zurich": null
+   },
+   "no_quote": [
+    "Legal & General",
+    "Zurich"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of joint life second death whole of life assurance on a man of 65 and his wife of 61, neither of whom has ever smoked, was £1,129.62 a month (£13,555 a year), from Royal London. The £1 million is paid out when the second of them dies. Two of the four insurers quoted."
+  },
+  {
+   "age": 70,
+   "second_age": 66,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Royal London",
+    "monthly_premium_gbp": 1462.12
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 1531.76,
+    "Legal & General": null,
+    "Royal London": 1462.12,
+    "Zurich": null
+   },
+   "no_quote": [
+    "Legal & General",
+    "Zurich"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of joint life second death whole of life assurance on a man of 70 and his wife of 66, neither of whom has ever smoked, was £1,462.12 a month (£17,545 a year), from Royal London. The £1 million is paid out when the second of them dies. Two of the four insurers quoted."
+  },
+  {
+   "age": 75,
+   "second_age": 71,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Royal London",
+    "monthly_premium_gbp": 1945.09
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 2052.24,
+    "Legal & General": null,
+    "Royal London": 1945.09,
+    "Zurich": null
+   },
+   "no_quote": [
+    "Legal & General",
+    "Zurich"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of joint life second death whole of life assurance on a man of 75 and his wife of 71, neither of whom has ever smoked, was £1,945.09 a month (£23,341 a year), from Royal London. The £1 million is paid out when the second of them dies. Two of the four insurers quoted."
+  },
+  {
+   "age": 80,
+   "second_age": 76,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Royal London",
+    "monthly_premium_gbp": 2687.77
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 2935.04,
+    "Legal & General": null,
+    "Royal London": 2687.77,
+    "Zurich": null
+   },
+   "no_quote": [
+    "Legal & General",
+    "Zurich"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of joint life second death whole of life assurance on a man of 80 and his wife of 76, neither of whom has ever smoked, was £2,687.77 a month (£32,253 a year), from Royal London. The £1 million is paid out when the second of them dies. Two of the four insurers quoted."
+  },
+  {
+   "age": 85,
+   "second_age": 81,
+   "lowest_quote_of_the_four_insurers_followed": {
+    "insurer": "Royal London",
+    "monthly_premium_gbp": 3849.46
+   },
+   "quotes_monthly_premium_gbp": {
+    "Aviva": 4651.17,
+    "Legal & General": null,
+    "Royal London": 3849.46,
+    "Zurich": null
+   },
+   "no_quote": [
+    "Legal & General",
+    "Zurich"
+   ],
+   "sentence": "On 28 December 2026, among the four UK insurers followed (Aviva, Legal & General, Royal London and Zurich), the lowest quote for £1 million of joint life second death whole of life assurance on a man of 85 and his wife of 81, neither of whom has ever smoked, was £3,849.46 a month (£46,194 a year), from Royal London. The £1 million is paid out when the second of them dies. Two of the four insurers quoted."
+  }
+ ],
+ "cite_as": "Hunt, S. (2026). UK Whole of Life Assurance Rates Monitor: December 2026. Inheritance Tax Explained. https://inheritancetaxexplained.co.uk/whole-of-life-assurance-rates/"
+}

@@ -1,0 +1,194 @@
+{
+ "name": "UK Purchased Life Annuity Rates Monitor: December 2026",
+ "url": "https://inheritancetaxexplained.co.uk/purchased-life-annuity-rates/",
+ "author": "Steve Hunt ACII TEP",
+ "quotes_run_on": "2026-12-28",
+ "next_update": "2027-01-13",
+ "currency": "GBP",
+ "purchase_price_gbp": 100000,
+ "basis": "The buyer's own money, not pension money. Level income for life, paid monthly in arrears, no death benefits asked for. Aviva's quotes include a one year guarantee and 90 day capital protection as standard. Canada Life's quotes include neither. The capital part is free of income tax. The after tax figure takes 20% off the income part, the rate each illustration uses.",
+ "source": "Live quotes obtained by Raven Wealth, a trading style of Eadon & Co Ltd (Financial Conduct Authority firm reference number 816029), on the AMS adviser annuity quotation system. Capital part and tax read from each insurer's own illustration dated 28 December 2026.",
+ "insurers_that_quoted": [
+  "Aviva",
+  "Canada Life"
+ ],
+ "one_person": [
+  {
+   "age": 65,
+   "Aviva": {
+    "annual_income_gbp": 7449.96,
+    "capital_part_annual_gbp": 4977.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 6955.44
+   },
+   "Canada Life": {
+    "annual_income_gbp": 5264.64,
+    "capital_part_annual_gbp": 4977.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 5207.16
+   },
+   "sentence": "On 28 December 2026, £100,000 of a person's own money (not pension money) could buy a 65 year old a purchased life annuity paying £7,450 a year (£621 a month) from Aviva, or £5,265 a year (£439 a month) from Canada Life, for life. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 70,
+   "Aviva": {
+    "annual_income_gbp": 8289.84,
+    "capital_part_annual_gbp": 6262.08,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 7884.36
+   },
+   "Canada Life": {
+    "annual_income_gbp": 6194.4,
+    "capital_part_annual_gbp": 6194.4,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 6194.4
+   },
+   "sentence": "On 28 December 2026, £100,000 of a person's own money (not pension money) could buy a 70 year old a purchased life annuity paying £8,290 a year (£691 a month) from Aviva, or £6,194 a year (£516 a month) from Canada Life, for life. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 75,
+   "Aviva": {
+    "annual_income_gbp": 9601.8,
+    "capital_part_annual_gbp": 8124.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 9306.24
+   },
+   "Canada Life": {
+    "annual_income_gbp": 7665.6,
+    "capital_part_annual_gbp": 7665.6,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 7665.6
+   },
+   "sentence": "On 28 December 2026, £100,000 of a person's own money (not pension money) could buy a 75 year old a purchased life annuity paying £9,602 a year (£800 a month) from Aviva, or £7,666 a year (£639 a month) from Canada Life, for life. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 80,
+   "Aviva": {
+    "annual_income_gbp": 11810.28,
+    "capital_part_annual_gbp": 10856.04,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 11619.48
+   },
+   "Canada Life": {
+    "annual_income_gbp": 10003.2,
+    "capital_part_annual_gbp": 10003.2,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 10003.2
+   },
+   "sentence": "On 28 December 2026, £100,000 of a person's own money (not pension money) could buy an 80 year old a purchased life annuity paying £11,810 a year (£984 a month) from Aviva, or £10,003 a year (£834 a month) from Canada Life, for life. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 85,
+   "Aviva": {
+    "annual_income_gbp": 15330.36,
+    "capital_part_annual_gbp": 14876.04,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 15239.52
+   },
+   "Canada Life": {
+    "annual_income_gbp": 14035.92,
+    "capital_part_annual_gbp": 14035.92,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 14035.92
+   },
+   "sentence": "On 28 December 2026, £100,000 of a person's own money (not pension money) could buy an 85 year old a purchased life annuity paying £15,330 a year (£1,278 a month) from Aviva, or £14,036 a year (£1,170 a month) from Canada Life, for life. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 90,
+   "Aviva": {
+    "annual_income_gbp": 20987.64,
+    "capital_part_annual_gbp": 20724.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 20934.84
+   },
+   "Canada Life": {
+    "annual_income_gbp": 21311.76,
+    "capital_part_annual_gbp": 20977.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 21244.8
+   },
+   "sentence": "On 28 December 2026, £100,000 of a person's own money (not pension money) could buy a 90 year old a purchased life annuity paying £20,988 a year (£1,749 a month) from Aviva, or £21,312 a year (£1,776 a month) from Canada Life, for life. Aviva and Canada Life were the two insurers that quoted."
+  }
+ ],
+ "couple_man_with_wife_four_years_younger_full_income_while_either_is_alive": [
+  {
+   "age": 65,
+   "second_age": 61,
+   "Aviva": {
+    "annual_income_gbp": 6576.84,
+    "capital_part_annual_gbp": 3709.08,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 6003.24
+   },
+   "Canada Life": {
+    "annual_income_gbp": 4418.76,
+    "capital_part_annual_gbp": 3709.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 4276.8
+   },
+   "sentence": "On 28 December 2026, £100,000 of a couple's own money (not pension money) could buy a man of 65 and his wife of 61 a joint life purchased life annuity paying £6,577 a year (£548 a month) from Aviva, or £4,419 a year (£368 a month) from Canada Life, for as long as either of them is alive. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 70,
+   "second_age": 66,
+   "Aviva": {
+    "annual_income_gbp": 7051.2,
+    "capital_part_annual_gbp": 4483.08,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 6537.6
+   },
+   "Canada Life": {
+    "annual_income_gbp": 4974.6,
+    "capital_part_annual_gbp": 4483.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 4876.32
+   },
+   "sentence": "On 28 December 2026, £100,000 of a couple's own money (not pension money) could buy a man of 70 and his wife of 66 a joint life purchased life annuity paying £7,051 a year (£588 a month) from Aviva, or £4,975 a year (£415 a month) from Canada Life, for as long as either of them is alive. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 75,
+   "second_age": 71,
+   "Aviva": {
+    "annual_income_gbp": 7771.32,
+    "capital_part_annual_gbp": 5577.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 7332.48
+   },
+   "Canada Life": {
+    "annual_income_gbp": 5776.92,
+    "capital_part_annual_gbp": 5577.0,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 5736.96
+   },
+   "sentence": "On 28 December 2026, £100,000 of a couple's own money (not pension money) could buy a man of 75 and his wife of 71 a joint life purchased life annuity paying £7,771 a year (£648 a month) from Aviva, or £5,777 a year (£481 a month) from Canada Life, for as long as either of them is alive. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 80,
+   "second_age": 76,
+   "Aviva": {
+    "annual_income_gbp": 8913.36,
+    "capital_part_annual_gbp": 7159.08,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 8562.48
+   },
+   "Canada Life": {
+    "annual_income_gbp": 7035.84,
+    "capital_part_annual_gbp": 7035.84,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 7035.84
+   },
+   "sentence": "On 28 December 2026, £100,000 of a couple's own money (not pension money) could buy a man of 80 and his wife of 76 a joint life purchased life annuity paying £8,913 a year (£743 a month) from Aviva, or £7,036 a year (£586 a month) from Canada Life, for as long as either of them is alive. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 85,
+   "second_age": 81,
+   "Aviva": {
+    "annual_income_gbp": 10861.32,
+    "capital_part_annual_gbp": 9481.08,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 10585.32
+   },
+   "Canada Life": {
+    "annual_income_gbp": 9148.56,
+    "capital_part_annual_gbp": 9148.56,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 9148.56
+   },
+   "sentence": "On 28 December 2026, £100,000 of a couple's own money (not pension money) could buy a man of 85 and his wife of 81 a joint life purchased life annuity paying £10,861 a year (£905 a month) from Aviva, or £9,149 a year (£762 a month) from Canada Life, for as long as either of them is alive. Aviva and Canada Life were the two insurers that quoted."
+  },
+  {
+   "age": 90,
+   "second_age": 86,
+   "Aviva": {
+    "annual_income_gbp": 14117.88,
+    "capital_part_annual_gbp": 12908.04,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 13875.96
+   },
+   "Canada Life": {
+    "annual_income_gbp": 12771.84,
+    "capital_part_annual_gbp": 12771.84,
+    "annual_income_after_20pct_tax_on_income_part_gbp": 12771.84
+   },
+   "sentence": "On 28 December 2026, £100,000 of a couple's own money (not pension money) could buy a man of 90 and his wife of 86 a joint life purchased life annuity paying £14,118 a year (£1,176 a month) from Aviva, or £12,772 a year (£1,064 a month) from Canada Life, for as long as either of them is alive. Aviva and Canada Life were the two insurers that quoted."
+  }
+ ],
+ "cite_as": "Hunt, S. (2026). UK Purchased Life Annuity Rates Monitor: December 2026. Inheritance Tax Explained. https://inheritancetaxexplained.co.uk/purchased-life-annuity-rates/"
+}
