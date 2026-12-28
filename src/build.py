@@ -3870,6 +3870,7 @@ def corrections_page():
     titles[NALG_SLUG] = NALG_SHORT_TITLE
     titles[CMCI_SLUG] = CMCI_SHORT_TITLE
     titles[SVJ_SLUG] = SVJ_SHORT_TITLE
+    titles[PLA_SLUG] = PLA_SHORT_TITLE
     if INCLUDE_NAR:
         titles[NAR_SLUG] = "Nominees' annuity rates"
     if INCLUDE_EVIDENCE:
@@ -6548,7 +6549,7 @@ def nalg_ld(faq, short):
 
 def nalg_home_html():
     return (f'<h2 id="articles" style="border:0;margin-top:1.6em">Articles</h2>\n'
-            + svj_home_html() + cmci_home_html() +
+            + pla_home_html() + svj_home_html() + cmci_home_html() +
             f'<p><a href="{NALG_PATH}">{esc(NALG_TITLE)}</a> {esc(NALG_DESC)}</p>\n')
 
 
@@ -7793,6 +7794,214 @@ def ideas_page():
 
 
 # ---------------------------------------------------------------------------
+# Education page: What is a purchased life annuity, how is it taxed, and can it reduce inheritance tax?
+# Published on this site on 28 December 2026, on Steve's yes. The words are data/pla_article.md: the words Steve read
+# and approved, with links added to the law, the case and HMRC's guidance (each read at source on 28 December 2026).
+# There is no LinkedIn article and no video for this page yet. The dated example is the same illustration used on the
+# equity release page. Every question heading on the page is also a question in the page's FAQ data, with the words
+# under the heading as its answer, so the visible answers and their data copies always change together.
+# ---------------------------------------------------------------------------
+
+PLA_SLUG = "purchased-life-annuity"
+PLA_PATH = f"/{PLA_SLUG}/"
+PLA_URL = f"{SITE}{PLA_PATH}"
+PLA_PUBLISHED = "2026-12-28"
+PLA_MODIFIED = PLA_PUBLISHED
+PLA_READ = "28 December 2026"
+PLA_TITLE = "What is a purchased life annuity, how is it taxed, and can it reduce inheritance tax?"
+PLA_SHORT_TITLE = "Purchased life annuity: tax and inheritance tax"
+PLA_SEO_TITLE = "Purchased life annuity: tax and inheritance tax (UK)"
+PLA_DESC = ("What a purchased life annuity is, how each payment is taxed in the UK, and why the price leaves your "
+            "estate for inheritance tax at once. With a dated example.")
+PLA_CSS = "ul.notes li{color:var(--muted);font-size:.95rem;margin:.45em 0;overflow-wrap:anywhere}\n"
+PLA_END = "Tax rules can change, and how they apply depends on your own circumstances."
+
+
+def pla_parse():
+    """Read data/pla_article.md and return blocks: (kind, payload)."""
+    raw = open(os.path.join(HERE, "data", "pla_article.md"), encoding="utf-8").read()
+    parts = [b.strip("\n") for b in raw.split("\n\n") if b.strip()]
+    assert parts[0] == "# " + PLA_TITLE, parts[0]
+    blocks = []
+    for b in parts[1:]:
+        lines = b.split("\n")
+        if b.startswith("By Steve Hunt"):
+            continue
+        if b.startswith("**The short answer.**"):
+            blocks.append(("short", b[len("**The short answer.**"):].strip()))
+        elif b.startswith("## "):
+            blocks.append(("h2", b[3:].strip()))
+        elif all(l.startswith("- ") for l in lines):
+            blocks.append(("ul", [l[2:] for l in lines]))
+        else:
+            assert len(lines) == 1, b
+            blocks.append(("p", b))
+    return blocks
+
+
+def pla_short_answer():
+    return [t for k, t in pla_parse() if k == "short"][0]
+
+
+def pla_faq(blocks):
+    """The headline question with the short answer, then one question for each question heading on the page."""
+    faq = [(PLA_TITLE, cmci_plain(pla_short_answer()))]
+    q, ans = None, []
+    for k, t in blocks + [("h2", "")]:
+        if k == "h2":
+            if q and ans:
+                faq.append((q, " ".join(ans)))
+            ans = []
+            q = t[:t.rindex("?") + 1] if "?" in t else None
+        elif q and k in ("p", "ul"):
+            for x in (t if isinstance(t, list) else [t]):
+                if not x.startswith(PLA_END):
+                    ans.append(cmci_plain(x))
+    assert len(faq) == 15, len(faq)
+    return faq
+
+
+def pla_related_html():
+    vt = {v["slug"]: v["title"] for v in VIDEOS}
+    gt = {g["slug"]: g["title"] for g in GUIDES}
+    more = [f'<a href="/equity-release-and-inheritance-tax/">{esc(vt["equity-release-and-inheritance-tax"])}</a>',
+            f'<a href="/equity-release-and-inheritance-tax/guide/">{esc(gt["equity-release-and-inheritance-tax/guide"])}</a>',
+            f'<a href="/smart-home-income-plan/">{esc(vt["smart-home-income-plan"])}</a>',
+            f'<a href="{NEOIA_PATH}">{esc(NEOIA_TITLE)}</a>',
+            f'<a href="/whole-of-life-assurance/guide/">{esc(gt["whole-of-life-assurance/guide"])}</a>',
+            f'<a href="/what-is-a-nominees-annuity/">{esc(V7_TITLE)}</a>']
+    return ('<div class="related"><p><strong>More on this site:</strong> ' + " &middot; ".join(more) + '</p></div>')
+
+
+def pla_ld(faq, short):
+    url = PLA_URL
+    cites, notes = [], False
+    for k, t in pla_parse():
+        if k == "h2":
+            notes = (t == "Technical notes")
+        elif notes and k == "ul":
+            for x in t:
+                for m in _CMCI_LINK.finditer(x):
+                    if m.group(2).startswith("http") and m.group(2) not in [c["url"] for c in cites]:
+                        cites.append({"@type": "CreativeWork", "name": m.group(1), "url": m.group(2)})
+    page = {
+        "@type": ["WebPage", "Article"],
+        "@id": url, "url": url, "name": PLA_TITLE, "headline": PLA_TITLE,
+        "description": PLA_DESC, "abstract": cmci_plain(short),
+        "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": PLA_PUBLISHED, "dateModified": PLA_MODIFIED, "lastReviewed": PLA_PUBLISHED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Purchased life annuity", "Inheritance tax", "Income tax on annuities", "Savings income",
+                   "Immediate needs annuity", "Normal expenditure out of income", "Associated operations")],
+        "keywords": "purchased life annuity, PLA, purchased life annuity tax, capital element, savings income, "
+                    "inheritance tax, IHT, seven-year rule, guarantee period, capital protection, value protection, "
+                    "normal expenditure out of income, section 21(3), section 263, Statement of Practice E4, "
+                    "immediate needs annuity, care fees annuity, 6 April 2027",
+        "citation": cites,
+        "relatedLink": [f"{SITE}/equity-release-and-inheritance-tax/", f"{SITE}/smart-home-income-plan/", NEOIA_URL,
+                        f"{SITE}/whole-of-life-assurance/guide/", f"{SITE}/what-is-a-nominees-annuity/"],
+    }
+    faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
+             "mainEntity": [{"@type": "Question", "name": q,
+                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+
+
+def pla_home_html():
+    return f'<p><a href="{PLA_PATH}">{esc(PLA_TITLE)}</a> {esc(PLA_DESC)}</p>\n'
+
+
+def pla_page():
+    blocks = pla_parse()
+    short = pla_short_answer()
+    faq = pla_faq(blocks)
+    assert len(PLA_SEO_TITLE) <= 60 and len(PLA_DESC) <= 160, (len(PLA_SEO_TITLE), len(PLA_DESC))
+    published = nice_date(date.fromisoformat(PLA_PUBLISHED))
+    out, toc = [], []
+    notes = False
+    for k, t in blocks:
+        if k == "short":
+            out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
+            out.append('@@TOC@@')
+        elif k == "h2":
+            hid = slugify(t)
+            notes = (t == "Technical notes")
+            toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
+            out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
+        elif k == "ul":
+            cls = ' class="notes"' if notes else ""
+            out.append(f"<ul{cls}>" + "".join(f"<li>{_cmci_inline(x)}</li>" for x in t) + "</ul>")
+        elif notes:
+            out.append(f'<p class="note"><strong>{esc(t)}</strong></p>')
+        else:
+            out.append(f"<p>{_cmci_inline(t)}</p>")
+    toc_block = ('<nav class="toc" aria-label="On this page">\n<p>On this page</p>\n<ol>\n' + "\n".join(toc)
+                 + '\n</ol>\n</nav>')
+    body = "\n".join(toc_block if x == "@@TOC@@" else x for x in out)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(PLA_SEO_TITLE)}</title>
+<meta name="description" content="{esc(PLA_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{PLA_URL}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(PLA_TITLE)}">
+<meta property="og:description" content="{esc(PLA_DESC)}">
+<meta property="og:url" content="{PLA_URL}">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="{PLA_PUBLISHED}">
+<meta property="article:modified_time" content="{PLA_MODIFIED}">
+<meta name="twitter:card" content="summary">
+<style>{CSS}{NEOI_CSS}{PLA_CSS}</style>
+{ld_script(pla_ld(faq, short))}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">Purchased life annuity &middot; Explained</p>
+<h1>{esc(PLA_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {PLA_READ}</p>
+{body}
+{pla_related_html()}
+</article>
+{author_box()}
+<p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This page describes the law and HMRC's published position as at {PLA_READ}, which can change. Mrs Miggins is a made-up example. Her numbers come from an insurance company's illustration dated 12 October 2026, and the rates in the illustration have expired.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+for _v in VIDEOS:
+    if _v["slug"] in ("equity-release-and-inheritance-tax", "smart-home-income-plan"):
+        _v["related"] = _v["related"] + [("Purchased life annuities explained", PLA_SLUG, PLA_TITLE)]
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(PLA_PUBLISHED)),
+                           "A new page was published. No answers changed.", [
+    (PLA_SLUG, [
+        "Published: What is a purchased life annuity, how is it taxed, and can it reduce inheritance tax? The page sets "
+        "out the income tax rules, the change due on 6 April 2027, the inheritance tax position on purchase and on death, "
+        "the rules for gifts out of surplus income and for life assurance on the same life, a dated example and technical "
+        "notes.",
+    ]),
+    ("equity-release-and-inheritance-tax", [
+        "A link to the new purchased life annuity page was added under the related links. No answers changed.",
+    ]),
+    ("smart-home-income-plan", [
+        "A link to the new purchased life annuity page was added under the related links. No answers changed.",
+    ]),
+]))
+TODAY = max(TODAY, date.fromisoformat(PLA_PUBLISHED))
+
+
+# ---------------------------------------------------------------------------
 # Video watch pages (added 25 December 2026).
 # Google lists a video in its video results only when the video sits on a page whose main purpose is to show that one
 # video. Search Console reported "Video isn't on a watch page" for ten of the eleven full pages, and the re-check failed
@@ -7934,6 +8143,7 @@ def sitemap():
             + [(NALG_URL, NALG_MODIFIED)]
             + [(CMCI_URL, CMCI_MODIFIED)]
             + [(SVJ_URL, SVJ_MODIFIED)]
+            + [(PLA_URL, PLA_MODIFIED)]
             + [(ABOUT_URL, ABOUT_MODIFIED.isoformat())]
             + [(IDEAS_URL, IDEAS_MODIFIED)]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
@@ -7988,7 +8198,8 @@ def llms_txt():
               f"- [{NEOIA_TITLE}]({NEOIA_URL}): {NEOIA_DESC}",
               f"- [{NALG_TITLE}]({NALG_URL}): {nalg_short_answer()}",
               f"- [{CMCI_TITLE}]({CMCI_URL}): {cmci_plain(cmci_short_answer())}",
-              f"- [{SVJ_TITLE}]({SVJ_URL}): {cmci_plain(svj_short_answer())}"]
+              f"- [{SVJ_TITLE}]({SVJ_URL}): {cmci_plain(svj_short_answer())}",
+              f"- [{PLA_TITLE}]({PLA_URL}): {cmci_plain(pla_short_answer())}"]
     lines += ["", "## Ideas and names, with dates", "",
               f"- [{IDEAS_TITLE}]({IDEAS_URL}): " + IDEAS_SHORT.rsplit(" Each entry below", 1)[0] + " Each idea links to the original and to a dated Wayback Machine copy."]
     lines += [
@@ -8049,6 +8260,7 @@ def main():
     write(f"{NALG_SLUG}/index.html", nalg_page())
     write(f"{CMCI_SLUG}/index.html", cmci_page())
     write(f"{SVJ_SLUG}/index.html", svj_page())
+    write(f"{PLA_SLUG}/index.html", pla_page())
     if INCLUDE_NAR:
         for _, _, ks in NAR_FAQ:
             for k in ks:
