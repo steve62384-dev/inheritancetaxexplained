@@ -109,6 +109,9 @@ FCA_EADON = "https://register.fca.org.uk/s/search?q=816029&type=Companies"
 FCA_TUTO = "https://register.fca.org.uk/s/search?q=492514&type=Companies"
 CH_ARTHUR_RAYMOND = "https://find-and-update.company-information.service.gov.uk/company/15189672"
 CH_ARTHUR_RAYMOND_OFFICERS = CH_ARTHUR_RAYMOND + "/officers"
+CII_MEMBER_SEARCH = "https://www.cii.co.uk/membership/member-search/"
+ABOUT_PHOTO = "steve-hunt-acii-tep.jpg"  # Steve's one standard photo, the same picture as on YouTube and LinkedIn
+ABOUT_PHOTO_ALT = "Steve Hunt ACII TEP, Chartered Insurance Risk Manager and Trust and Estate Practitioner, the author of Inheritance Tax Explained"
 TUTO_WOL_PAGE = "https://www.tuto.org.uk/whole-of-life-insurance-inheritance-tax/"  # Tuto's own page, which names Steve as its adviser (hidden data only)
 TODAY = date(2026, 10, 3)
 
@@ -3963,7 +3966,7 @@ def pp_mention_html(slug):
     return (f'<p>Standard Life referred to Steve Hunt\'s work on nominees\' annuities in '
             f'<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">Professional Paraplanner, '
             f'10 December 2026</a>.</p>\n')
-ABOUT_MODIFIED = max(TODAY, date(2026, 12, 27))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record; 27 Dec: where to check, and who Steve works through
+ABOUT_MODIFIED = max(TODAY, date(2026, 12, 28))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record; 27 Dec: where to check, and who Steve works through
 
 
 def about_page():
@@ -4007,6 +4010,10 @@ def about_page():
         "author": {"@type": "Person", "name": "Neil Jones", "jobTitle": "Senior Technical Engagement Manager, Standard Life"},
         "publisher": {"@type": "Organization", "name": "Professional Paraplanner"},
     }]
+    # 28 Dec 2026: Steve's photo, and where he is based
+    person["image"] = {"@type": "ImageObject", "url": f"{SITE}/images/{ABOUT_PHOTO}", "caption": ABOUT_PHOTO_ALT,
+                       "width": 480, "height": 480}
+    person["homeLocation"] = {"@type": "Place", "name": "South Witham, near Grantham, Lincolnshire, United Kingdom"}
     # 27 Dec 2026: the same person on the public registers, and the firms he works through
     person["sameAs"] = list(person["sameAs"]) + [STEP_PROFILE, FCA_PERSON]
     person["affiliation"] = [
@@ -4057,13 +4064,15 @@ def about_page():
 <p class="kicker">About the author</p>
 <h1>Steve Hunt ACII TEP</h1>
 <p class="byline">Chartered Insurance Risk Manager and Trust and Estate Practitioner &middot; Last updated {nice_date(ABOUT_MODIFIED)}</p>
+<img src="/images/{ABOUT_PHOTO}" alt="{esc(ABOUT_PHOTO_ALT)}" width="160" height="160" style="float:right;width:160px;height:160px;border-radius:50%;margin:0 0 12px 20px">
+<p>Steve Hunt built this website to answer the questions people ask about inheritance tax, in plain English. His aim, in his own words: &ldquo;for you to make your own informed decisions&rdquo;.</p>
 <p>{esc(bio)}</p>
 
 <h2 id="qualifications">Qualifications</h2>
 <ul>
-<li><strong>ACII:</strong> Associate of the Chartered Insurance Institute, the professional body for the insurance and financial planning profession. <a href="{CII_TITLES}" target="_blank" rel="noopener">The Institute's designations and titles</a>.</li>
-<li><strong>Chartered Insurance Risk Manager:</strong> a chartered title awarded by the Chartered Insurance Institute to qualified members. <a href="{CIRM_REGISTER}" target="_blank" rel="noopener">The title on the GOV.UK register of regulated professions</a>.</li>
-<li><strong>TEP:</strong> Trust and Estate Practitioner. Only full members of STEP, the Society of Trust and Estate Practitioners, can use these letters. <a href="{STEP_SITE}" target="_blank" rel="noopener">STEP</a>.</li>
+<li><strong>ACII:</strong> Associate of the Chartered Insurance Institute, the professional body for the insurance and financial planning profession. Steve was elected an Associate on 18 November 2015. <a href="{CII_TITLES}" target="_blank" rel="noopener">The Institute's designations and titles</a>.</li>
+<li><strong>Chartered Insurance Risk Manager:</strong> a chartered title awarded by the Chartered Insurance Institute to qualified members. The Institute awarded Steve the title on 12 April 2016. <a href="{CIRM_REGISTER}" target="_blank" rel="noopener">The title on the GOV.UK register of regulated professions</a>.</li>
+<li><strong>TEP:</strong> Trust and Estate Practitioner. Only full members of STEP, the Society of Trust and Estate Practitioners, can use these letters. Steve has been a full member of STEP since 18 March 2026. <a href="{STEP_SITE}" target="_blank" rel="noopener">STEP</a>.</li>
 </ul>
 
 <h2 id="check">Where to check these facts</h2>
@@ -4071,6 +4080,7 @@ def about_page():
 <ul>
 <li><strong>STEP:</strong> the STEP Directory lists Mr Stephen Hunt as a full member (TEP), with Raven Wealth as his firm. <a href="{STEP_PROFILE}" target="_blank" rel="noopener me">Stephen Hunt in the STEP Directory</a>.</li>
 <li><strong>The Financial Conduct Authority:</strong> the Financial Services Register lists Stephen Hunt, known as Steve, at Eadon &amp; Co Ltd, the firm that trades as Raven Wealth, and records his membership of the Chartered Insurance Institute. <a href="{esc(FCA_PERSON)}" target="_blank" rel="noopener me">Stephen Hunt on the Financial Services Register</a>.</li>
+<li><strong>The Chartered Insurance Institute:</strong> the Institute's member search lists Mr Stephen Hunt as a Chartered Insurance Risk Manager, with the designation ACII, in the Insurance Institute of Peterborough. Type in Stephen Hunt: <a href="{CII_MEMBER_SEARCH}" target="_blank" rel="noopener">the Chartered Insurance Institute's member search</a>.</li>
 </ul>
 
 <h2 id="firms">Who Steve works through</h2>
@@ -4082,7 +4092,8 @@ def about_page():
 </ul>
 
 <h2 id="experience">Experience</h2>
-<p>Steve has worked in UK financial services since 1980, in pensions, protection and estate planning. Where an answer on this site draws on that experience rather than on the law or HMRC's published guidance, its source is labelled Steve's experience.</p>
+<p>Steve started at MGM Assurance in 1980. He went on to senior pensions roles at William M Mercer, Reed International, Varity Holdings, P&amp;G Bland and Pearl Assurance. He has served as a pension scheme trustee. Steve then moved into advising on annuities, drawdown, pension transfers and retirement income. He joined Raven Wealth in January 2022. He is based in South Witham, near Grantham in Lincolnshire.</p>
+<p>Where an answer on this site draws on that experience rather than on the law or HMRC's published guidance, its source is labelled Steve's experience.</p>
 
 <h2 id="writing">What he writes about here</h2>
 <p>Plain English explanations of UK inheritance tax: the April 2027 change that brings unused pension funds into the estate, the nominees' annuity, whole of life assurance and trusts. Each subject has a page built around a video, with its key facts, the questions it answers and a full transcript. The biggest subjects also have a guide that answers every question, each answer with its sources.</p>
