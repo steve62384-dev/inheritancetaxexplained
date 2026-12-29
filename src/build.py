@@ -9267,6 +9267,14 @@ WLR_WHAT = ("Whole of life assurance pays a fixed sum, called the sum assured, w
             "that is, provided the premiums have been paid. The tables on this page show ages 65 to 85 in five year "
             "steps, for one person and for a couple.")
 
+# 29 December 2026, asked for by Kim Bascombe (Tuto Money Limited) by email at 08:50 and actioned on Steve's
+# instruction at 11:11: a further note straight after the quotes. RT_AGENCY_NOTE=0 rebuilds the page without it.
+RT_AGENCY_NOTE = os.environ.get("RT_AGENCY_NOTE", "1") == "1"
+WLR_AGENCY_NOTE = ("These quotes are for illustration only and are not advice. A quote in the tables does not "
+                   "mean that Tuto Money Limited holds an active agency with that insurer. An agency is the "
+                   "agreement an adviser firm needs with an insurer before the firm can arrange that insurer's "
+                   "policies.")
+
 WLR_FAQ = [
     ("What is whole of life assurance?",
      "Whole of life assurance pays a fixed sum, called the sum assured, when the person insured dies, whenever that "
@@ -9436,6 +9444,7 @@ def wlr_page():
     ]
     note = (f'<p class="note">{esc(RT_NOQUOTE_NOTE)} The quotes were run before any health questions. Monthly '
             f'premiums are shown to the penny. Yearly figures are 12 monthly premiums, rounded to the nearest pound.</p>')
+    agency = f'\n<p class="note">{esc(WLR_AGENCY_NOTE)}</p>' if RT_AGENCY_NOTE else ''
     body = f"""<h2 id="one-person">Whole of life assurance on one life: £1 million of cover, {esc(RT_MONTH)}</h2>
 <p>Find the age. Each row shows the lowest quote on {RT_NICE} among the four insurers this page follows, and the insurer that gave the lowest quote. Single life cover pays out when the one person insured dies.</p>
 {t1}
@@ -9443,7 +9452,7 @@ def wlr_page():
 <h3 id="every-insurer-one-person">Every insurer's whole of life quote for one person</h3>
 <p>The same quotes, insurer by insurer, in A to Z order. Every insurer was asked on the same terms on the same day.</p>
 {t2}
-{note}
+{note}{agency}
 {sources_html(["q_wlr_2026_12", "steve_rt_method"])}
 
 {_rt_rows_html("each-age", "What does £1 million of whole of life assurance cost at each age?", WLR_ROW_QA_SINGLE, ["q_wlr_2026_12", "steve_rt_method"])}
@@ -9453,7 +9462,7 @@ def wlr_page():
 {t3}
 <h3 id="every-insurer-couple">Every insurer's whole of life quote for a couple</h3>
 {t4}
-{note}
+{note}{agency}
 {sources_html(["q_wlr_2026_12", "steve_rt_method"])}
 
 {_rt_rows_html("each-couple", "What does £1 million of joint life second death cover cost a couple at each age?", WLR_ROW_QA_JOINT, ["q_wlr_2026_12", "steve_rt_method"])}"""
@@ -9799,7 +9808,10 @@ if INCLUDE_RT and RT_CLARIFY:
                     "price and the age, and give both insurers' capital parts at 65 and at 90.",
                     "The answer on Canada Life's tax-free share now gives the one exception in the tables, one "
                     "person of 90."]),
-        (WLR_SLUG, ["The answer on inheritance tax now says 'premiums paid on a policy held in trust'."]),
+        (WLR_SLUG, ["The answer on inheritance tax now says 'premiums paid on a policy held in trust'."]
+                   + (["A note was added under the tables: the quotes are for illustration only and are not "
+                       "advice, and a quote in the tables does not mean that Tuto Money Limited holds an active "
+                       "agency with that insurer."] if RT_AGENCY_NOTE else [])),
     ]))
 
 
