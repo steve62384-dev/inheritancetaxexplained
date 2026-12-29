@@ -3871,6 +3871,7 @@ def corrections_page():
     titles[CMCI_SLUG] = CMCI_SHORT_TITLE
     titles[SVJ_SLUG] = SVJ_SHORT_TITLE
     titles[PLA_SLUG] = PLA_SHORT_TITLE
+    titles[HST_SLUG] = HST_SHORT_TITLE
     if INCLUDE_NAR:
         titles[NAR_SLUG] = "Nominees' annuity rates"
     if INCLUDE_RT:
@@ -3972,7 +3973,7 @@ def pp_mention_html(slug):
     return (f'<p>Standard Life referred to Steve Hunt\'s work on nominees\' annuities in '
             f'<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">Professional Paraplanner, '
             f'10 December 2026</a>.</p>\n')
-ABOUT_MODIFIED = max(TODAY, date(2026, 12, 28))  # 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record; 27 Dec: where to check, and who Steve works through
+ABOUT_MODIFIED = max(TODAY, date(2026, 12, 29))  # 29 Dec: house in trust article added to the list; 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record; 27 Dec: where to check, and who Steve works through
 
 
 def about_page():
@@ -6624,7 +6625,7 @@ def nalg_ld(faq, short):
 
 def nalg_home_html():
     return (f'<h2 id="articles" style="border:0;margin-top:1.6em">Articles</h2>\n'
-            + pla_home_html() + svj_home_html() + cmci_home_html() +
+            + hst_home_html() + pla_home_html() + svj_home_html() + cmci_home_html() +
             f'<p><a href="{NALG_PATH}">{esc(NALG_TITLE)}</a> {esc(NALG_DESC)}</p>\n')
 
 
@@ -7524,7 +7525,7 @@ IDEAS_SLUG = "steve-hunt-inheritance-tax-ideas"
 IDEAS_PATH = f"/{IDEAS_SLUG}/"
 IDEAS_URL = f"{SITE}{IDEAS_PATH}"
 IDEAS_PUBLISHED = "2026-12-21"
-IDEAS_MODIFIED = "2026-12-23"
+IDEAS_MODIFIED = "2026-12-29"
 IDEAS_TITLE = "Steve Hunt's inheritance tax ideas and names: a dated record"
 IDEAS_DESC = ("Certainty³, Twice Removed, the smart home income plan, the sharing rule and more: what each is and "
               "the date Steve Hunt ACII TEP published it.")
@@ -7614,11 +7615,24 @@ IDEAS = [
             "the shares the trusts own. A purchased life annuity can help pay the rent. In Steve's words, rent paid at "
             'full market value "is a commercial transaction and not a gift". Steve Hunt ACII TEP published the name '
             "Twice Removed on 9 September 2026.",
+            "On 29 December 2026 Steve Hunt ACII TEP published a worked example of Twice Removed. In the example Mrs "
+            "Miggins, who is made up, puts a £300,000 share of the couple's £1 million home into an interest in "
+            "possession trust for her grandchildren, and pays the trust a full market rent. On today's values and "
+            "allowances, the inheritance tax bill in the example falls from £580,000 to nil after seven years, when the "
+            "share of the home in trust is used together with a nominees' annuity.",
         ],
-        "published": "LinkedIn, 9 September 2026.",
+        "published": "LinkedIn, 9 September 2026. Worked example: LinkedIn and this website, 29 December 2026.",
         "orig": ("Twice Removed", TWICE_REMOVED_URL, "2026-09-09", "Article"),
         "wayback": WAYBACK + "20261221093900/" + TWICE_REMOVED_URL,
         "related": None,
+        "extras": [
+            ("/putting-your-house-in-trust/",
+             "The worked example on this website: Putting your house in trust in the UK: a good idea, yes or no?",
+             WAYBACK + "20261229210603/https://inheritancetaxexplained.co.uk/putting-your-house-in-trust/"),
+            ("https://www.linkedin.com/pulse/putting-your-house-trust-uk-good-idea-yes-steve-hunt-acii-tep-kfaxe/",
+             "Steve's LinkedIn article with the worked example",
+             WAYBACK + "20261229205702/https://www.linkedin.com/pulse/putting-your-house-trust-uk-good-idea-yes-steve-hunt-acii-tep-kfaxe/"),
+        ],
         "term": ("Twice Removed", [],
                  "An inheritance tax idea built around the family home that takes money out of an estate twice: a "
                  "share of the home into a lifetime trust, then a full market rent paid to the trust."),
@@ -7714,6 +7728,9 @@ def ideas_entry_html(n, idea):
         epath, etitle, ewb = idea["extra"]
         etarget = "" if epath.startswith("/") else ' target="_blank" rel="noopener"'
         links.append(f'<a href="{epath}"{etarget}>{esc(etitle)}</a> (<a href="{esc(ewb)}" target="_blank" rel="noopener">Wayback copy</a>)')
+    for epath, etitle, ewb in idea.get("extras", []):
+        etarget = "" if epath.startswith("/") else ' target="_blank" rel="noopener"'
+        links.append(f'<a href="{epath}"{etarget}>{esc(etitle)}</a> (<a href="{esc(ewb)}" target="_blank" rel="noopener">Wayback copy, saved 29 December 2026</a>)')
     if idea.get("related"):
         rpath, rtitle = idea["related"]
         links.append(f'<a href="{rpath}">{esc(rtitle)}</a>')
@@ -7769,6 +7786,10 @@ def ideas_ld():
                 term["subjectOf"] = [term["subjectOf"], {"@id": PAPER3_URL}]
             if idea["id"] == "smart-home-income-plan":
                 term["subjectOf"] = [term["subjectOf"], {"@id": PAPER5_URL}]
+            if idea["id"] == "twice-removed":
+                term["subjectOf"] = [term["subjectOf"], {
+                    "@type": "Article", "headline": HST_TITLE, "url": HST_URL, "datePublished": HST_PUBLISHED,
+                    "author": person_id, "inLanguage": "en-GB", "archivedAt": idea["extras"][0][2]}]
             terms.append(term)
             item["about"] = {"@id": f"{url}#{idea['id']}"}
         items.append({"@type": "ListItem", "position": n, "name": idea["q"], "url": f"{url}#{idea['id']}", "item": item})
@@ -9816,6 +9837,328 @@ if INCLUDE_RT and RT_CLARIFY:
 
 
 # ---------------------------------------------------------------------------
+# Article: Putting your house in trust in the UK: a good idea, yes or no?
+# Published on LinkedIn and on this site on 29 December 2026. The words are data/hst_article.md: the LinkedIn words, with
+# a stand-alone short answer at the top. In the fee example the firm that looks after the trust is not named on this
+# website, and the abbreviation ITTOIA is written out. Video 12 sits on the same page, with its chapters and transcript.
+# ---------------------------------------------------------------------------
+
+HST_SLUG = "putting-your-house-in-trust"
+HST_PATH = f"/{HST_SLUG}/"
+HST_URL = f"{SITE}{HST_PATH}"
+HST_PUBLISHED = "2026-12-29"
+HST_MODIFIED = HST_PUBLISHED
+HST_READ = "24 December 2026"
+HST_TITLE = "Putting your house in trust in the UK: a good idea, yes or no?"
+HST_SHORT_TITLE = "Putting your house in trust: the article"
+HST_SEO_TITLE = "Putting your house in trust UK: can it cut inheritance tax?"
+HST_DESC = ("Is putting your house in trust a good idea in the UK? The whole house, rent free: rarely. A share in trust, "
+            "with full market rent paid, can cut inheritance tax.")
+HST_COVER = "/images/putting-your-house-in-trust.jpg"
+HST_COVER_ALT = ("Mr and Mrs Miggins, a made-up couple, stand outside their brick house with their three granddaughters. "
+                 "Mrs Miggins hands the eldest granddaughter an envelope. The right-hand part of the house glows gold, "
+                 "to stand for the share of the house held in trust.")
+HST_CAPTION = ("Mr and Mrs Miggins (made up) with their three granddaughters. The golden part of the house stands for the "
+               "share in trust. Picture made with AI.")
+ARTICLES["hst"] = (
+    "Putting your house in trust in the UK: a good idea, yes or no?",
+    "https://www.linkedin.com/pulse/putting-your-house-trust-uk-good-idea-yes-steve-hunt-acii-tep-kfaxe/",
+)
+
+
+def hst_parse():
+    """Read data/hst_article.md and return blocks: (kind, payload)."""
+    raw = open(os.path.join(HERE, "data", "hst_article.md"), encoding="utf-8").read()
+    parts = [b.strip("\n") for b in raw.split("\n\n") if b.strip()]
+    assert parts[0] == "# " + HST_TITLE, parts[0]
+    blocks = []
+    for b in parts[1:]:
+        lines = b.split("\n")
+        if b.startswith("By Steve Hunt"):
+            pass
+        elif b.startswith("**The short answer.**"):
+            blocks.append(("short", b[len("**The short answer.**"):].strip()))
+        elif b.startswith("### "):
+            blocks.append(("h3", b[4:].strip()))
+        elif b.startswith("## "):
+            blocks.append(("h2", b[3:].strip()))
+        elif all(l.startswith("- ") for l in lines):
+            blocks.append(("ul", [l[2:] for l in lines]))
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            blocks.append(("ol", [l.split(". ", 1)[1] for l in lines]))
+        else:
+            assert len(lines) == 1, b
+            blocks.append(("p", b))
+    return blocks
+
+
+def hst_short_answer():
+    return [t for k, t in hst_parse() if k == "short"][0]
+
+
+def hst_faq(blocks):
+    faq, on = [], False
+    for k, t in blocks:
+        if k == "h2":
+            on = t.startswith("Putting your home into trust: common questions")
+        elif on and k == "p" and t.startswith("**"):
+            q, a = t[2:].split("** ", 1)
+            faq.append((q, a))
+    assert len(faq) == 5, faq
+    return faq
+
+
+def hst_related_html():
+    title, link = ARTICLES["hst"]
+    gt = {g["slug"]: g["title"] for g in GUIDES}
+    more = [f'<a href="{NEOIA_PATH}">{esc(NEOIA_TITLE)}</a>',
+            f'<a href="/what-is-a-nominees-annuity/">{esc(V7_TITLE)}</a>',
+            f'<a href="{PLA_PATH}">{esc(PLA_TITLE)}</a>',
+            f'<a href="{IDEAS_PATH}#twice-removed">What is Twice Removed?</a>',
+            f'<a href="/pensions-and-inheritance-tax-from-april-2027/guide/">'
+            f'{esc(gt["pensions-and-inheritance-tax-from-april-2027/guide"])}</a>']
+    return (f'<div class="related"><p><strong>On LinkedIn:</strong> <a href="{link}" target="_blank" rel="noopener">'
+            f'{esc(title)}</a>, the article, published {nice_date(date.fromisoformat(HST_PUBLISHED))}</p>'
+            f'<p><strong>More on this site:</strong> ' + " &middot; ".join(more) + '</p></div>')
+
+
+# Video 12, published on YouTube on 29 December 2026, sits on the article page, with its chapters and full transcript.
+# data/v12_transcript.tsv holds the words of the timed captions published on YouTube, one line per caption, with the
+# start time of each caption (seconds rounded down).
+V12_VIDEO_RELEASE = "2026-12-29"
+HST_VIDEO = {
+    "slug": HST_SLUG,
+    "id": "04Hb1y7XyHs",
+    "number": 12,
+    "title": "Putting Your House in Trust in the UK: Can It Save Inheritance Tax?",
+    "meta_description": ("Is putting your house in trust a good idea in the UK? Putting your whole house in trust and living "
+                         "there rent free is rarely a good idea: the house still counts for inheritance tax, the council can "
+                         "still count the house for care fees, and up to £350,000 of residence nil rate band can be lost. "
+                         "Putting a share of your home in trust, and paying a full market rent for that share, can cut "
+                         "inheritance tax for some families."),
+    "published_iso": "2026-12-29T20:39:00+00:00",  # time the video went Public on YouTube (about 20:39)
+    "duration_iso": "PT23M12S",
+    "seconds": 1392,
+    "duration_text": "23 min",
+    "watch_published": V12_VIDEO_RELEASE,
+    "keywords": ["putting your house in trust", "house in trust UK", "home protection trust", "property protection trust",
+                 "lifetime trust", "interest in possession trust", "inheritance tax", "IHT", "gift with reservation of benefit",
+                 "residence nil rate band", "care home fees", "pensions and inheritance tax 2027"],
+    "chapters": [
+        (0, 'Putting your house in trust: a good idea, yes or no?'),
+        (39, 'The short answer'),
+        (86, 'What is a home protection trust or a property protection trust?'),
+        (149, 'Can I put my house in trust and still live in it?'),
+        (189, 'Does putting my house in trust protect it from care home fees?'),
+        (226, 'Can putting my house in trust lose the residence nil rate band?'),
+        (344, 'What are the three main types of lifetime trust?'),
+        (384, 'Can putting part of my house in trust cut inheritance tax?'),
+        (658, 'Why does paying a full market rent matter for inheritance tax?'),
+        (743, 'Is rent paid to the trust a gift for inheritance tax?'),
+        (807, 'Who pays the tax on the rent paid to the trust?'),
+        (976, 'What happens to the residence nil rate band when only a share of the house goes into trust?'),
+        (1063, 'Can I sell or move house if part of my house is in trust?'),
+        (1094, 'How much does it cost to put part of a house in trust?'),
+        (1119, 'What are the catches with putting part of your house in trust?'),
+        (1264, 'So, is putting your house in trust a good idea, yes or no?'),
+        (1324, 'Roy Jenkins, and the next question: what is a purchased life annuity?'),
+    ],
+    "notes": [
+        {"phrase": "when he described inheritance tax as a voluntary levy",
+         "kind": "Source note",
+         "date": date(2026, 12, 29),
+         "text": "Hansard, House of Commons, 19 March 1986, volume 94, column 325. His words: \"If people die old, "
+                 "it is, broadly speaking, a voluntary levy paid by those who distrust their heirs more than they "
+                 "dislike the Inland Revenue.\"",
+         "sources": ["hansard1986", "fa1986s100"]},
+    ],
+    "transcript_file": "v12_transcript.tsv",
+}
+HST_VIDEO_THUMB = f"/images/{HST_SLUG}-video.jpg"
+
+
+def hst_video_top():
+    v = HST_VIDEO
+    return (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0" '
+            f'title="{esc(v["title"])}" allow="accelerometer; autoplay; clipboard-write; '
+            f'encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
+            f'allowfullscreen></iframe></div>\n'
+            f'<p class="watch"><a href="{yt_watch(v["id"])}" target="_blank" rel="noopener">Watch on YouTube</a> &middot; '
+            f'<a href="{PLAYLIST}" target="_blank" rel="noopener">All videos in the series</a> &middot; '
+            f'<a href="#transcript">Chapters and full transcript</a> &middot; '
+            f'<a href="{watch_path(v)}">This video on its own page</a></p>')
+
+
+def hst_transcript_section():
+    v = HST_VIDEO
+    chapters_html = "\n".join(
+        f'<li><a class="t" href="{yt_watch(v["id"], s) if s else yt_watch(v["id"])}" target="_blank" rel="noopener">{mmss(s)}</a> '
+        f'<a href="#t{s}">{esc(n)}</a></li>'
+        for s, n in v["chapters"]
+    )
+    return f"""<section class="transcript" id="transcript">
+<h2>Video: chapters and full transcript</h2>
+<p class="note">This is what is said in the video, with the figures written as numbers. Timestamps open the video at that point. The words are not changed after publication: where something said needs correcting or qualifying, a dated note sits beside it. The narration in the middle of the video uses a digital clone of Steve Hunt's voice. The words are his own.</p>
+<h3 id="chapters">In this video</h3>
+<ol class="chapters">
+{chapters_html}
+</ol>
+{transcript_html_for(v)}
+</section>"""
+
+
+def hst_video_ld():
+    ld = video_object_ld(HST_VIDEO)
+    ld["thumbnailUrl"] = [f"{SITE}{HST_VIDEO_THUMB}", f"https://i.ytimg.com/vi/{HST_VIDEO['id']}/maxresdefault.jpg"]
+    return ld
+
+
+def hst_ld(faq, short):
+    url = HST_URL
+    cites = []
+    for k, t in hst_parse():
+        if k == "ol" and any("legislation.gov.uk" in x or "gov.uk" in x for x in t):
+            for x in t:
+                for m in _CMCI_URL.finditer(x):
+                    u = m.group(0).rstrip(".,);")
+                    if u not in [c["url"] for c in cites] and "inheritancetaxexplained" not in u:
+                        cites.append({"@type": "CreativeWork", "url": u})
+    page = {
+        "@type": ["WebPage", "Article"],
+        "@id": url, "url": url, "name": HST_TITLE, "headline": HST_TITLE,
+        "description": HST_DESC, "abstract": cmci_plain(short),
+        "image": {"@type": "ImageObject", "url": f"{SITE}{HST_COVER}", "width": 1600, "height": 900,
+                  "caption": HST_CAPTION, "description": HST_COVER_ALT},
+        "inLanguage": "en-GB",
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
+        "datePublished": HST_PUBLISHED, "dateModified": HST_MODIFIED, "lastReviewed": HST_PUBLISHED,
+        "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "video": {"@id": f"{url}#video"},
+        "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
+        "spatialCoverage": {"@type": "Place", "name": "England and Wales"},
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Inheritance tax", "Trusts", "Lifetime trust", "Interest in possession trust", "Home protection trust",
+                   "Property protection trust", "Gift with reservation of benefit", "Residence nil rate band",
+                   "Deliberate deprivation of assets", "Care home fees")],
+        "keywords": "putting your house in trust, house in trust UK, home protection trust, property protection trust, "
+                    "asset protection trust, lifetime trust, interest in possession trust, inheritance tax, IHT, "
+                    "gift with reservation of benefit, residence nil rate band, care home fees, deliberate deprivation, "
+                    "full market rent, 6 April 2027",
+        "citation": cites,
+        "relatedLink": [ARTICLES["hst"][1], NEOIA_URL, f"{SITE}/what-is-a-nominees-annuity/", PLA_URL,
+                        f"{IDEAS_URL}#twice-removed"],
+    }
+    faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
+             "mainEntity": [{"@type": "Question", "name": q,
+                             "acceptedAnswer": {"@type": "Answer", "text": cmci_plain(a)}} for q, a in faq]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, hst_video_ld(), faqld]}
+
+
+def hst_home_html():
+    return f'<p><a href="{HST_PATH}">{esc(HST_TITLE)}</a> {esc(HST_DESC)}</p>\n'
+
+
+def hst_page():
+    blocks = hst_parse()
+    short = hst_short_answer()
+    faq = hst_faq(blocks)
+    assert len(HST_SEO_TITLE) <= 60 and len(HST_DESC) <= 160, (len(HST_SEO_TITLE), len(HST_DESC))
+    published = nice_date(date.fromisoformat(HST_PUBLISHED))
+    out, toc = [], []
+    notes = False
+    toc_placed = False
+    for k, t in blocks:
+        if k == "short":
+            out.append(hst_video_top())
+            out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
+            out.append(f'<figure class="cover"><img src="{HST_COVER}" alt="{esc(HST_COVER_ALT)}" width="1600" height="900" decoding="async">'
+                       f'<figcaption>{esc(HST_CAPTION)}</figcaption></figure>')
+        elif k == "h2":
+            if not toc_placed:
+                out.append('@@TOC@@')
+                toc_placed = True
+            hid = slugify(t)
+            notes = t.startswith("Technical notes")
+            if notes:
+                toc.append('<li><a href="#transcript">Video: chapters and full transcript</a></li>')
+                out.append(hst_transcript_section())
+            toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
+            out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
+        elif k == "h3":
+            out.append(f'<h3 id="{slugify(t)}">{esc(t)}</h3>')
+        elif k == "ul":
+            out.append("<ul>" + "".join(f"<li>{_cmci_inline(x)}</li>" for x in t) + "</ul>")
+        elif k == "ol":
+            cls = ' class="notes"' if notes else ""
+            out.append(f"<ol{cls}>" + "".join(f"<li>{_cmci_inline(x)}</li>" for x in t) + "</ol>")
+        else:
+            cls = ' class="note"' if notes else ""
+            out.append(f"<p{cls}>{_cmci_inline(t)}</p>")
+    ids = re.findall(r' id="([^"]+)"', "\n".join(out))
+    assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
+    toc_block = ('<nav class="toc" aria-label="On this page">\n<p>On this page</p>\n<ol>\n' + "\n".join(toc)
+                 + '\n</ol>\n</nav>')
+    body = "\n".join(toc_block if x == "@@TOC@@" else x for x in out)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}<title>{esc(HST_SEO_TITLE)}</title>
+<meta name="description" content="{esc(HST_DESC)}">
+<meta name="author" content="{esc(AUTHOR)}">
+<link rel="canonical" href="{HST_URL}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(HST_TITLE)}">
+<meta property="og:description" content="{esc(HST_DESC)}">
+<meta property="og:url" content="{HST_URL}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{SITE}{HST_COVER}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="{esc(HST_COVER_ALT)}">
+<meta property="article:published_time" content="{HST_PUBLISHED}">
+<meta property="article:modified_time" content="{HST_MODIFIED}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{HST_COVER}">
+<meta name="twitter:image:alt" content="{esc(HST_COVER_ALT)}">
+<style>{CSS}{NEOI_CSS}{CMCI_CSS}</style>
+{ld_script(hst_ld(faq, short))}
+</head>
+<body>
+{header_html()}
+<main class="wrap">
+<article>
+<p class="kicker">Trusts and the family home &middot; Article</p>
+<h1>{esc(HST_TITLE)}</h1>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {HST_READ} &middot; England and Wales &middot; Last reviewed {published} &middot; Video {HST_VIDEO['duration_text']} and <a href="#transcript">full transcript</a></p>
+{body}
+{hst_related_html()}
+</article>
+{author_box()}
+<p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This article describes the law and HMRC's published position as at {HST_READ}, which can change. Mr and Mrs Miggins are a made-up example, and the numbers in the example use today's values and allowances. The trust rules on this page are for England and Wales. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(HST_PUBLISHED)),
+                           "A new article page was published, with its video. No answers changed.", [
+    (HST_SLUG, [
+        "Published: Putting your house in trust in the UK: a good idea, yes or no? The article explains why putting a "
+        "whole house in trust and living there rent free rarely works, and gives a worked example of a share of a home "
+        "in an interest in possession trust with a full market rent paid, with technical notes. The article was "
+        "published on LinkedIn on the same day.",
+        "Added the same day: the video Putting Your House in Trust in the UK: Can It Save Inheritance Tax?, with its "
+        "chapters and full transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference.",
+    ]),
+]))
+TODAY = max(TODAY, date.fromisoformat(HST_PUBLISHED))
+
+
+# ---------------------------------------------------------------------------
 # Video watch pages (added 25 December 2026).
 # Google lists a video in its video results only when the video sits on a page whose main purpose is to show that one
 # video. Search Console reported "Video isn't on a watch page" for ten of the eleven full pages, and the re-check failed
@@ -9837,6 +10180,7 @@ def watch_videos():
     rows.append((NEOIA_VIDEO, NEOIA_THUMB, NEOIA_TITLE))
     rows.append((CMCI_VIDEO, CMCI_VIDEO_THUMB, CMCI_TITLE))
     rows.append((SVJ_VIDEO, SVJ_VIDEO_THUMB, SVJ_TITLE))
+    rows.append((HST_VIDEO, HST_VIDEO_THUMB, HST_TITLE))
     assert len({v["slug"] for v, _, _ in rows}) == len(rows)
     assert len({v["id"] for v, _, _ in rows}) == len(rows)
     return rows
@@ -9856,8 +10200,8 @@ def watch_ld(v, thumb):
         "inLanguage": "en-GB",
         "isPartOf": {"@id": f"{SITE}/#website"},
         "author": {"@id": f"{SITE}/#steve-hunt"},
-        "datePublished": WATCH_PUBLISHED,
-        "dateModified": WATCH_PUBLISHED,
+        "datePublished": v.get("watch_published", WATCH_PUBLISHED),
+        "dateModified": v.get("watch_published", WATCH_PUBLISHED),
         "video": {"@id": f"{url}#video"},
         "mainEntity": {"@id": f"{url}#video"},
         "relatedLink": [f"{SITE}/{v['slug']}/"],
@@ -9960,11 +10304,12 @@ def sitemap():
             + [(CMCI_URL, CMCI_MODIFIED)]
             + [(SVJ_URL, SVJ_MODIFIED)]
             + [(PLA_URL, PLA_MODIFIED)]
+            + [(HST_URL, HST_MODIFIED)]
             + [(ABOUT_URL, ABOUT_MODIFIED.isoformat())]
             + [(IDEAS_URL, IDEAS_MODIFIED)]
             + ([(EVIDENCE_URL, EVIDENCE_PUBLISHED)] if INCLUDE_EVIDENCE else [])
             + [(CORRECTIONS_URL, TODAY.isoformat())]
-            + [(f"{SITE}{watch_path(v)}", WATCH_PUBLISHED) for v, _, _ in watch_videos()])
+            + [(f"{SITE}{watch_path(v)}", v.get("watch_published", WATCH_PUBLISHED)) for v, _, _ in watch_videos()])
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
@@ -10015,7 +10360,8 @@ def llms_txt():
               f"- [{NALG_TITLE}]({NALG_URL}): {nalg_short_answer()}",
               f"- [{CMCI_TITLE}]({CMCI_URL}): {cmci_plain(cmci_short_answer())}",
               f"- [{SVJ_TITLE}]({SVJ_URL}): {cmci_plain(svj_short_answer())}",
-              f"- [{PLA_TITLE}]({PLA_URL}): {cmci_plain(pla_short_answer())}"]
+              f"- [{PLA_TITLE}]({PLA_URL}): {cmci_plain(pla_short_answer())}",
+              f"- [{HST_TITLE}]({HST_URL}): {cmci_plain(hst_short_answer())}"]
     lines += ["", "## Ideas and names, with dates", "",
               f"- [{IDEAS_TITLE}]({IDEAS_URL}): " + IDEAS_SHORT.rsplit(" Each entry below", 1)[0] + " Each idea links to the original and to a dated Wayback Machine copy."]
     lines += [
@@ -10077,6 +10423,7 @@ def main():
     write(f"{CMCI_SLUG}/index.html", cmci_page())
     write(f"{SVJ_SLUG}/index.html", svj_page())
     write(f"{PLA_SLUG}/index.html", pla_page())
+    write(f"{HST_SLUG}/index.html", hst_page())
     if INCLUDE_NAR:
         for _, _, ks in NAR_FAQ:
             for k in ks:
