@@ -9587,7 +9587,7 @@ def rth_ld():
         "about": [{"@type": "Thing", "name": n} for n in
                   ("Annuity rates", "Pension annuity", "Nominees' annuity", "Purchased life annuity",
                    "Whole of life assurance", "Inheritance tax")],
-        "hasPart": [{"@type": "Dataset", "@id": f"{u}#dataset", "name": f"{n}", "url": u} for n, u in parts],
+        "hasPart": [{"@type": "WebPage", "@id": u, "name": f"{n}", "url": u} for n, u in parts],
         "mainEntity": {"@type": "ItemList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "url": u} for i, (n, u) in enumerate(parts)]},
     }
