@@ -121,4 +121,15 @@
       <video:publication_date>2026-12-22T14:05:00+00:00</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://inheritancetaxexplained.co.uk/watch/putting-your-house-in-trust/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://inheritancetaxexplained.co.uk/images/putting-your-house-in-trust-video.jpg</video:thumbnail_loc>
+      <video:title>Putting Your House in Trust in the UK: Can It Save Inheritance Tax?</video:title>
+      <video:description>Is putting your house in trust a good idea in the UK? Putting your whole house in trust and living there rent free is rarely a good idea: the house still counts for inheritance tax, the council can still count the house for care fees, and up to £350,000 of residence nil rate band can be lost. Putting a share of your home in trust, and paying a full market rent for that share, can cut inheritance tax for some families.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/04Hb1y7XyHs</video:player_loc>
+      <video:duration>1392</video:duration>
+      <video:publication_date>2026-12-29T20:39:00+00:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
