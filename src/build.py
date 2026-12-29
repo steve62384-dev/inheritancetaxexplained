@@ -8125,6 +8125,14 @@ RT_MONTH = "December 2026"
 RT_YM = "2026-12"
 RT_PUBLISHED = os.environ.get("RT_PUBLISHED", "2026-12-28")  # set to the real go-live date when published
 RT_NEXT = NAR_NEXT                # second Wednesday of each month, the same day as the nominees' annuity table
+# Wording clarifications from the five AI check of the live pages (28 December 2026).
+# Live on 29 December 2026 on Steve's yes (06:46). RT_CLARIFY=0 rebuilds the pages as they were on 28 December.
+RT_CLARIFY = os.environ.get("RT_CLARIFY", "1") == "1"
+RT_CLARIFY_DATE = os.environ.get("RT_CLARIFY_DATE", "2026-12-29")
+RT_ROUND_NOTE = (" Each figure is worked out from the pence, so a sum done with the rounded figures can be £1 out."
+                 if RT_CLARIFY else "")
+RT_TERMS_NOTE = (" The terms of each annuity count as well as the price and the age, so two insurers' illustrations "
+                 "can show slightly different capital parts for the same age." if RT_CLARIFY else "")
 RT_HUB_SLUG = "rates"
 PAR_SLUG = "pension-annuity-rates"
 PLR_SLUG = "purchased-life-annuity-rates"
@@ -8300,10 +8308,11 @@ RT_UPDATE_ANSWER = (f"Once a month, using the same ages and the same terms each 
                     f"and JSON files for {RT_MONTH} keep their own addresses.")
 
 
-def _rt_cite(name):
-    return (f"Yes. Please name the source as the {name}, by Steve Hunt ACII TEP, and link to this page. The figures are "
-            f"also free to download as a CSV file and as a JSON file. Cite as: Hunt, S. (2026). {name}: {RT_MONTH}. "
-            f"Inheritance Tax Explained.")
+def _rt_cite(name, hub=False):
+    dl = ("Each table's figures are also free to download from the table's own page." if (hub and RT_CLARIFY)
+          else "The figures are also free to download as a CSV file and as a JSON file.")
+    return (f"Yes. Please name the source as the {name}, by Steve Hunt ACII TEP, and link to this page. {dl} "
+            f"Cite as: Hunt, S. (2026). {name}: {RT_MONTH}. Inheritance Tax Explained.")
 
 
 RT_CSS = """
@@ -8756,7 +8765,8 @@ def par_page():
         "terms.",
         "Six insurers were asked: Aviva, Canada Life, Just, Legal & General, Scottish Widows and Standard Life.",
         RT_NOQUOTE_NOTE,
-        "Figures on this page are rounded to the nearest pound. The CSV and JSON downloads carry the pence.",
+        "Figures on this page are rounded to the nearest pound. The CSV and JSON downloads carry the pence."
+        + RT_ROUND_NOTE,
         "Rates change often, sometimes every day. These figures are not offers.",
     ]
     toc = [("short-answer", "Pension annuity rates: the short answer"), ("key-facts", "Key facts"),
@@ -8874,6 +8884,8 @@ assert all(_plf[k]["av_cap"] < _plf[k]["av"] for k in _plf)
 assert all((_plf[k]["cl"] < _plf[k]["av_cap"]) == (_plf[k]["cl_cap"] == _plf[k]["cl"]) for k in _plf)
 assert all(_plf[k]["cl"] < _plf[k]["av_after"] for k in _plf if _plf[k]["cl_cap"] == _plf[k]["cl"])
 assert _whole(_plf[65]["av_cap"]) == _whole(_plf[65]["cl_cap"])
+assert [k for k in _plf if _plf[k]["av_cap"] / _plf[k]["av"] > _plf[k]["cl_cap"] / _plf[k]["cl"]] == [90]
+assert _whole(_plf[90]["av_cap"]) != _whole(_plf[90]["cl_cap"])
 _pl70 = _plf[70]
 
 PLR_DESC = (f"{RT_NICE}: £100,000 could buy a 70 year old a purchased life annuity of {_rtp(_pl70['av'])} a year, "
@@ -8897,18 +8909,27 @@ PLR_FAQ = [
     ("How much of a purchased life annuity is tax-free?",
      f"Each payment has two parts. The capital part is your own money coming back, and is free of income tax. The "
      f"income part is the rest, and is taxed as savings income. The capital part is worked out under tax law, from the "
-     f"price paid and from life expectancy tables named in the law. The insurer does not choose the capital part. On "
-     f"{RT_NICE} the capital part of Aviva's income for one person ran from "
+     f"price paid and from life expectancy tables named in the law. The insurer does not choose the capital part. "
+     + (f"The terms of each annuity count as well as the price and the age, because the law values that annuity's own "
+        f"payments. Aviva's quotes include a one year guarantee and Canada Life's include none. At 65 both insurers' "
+        f"illustrations show the same capital part, {_rtp(_plf[65]['av_cap'])} a year. At 90 Aviva's illustration "
+        f"shows {_rtp(_plf[90]['av_cap'])} a year and Canada Life's shows {_rtp(_plf[90]['cl_cap'])}. "
+        if RT_CLARIFY else "") +
+     f"On {RT_NICE} the capital part of Aviva's income for one person ran from "
      f"{_rt_share(_plf[65]['av_cap'], _plf[65]['av'])} of the income at 65 to "
      f"{_rt_share(_plf[90]['av_cap'], _plf[90]['av'])} at 90. As a rule, the older the buyer, the bigger the capital "
      f"part.",
      ["ittoia717", "ittoia720", "ita18", "q_plr_2026_12", "pla_page"]),
-    ("Why is Canada Life's tax-free share bigger than Aviva's?",
+    ("Why is Canada Life's tax-free share bigger than Aviva's at most ages?" if RT_CLARIFY
+     else "Why is Canada Life's tax-free share bigger than Aviva's?",
      f"Because Canada Life's income is lower. At 65 both insurers' illustrations show the same capital part, "
      f"{_rtp(_plf[65]['av_cap'])} a year, for the same £100,000. Canada Life's income at 65 is "
      f"{_rtp(_plf[65]['cl'])} a year and Aviva's is {_rtp(_plf[65]['av'])} a year, so the same "
      f"{_rtp(_plf[65]['av_cap'])} is a bigger share of Canada Life's income. A bigger tax-free share does not mean "
-     f"more money.",
+     f"more money."
+     + (f" The one exception in these tables is one person of 90, where the capital part is "
+        f"{_rt_share(_plf[90]['av_cap'], _plf[90]['av'])} of Aviva's income and "
+        f"{_rt_share(_plf[90]['cl_cap'], _plf[90]['cl'])} of Canada Life's income." if RT_CLARIFY else ""),
      ["ittoia720", "q_plr_2026_12"]),
     ("Why is all of Canada Life's income tax-free at some ages?",
      "For one person of 70, 75, 80 and 85, and for the couples aged 80 and 76, 85 and 81, and 90 and 86, Canada "
@@ -9077,7 +9098,7 @@ def plr_page():
 {ta}
 {_rt_downloads(PLR_CSV_NAME, PLR_JSON_NAME)}
 <h3 id="tax-free-part-one-person">How much of each payment is tax-free for one person?</h3>
-<p>Each payment from a purchased life annuity has a capital part, which is free of income tax, and an income part, which is taxed. The capital part is worked out under tax law, from the price paid and from life expectancy tables named in the law. The insurer does not choose the capital part. The figures in the table are read from each insurer's own illustration dated {RT_NICE}.</p>
+<p>Each payment from a purchased life annuity has a capital part, which is free of income tax, and an income part, which is taxed. The capital part is worked out under tax law, from the price paid and from life expectancy tables named in the law. The insurer does not choose the capital part.{RT_TERMS_NOTE} The figures in the table are read from each insurer's own illustration dated {RT_NICE}.</p>
 {tb}
 {note}
 {sources_html(["q_plr_2026_12", "ittoia717", "ittoia720", "steve_rt_method"])}
@@ -9116,7 +9137,8 @@ def plr_page():
         "The figure after tax: each illustration takes 20% off the income part. Aviva's figure for the year is the "
         "monthly payment after tax, times 12.",
         "Two insurers returned quotes on the quotation system: Aviva and Canada Life.",
-        "Figures on this page are rounded to the nearest pound. The CSV and JSON downloads carry the pence.",
+        "Figures on this page are rounded to the nearest pound. The CSV and JSON downloads carry the pence."
+        + RT_ROUND_NOTE,
         "Rates change often, sometimes every day. These figures are not offers.",
     ]
     toc = [("short-answer", "Purchased life annuity rates: the short answer"), ("key-facts", "Key facts"),
@@ -9306,8 +9328,10 @@ WLR_FAQ = [
      ["q_wlr_2026_12", "eqa2012"]),
     ("How does whole of life assurance help with inheritance tax?",
      "The payout can give a family money to help meet an inheritance tax bill. A suitable trust can keep the policy outside the "
-     "estate of the person insured. The premiums are gifts for inheritance tax, so each premium needs an exemption or "
-     "counts as a lifetime gift. "
+     "estate of the person insured. "
+     + ("Premiums paid on a policy held in trust are gifts for inheritance tax" if RT_CLARIFY
+        else "The premiums are gifts for inheritance tax") +
+     ", so each premium needs an exemption or counts as a lifetime gift. "
      "The whole of life assurance guide on this website answers these questions with the law.",
      ["wol_guide_page"]),
     ("What happens if the insurer fails?",
@@ -9546,7 +9570,7 @@ RTH_FAQ = [
      f"table shows the day the quotes were run. The next update is due on {RT_NEXT}. Each past month's figures will "
      f"stay on the website at their own address.",
      ["steve_rt_method"]),
-    ("Can I quote these figures?", _rt_cite(RT_HUB_NAME), ["steve_rt_method"]),
+    ("Can I quote these figures?", _rt_cite(RT_HUB_NAME, hub=True), ["steve_rt_method"]),
 ]
 
 
@@ -9763,6 +9787,20 @@ if INCLUDE_RT:
         (SVJ_SLUG, [_rt_box]),
     ]))
     TODAY = max(TODAY, date.fromisoformat(RT_PUBLISHED))
+if INCLUDE_RT and RT_CLARIFY:
+    CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(RT_CLARIFY_DATE)),
+                               "Wording was made clearer on the four rate table pages after a check of the live "
+                               "pages. No figure changed.", [
+        (RT_HUB_SLUG, ["The answer on quoting the figures now says that each table's downloads are on the table's "
+                       "own page."]),
+        (PAR_SLUG, ["A sentence on rounding was added to the method notes."]),
+        (PLR_SLUG, ["A sentence on rounding was added to the method notes.",
+                    "The answers on the tax-free part now say that the terms of each annuity count as well as the "
+                    "price and the age, and give both insurers' capital parts at 65 and at 90.",
+                    "The answer on Canada Life's tax-free share now gives the one exception in the tables, one "
+                    "person of 90."]),
+        (WLR_SLUG, ["The answer on inheritance tax now says 'premiums paid on a policy held in trust'."]),
+    ]))
 
 
 # ---------------------------------------------------------------------------
