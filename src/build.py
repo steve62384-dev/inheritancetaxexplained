@@ -3973,7 +3973,7 @@ def pp_mention_html(slug):
     return (f'<p>Standard Life referred to Steve Hunt\'s work on nominees\' annuities in '
             f'<a href="{PP_MENTION_URL}" target="_blank" rel="noopener">Professional Paraplanner, '
             f'10 December 2026</a>.</p>\n')
-ABOUT_MODIFIED = max(TODAY, date(2026, 12, 29))  # 29 Dec: house in trust article added to the list; 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record; 27 Dec: where to check, and who Steve works through
+ABOUT_MODIFIED = max(TODAY, date(2026, 12, 30))  # 30 Dec: five article pages added to the list; 29 Dec: house in trust article added to the list; 10 Dec: Professional Paraplanner mention; 21 Dec: link to the dated ideas record; 27 Dec: where to check, and who Steve works through
 
 
 def about_page():
@@ -3991,6 +3991,23 @@ def about_page():
     pages += [f'<li><a href="/{v["slug"]}/">{esc(v["title"])}</a>: the video, its key facts and the full transcript</li>'
               for v in VIDEOS]
     pages.append(f'<li><a href="{NEOIA_PATH}">{esc(NEOIA_TITLE)}</a>: the article, the video and the full transcript</li>')
+    # 30 Dec 2026: the later article pages, which were missing from this list
+    for path, heading, kind in (
+        ("/is-buying-a-nominees-annuity-a-lifetime-gift/",
+         "Is buying a nominees' annuity a lifetime gift for inheritance tax from April 2027?", "the article"),
+        ("/can-my-children-inherit-my-annuity/",
+         "Can my children inherit my annuity? Inheritance tax from April 2027",
+         "the article, the video and the full transcript"),
+        ("/single-life-or-joint-life-second-death/",
+         "Single life or joint life second death? Whole of life assurance and inheritance tax",
+         "the article, the video and the full transcript"),
+        ("/purchased-life-annuity/",
+         "What is a purchased life annuity, how is it taxed, and can it reduce inheritance tax?", "explained, with its sources"),
+        ("/putting-your-house-in-trust/",
+         "Putting your house in trust in the UK: a good idea, yes or no?",
+         "the article, the video and the full transcript"),
+    ):
+        pages.append(f'<li><a href="{path}">{esc(heading)}</a>: {kind}</li>')
     articles = [f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in ARTICLES.values()]
     page = {
         "@type": "ProfilePage",
