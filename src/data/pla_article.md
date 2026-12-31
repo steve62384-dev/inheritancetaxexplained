@@ -87,6 +87,20 @@ For an estate between £2 million and £2.7 million the saving can be more than 
 
 [HMRC's manual](https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm20632) also tells its staff to look at the facts of each case.
 
+## How much inheritance tax could a purchased life annuity save a married couple? A worked example
+
+In this example a purchased life annuity takes the inheritance tax from £700,000 to nil. The children also inherit £800,000 less.
+
+Mr and Mrs Miggins are made up. Mr Miggins is 85 and Mrs Miggins is 81. Together they have £2.5 million: a home worth £500,000, savings of £1.5 million and unused pension money of £500,000. They leave everything to each other and then to their children. Both die on or after 6 April 2027, when [unused pension money counts for inheritance tax](/pensions-and-inheritance-tax-from-april-2027/).
+
+Without a purchased life annuity, the inheritance tax on the second death is £700,000. Two nil rate bands come to £650,000. The two residence nil rate bands are cut from £350,000 to £100,000, because the estate is over £2 million. The other £1.75 million is taxed at 40%. The children receive £1.8 million.
+
+Now suppose the couple use the £1.5 million of savings to buy a joint purchased life annuity, which carries on in full until the second death and then stops. The estate is £1 million. The couple's nil rate bands and residence nil rate bands also come to £1 million, so there is no inheritance tax. The children receive £1 million.
+
+In return for the £1.5 million, the couple have an income for as long as either of them lives. On the higher of two quotes in the [UK Purchased Life Annuity Rates Monitor](/purchased-life-annuity-rates/) of 28 December 2026, £1.5 million would pay about £13,575 a month, or about £13,230 a month after 20% tax is taken off the income part. It takes about nine and a half years of payments to get the £1.5 million back.
+
+The example assumes that values do not change, that the first estate is under £2 million, that the home goes to the children, and that the income is spent. Income that is saved builds the estate back up.
+
 ## Is buying a purchased life annuity a gift? Does the seven-year rule apply?
 
 No. Buying a purchased life annuity from an insurance company at the going rate is not a gift, so there is no seven-year wait.
@@ -149,6 +163,16 @@ Under [section 725 of the Income Tax (Trading and Other Income) Act 2005](https:
 
 Four groups have most to think about before buying a purchased life annuity: anyone in poor health, younger people, because a purchased life annuity pays less at younger ages, anyone who may need the lump sum back, and anyone worried about dying early.
 
+## Where did annuities come from? The Million Act of 1693
+
+Government annuities in England go back to 1693, when Parliament set out to raise £1 million for King William III's war with France.
+
+The law is known as [the Million Act](https://www.legislation.gov.uk/aep/WillandMar/4/3/enacted). Anyone could pay £100 and be paid £14 a year for as long as a named person lived. The rate was 14% whatever the age of the named person, so a baby and a man of 80 cost the same.
+
+In the same year the astronomer Edmond Halley published [a life table](https://www.york.ac.uk/depts/maths/histstat/halley.htm), drawn from five years of birth and death records for the city of Breslau, now Wrocław in Poland. Caspar Neumann, a pastor in Breslau, had supplied the records. Halley used the table to work out what an annuity should cost at each age.
+
+In 1808 Parliament passed a Life Annuity Act under which the price of a government annuity depended on age. That was 115 years after Halley's table.
+
 ## What if the insurance company fails?
 
 The [Financial Services Compensation Scheme](https://www.fscs.org.uk/what-we-cover/insurance/) protects annuities from insurance companies regulated in the UK by the Prudential Regulation Authority. Where the insurance company failed on or after 3 July 2015, the Financial Services Compensation Scheme covers 100% of an eligible annuity claim. No upper limit is shown on the Scheme's website.
@@ -182,6 +206,12 @@ Published sources
 
 - [Financial Services Compensation Scheme: insurance](https://www.fscs.org.uk/what-we-cover/insurance/).
 - FCA Handbook, [COBS 15.2.1R](https://www.handbook.fca.org.uk/handbook/COBS/15/2.html): 30 calendar days to cancel a life policy.
+
+History
+
+- [4 William and Mary c. 3 (the Million Act)](https://www.legislation.gov.uk/aep/WillandMar/4/3/enacted), section XXII: £14 a year for each £100.
+- Edmond Halley, [An Estimate of the Degrees of the Mortality of Mankind](https://www.york.ac.uk/depts/maths/histstat/halley.htm), Philosophical Transactions of the Royal Society, volume 17, 1693.
+- [Adverse selection in annuity markets: Evidence from the British Life Annuity Act of 1808](https://www.sciencedirect.com/science/article/abs/pii/S0047272709000061), Journal of Public Economics: pricing under the 1808 Act varied by age and gender.
 
 Provider evidence
 
