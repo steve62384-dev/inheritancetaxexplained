@@ -7915,8 +7915,9 @@ def ideas_page():
 # Education page: What is a purchased life annuity, how is it taxed, and can it reduce inheritance tax?
 # Published on this site on 28 December 2026, on Steve's yes. The words are data/pla_article.md: the words Steve read
 # and approved, with links added to the law, the case and HMRC's guidance (each read at source on 28 December 2026).
-# There is no LinkedIn article and no video for this page yet. The dated example is the same illustration used on the
-# equity release page. Every question heading on the page is also a question in the page's FAQ data, with the words
+# There is no video for this page yet. The dated example is the same illustration used on the
+# equity release page. On 31 December 2026 two sections were added (the married couple's example and the Million Act), from Steve's LinkedIn
+# article of that day, with its cover picture. Every question heading on the page is also a question in the page's FAQ data, with the words
 # under the heading as its answer, so the visible answers and their data copies always change together.
 # ---------------------------------------------------------------------------
 
@@ -7924,7 +7925,15 @@ PLA_SLUG = "purchased-life-annuity"
 PLA_PATH = f"/{PLA_SLUG}/"
 PLA_URL = f"{SITE}{PLA_PATH}"
 PLA_PUBLISHED = "2026-12-28"
-PLA_MODIFIED = PLA_PUBLISHED
+PLA_MODIFIED = "2026-12-31"
+PLA_COVER = "/images/purchased-life-annuity.jpg"
+PLA_COVER_ALT = ("Mr and Mrs Miggins, a made-up couple in their eighties, laugh together over two holiday brochures beside a "
+                 "warm fire on a snowy evening, to stand for the income for life that a purchased life annuity pays.")
+PLA_CAPTION = "Mr and Mrs Miggins (made up): an income for life, and where to spend it. Picture made with AI."
+ARTICLES["pla"] = (
+    "What is a purchased life annuity (PLA), and can it cut your UK inheritance tax bill?",
+    "https://www.linkedin.com/pulse/what-purchased-life-annuity-pla-can-cut-your-uk-tax-hunt-acii-tep-7qore/",
+)
 PLA_READ = "28 December 2026"
 PLA_TITLE = "What is a purchased life annuity, how is it taxed, and can it reduce inheritance tax?"
 PLA_SHORT_TITLE = "Purchased life annuity: tax and inheritance tax"
@@ -7975,7 +7984,7 @@ def pla_faq(blocks):
             for x in (t if isinstance(t, list) else [t]):
                 if not x.startswith(PLA_END):
                     ans.append(cmci_plain(x))
-    assert len(faq) == 15, len(faq)
+    assert len(faq) == 17, len(faq)
     return faq
 
 
@@ -8006,6 +8015,8 @@ def pla_ld(faq, short):
         "@type": ["WebPage", "Article"],
         "@id": url, "url": url, "name": PLA_TITLE, "headline": PLA_TITLE,
         "description": PLA_DESC, "abstract": cmci_plain(short),
+        "image": {"@type": "ImageObject", "url": f"{SITE}{PLA_COVER}", "width": 1600, "height": 900,
+                  "caption": PLA_CAPTION, "description": PLA_COVER_ALT},
         "inLanguage": "en-GB",
         "isPartOf": {"@id": f"{SITE}/#website"},
         "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
@@ -8020,7 +8031,7 @@ def pla_ld(faq, short):
                     "normal expenditure out of income, section 21(3), section 263, Statement of Practice E4, "
                     "immediate needs annuity, care fees annuity, 6 April 2027",
         "citation": cites,
-        "relatedLink": [f"{SITE}/equity-release-and-inheritance-tax/", f"{SITE}/smart-home-income-plan/", NEOIA_URL,
+        "relatedLink": [ARTICLES["pla"][1], f"{SITE}/equity-release-and-inheritance-tax/", f"{SITE}/smart-home-income-plan/", NEOIA_URL,
                         f"{SITE}/whole-of-life-assurance/guide/", f"{SITE}/what-is-a-nominees-annuity/"],
     }
     faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
@@ -8046,6 +8057,8 @@ def pla_page():
             out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
             if INCLUDE_RT:
                 out.append(rt_latest_html("pla"))
+            out.append(f'<figure class="cover"><img src="{PLA_COVER}" alt="{esc(PLA_COVER_ALT)}" width="1600" height="900" decoding="async">'
+                       f'<figcaption>{esc(PLA_CAPTION)}</figcaption></figure>')
             out.append('@@TOC@@')
         elif k == "h2":
             hid = slugify(t)
@@ -8077,7 +8090,13 @@ def pla_page():
 <meta property="og:locale" content="en_GB">
 <meta property="article:published_time" content="{PLA_PUBLISHED}">
 <meta property="article:modified_time" content="{PLA_MODIFIED}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE}{PLA_COVER}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="{esc(PLA_COVER_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{PLA_COVER}">
+<meta name="twitter:image:alt" content="{esc(PLA_COVER_ALT)}">
 <style>{CSS}{NEOI_CSS}{PLA_CSS}</style>
 {ld_script(pla_ld(faq, short))}
 </head>
@@ -8087,12 +8106,13 @@ def pla_page():
 <article>
 <p class="kicker">Purchased life annuity &middot; Explained</p>
 <h1>{esc(PLA_TITLE)}</h1>
-<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; The law on this page was read at source on {PLA_READ}</p>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; Last updated {nice_date(date.fromisoformat(PLA_MODIFIED))} &middot; The law on this page was read at source on {PLA_READ}</p>
 {body}
+<p class="note">Steve's LinkedIn article on the same subject: <a href="{ARTICLES['pla'][1]}" target="_blank" rel="noopener">{esc(ARTICLES['pla'][0])}</a></p>
 {pla_related_html()}
 </article>
 {author_box()}
-<p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This page describes the law and HMRC's published position as at {PLA_READ}, which can change. Mrs Miggins is a made-up example. Her numbers come from an insurance company's illustration dated 12 October 2026, and the rates in the illustration have expired.</p>
+<p class="disclaimer">Education only. Not advice, not a personal recommendation, and not an invitation to do business. This page describes the law and HMRC's published position as at {PLA_READ}, which can change. Mr and Mrs Miggins are made-up examples. The numbers for Mrs Miggins on her own come from an insurance company's illustration dated 12 October 2026, and the numbers for the couple use the UK Purchased Life Annuity Rates Monitor of 28 December 2026. The rates have expired or can change at any time.</p>
 </main>
 {footer_html()}
 </body>
@@ -10172,6 +10192,14 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(HST_PUBLISHED)),
         "chapters and full transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference.",
     ]),
 ]))
+CORRECTIONS_LOG.insert(0, ("31 December 2026", "Two new sections were added to one page. No existing answer changed.", [
+    (PLA_SLUG, [
+        "Two sections were added: a worked example for a married couple, showing the inheritance tax saved and what the "
+        "children give up, and a short history of annuities from the Million Act of 1693. A picture and a link to Steve's "
+        "LinkedIn article of 31 December 2026 were added. The existing answers and figures were not changed.",
+    ]),
+]))
+TODAY = max(TODAY, date.fromisoformat(PLA_MODIFIED))
 TODAY = max(TODAY, date.fromisoformat(HST_PUBLISHED))
 
 
