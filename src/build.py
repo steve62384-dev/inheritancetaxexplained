@@ -7915,7 +7915,7 @@ def ideas_page():
 # Education page: What is a purchased life annuity, how is it taxed, and can it reduce inheritance tax?
 # Published on this site on 28 December 2026, on Steve's yes. The words are data/pla_article.md: the words Steve read
 # and approved, with links added to the law, the case and HMRC's guidance (each read at source on 28 December 2026).
-# There is no video for this page yet. The dated example is the same illustration used on the
+# The dated example is the same illustration used on the
 # equity release page. On 31 December 2026 two sections were added (the married couple's example and the Million Act), from Steve's LinkedIn
 # article of that day, with its cover picture. Every question heading on the page is also a question in the page's FAQ data, with the words
 # under the heading as its answer, so the visible answers and their data copies always change together.
@@ -7942,6 +7942,61 @@ PLA_DESC = ("What a purchased life annuity is, how each payment is taxed in the 
             "estate for inheritance tax at once. With a dated example.")
 PLA_CSS = "ul.notes li{color:var(--muted);font-size:.95rem;margin:.45em 0;overflow-wrap:anywhere}\n"
 PLA_END = "Tax rules can change, and how they apply depends on your own circumstances."
+
+
+# Video 13, published on YouTube on 31 December 2026, sits on the purchased life annuity page, with its chapters and full
+# transcript. data/v13_transcript.tsv holds the words of the timed captions published on YouTube.
+PLA_VIDEO = {
+    "slug": PLA_SLUG,
+    "id": "xm6_QvrLXoE",
+    "number": 13,
+    "title": "Purchased life annuity UK: can it cut your inheritance tax?",
+    "meta_description": ("Can a purchased life annuity cut your UK inheritance tax bill? Yes: the price is normally outside "
+                         "inheritance tax from the day you buy. The catch: you cannot take the money back, so there is normally "
+                         "less to leave to the family. With a worked example of a married couple with £2.5 million."),
+    "published_iso": "2026-12-31T12:46:00+00:00",  # time the video went Public on YouTube (about 12:46)
+    "duration_iso": "PT18M41S",
+    "seconds": 1121,
+    "duration_text": "19 min",
+    "watch_published": "2026-12-31",
+    "keywords": ["purchased life annuity", "PLA", "purchased life annuity tax", "inheritance tax", "IHT", "annuity",
+                 "income for life", "seven-year rule", "gifts out of surplus income", "pensions and inheritance tax 2027"],
+    "chapters": [
+        (0, 'Purchased life annuities and inheritance tax: the question'),
+        (86, 'The short answer'),
+        (133, 'Where did annuities come from?'),
+        (211, 'What is the difference between a purchased life annuity and a pension annuity?'),
+        (244, 'How is a purchased life annuity taxed?'),
+        (317, 'Is buying a purchased life annuity a gift for inheritance tax?'),
+        (358, 'What happens to a purchased life annuity when you die?'),
+        (408, 'How much inheritance tax could a purchased life annuity save a married couple?'),
+        (638, 'Why turn savings into an income for life?'),
+        (665, 'What is the catch with a purchased life annuity?'),
+        (732, 'Why not just spend the savings instead?'),
+        (817, 'What if the insurance company fails?'),
+        (834, 'Can I give away the income free of inheritance tax?'),
+        (898, "Can life cover put the children's money back?"),
+        (967, 'Who is a purchased life annuity not for?'),
+        (1025, 'Roy Jenkins, and the next question: how can I reduce my inheritance tax bill from April 2027?'),
+    ],
+    "notes": [
+        {"phrase": "where he said it was a voluntary levy",
+         "kind": "Source note",
+         "date": date(2026, 12, 31),
+         "text": "Hansard, House of Commons, 19 March 1986, volume 94, column 325. His words: \"If people die old, "
+                 "it is, broadly speaking, a voluntary levy paid by those who distrust their heirs more than they "
+                 "dislike the Inland Revenue.\"",
+         "sources": ["hansard1986", "fa1986s100"]},
+    ],
+    "transcript_file": "v13_transcript.tsv",
+}
+PLA_VIDEO_THUMB = f"/images/{PLA_SLUG}-video.jpg"
+
+
+def pla_video_ld():
+    ld = video_object_ld(PLA_VIDEO)
+    ld["thumbnailUrl"] = [f"{SITE}{PLA_VIDEO_THUMB}", f"https://i.ytimg.com/vi/{PLA_VIDEO['id']}/maxresdefault.jpg"]
+    return ld
 
 
 def pla_parse():
@@ -8022,6 +8077,7 @@ def pla_ld(faq, short):
         "author": {"@id": f"{SITE}/#steve-hunt"}, "publisher": {"@id": f"{SITE}/#steve-hunt"},
         "datePublished": PLA_PUBLISHED, "dateModified": PLA_MODIFIED, "lastReviewed": PLA_PUBLISHED,
         "reviewedBy": {"@id": f"{SITE}/#steve-hunt"}, "publishingPrinciples": CORRECTIONS_URL,
+        "video": {"@id": f"{url}#video"},
         "mainEntity": {"@id": f"{url}#faq"}, "isAccessibleForFree": True,
         "about": [{"@type": "Thing", "name": n} for n in
                   ("Purchased life annuity", "Inheritance tax", "Income tax on annuities", "Savings income",
@@ -8037,7 +8093,7 @@ def pla_ld(faq, short):
     faqld = {"@type": "FAQPage", "@id": f"{url}#faq",
              "mainEntity": [{"@type": "Question", "name": q,
                              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, faqld]}
+    return {"@context": "https://schema.org", "@graph": [website_ld(), person_ld(), page, pla_video_ld(), faqld]}
 
 
 def pla_home_html():
@@ -8054,6 +8110,7 @@ def pla_page():
     notes = False
     for k, t in blocks:
         if k == "short":
+            out.append(hst_video_top(PLA_VIDEO))
             out.append(f'<section class="answer" id="short-answer"><h2>The short answer</h2><p>{_cmci_inline(t)}</p></section>')
             if INCLUDE_RT:
                 out.append(rt_latest_html("pla"))
@@ -8063,6 +8120,9 @@ def pla_page():
         elif k == "h2":
             hid = slugify(t)
             notes = (t == "Technical notes")
+            if notes:
+                toc.append('<li><a href="#transcript">Video: chapters and full transcript</a></li>')
+                out.append(hst_transcript_section(PLA_VIDEO))
             toc.append(f'<li><a href="#{hid}">{esc(t)}</a></li>')
             out.append(f'<h2 id="{hid}">{esc(t)}</h2>')
         elif k == "ul":
@@ -8106,7 +8166,7 @@ def pla_page():
 <article>
 <p class="kicker">Purchased life annuity &middot; Explained</p>
 <h1>{esc(PLA_TITLE)}</h1>
-<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; Last updated {nice_date(date.fromisoformat(PLA_MODIFIED))} &middot; The law on this page was read at source on {PLA_READ}</p>
+<p class="byline">By <a href="{ABOUT_PATH}">Steve Hunt ACII TEP</a>, Chartered Insurance Risk Manager and Trust and Estate Practitioner, in the industry since 1980 &middot; Published {published} &middot; Last updated {nice_date(date.fromisoformat(PLA_MODIFIED))} &middot; The law on this page was read at source on {PLA_READ} &middot; Video {PLA_VIDEO['duration_text']} and <a href="#transcript">full transcript</a></p>
 {body}
 <p class="note">Steve's LinkedIn article on the same subject: <a href="{ARTICLES['pla'][1]}" target="_blank" rel="noopener">{esc(ARTICLES['pla'][0])}</a></p>
 {pla_related_html()}
@@ -10014,8 +10074,8 @@ HST_VIDEO = {
 HST_VIDEO_THUMB = f"/images/{HST_SLUG}-video.jpg"
 
 
-def hst_video_top():
-    v = HST_VIDEO
+def hst_video_top(v=None):
+    v = v or HST_VIDEO
     return (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0" '
             f'title="{esc(v["title"])}" allow="accelerometer; autoplay; clipboard-write; '
             f'encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
@@ -10026,8 +10086,8 @@ def hst_video_top():
             f'<a href="{watch_path(v)}">This video on its own page</a></p>')
 
 
-def hst_transcript_section():
-    v = HST_VIDEO
+def hst_transcript_section(v=None):
+    v = v or HST_VIDEO
     chapters_html = "\n".join(
         f'<li><a class="t" href="{yt_watch(v["id"], s) if s else yt_watch(v["id"])}" target="_blank" rel="noopener">{mmss(s)}</a> '
         f'<a href="#t{s}">{esc(n)}</a></li>'
@@ -10192,8 +10252,10 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(HST_PUBLISHED)),
         "chapters and full transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference.",
     ]),
 ]))
-CORRECTIONS_LOG.insert(0, ("31 December 2026", "Two new sections were added to one page, and one point of law on the same page was corrected.", [
+CORRECTIONS_LOG.insert(0, ("31 December 2026", "Two new sections and a video were added to one page, and one point of law on the same page was corrected.", [
     (PLA_SLUG, [
+        "Added the same day: the video Purchased life annuity UK: can it cut your inheritance tax?, with its chapters and full "
+        "transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference.",
         "Two sections were added: a worked example for a married couple, showing the inheritance tax saved and what the "
         "children give up, and a short history of annuities from the Million Act of 1693. A picture and a link to Steve's "
         "LinkedIn article of 31 December 2026 were added. The figures were not changed.",
@@ -10229,6 +10291,7 @@ def watch_videos():
     rows.append((CMCI_VIDEO, CMCI_VIDEO_THUMB, CMCI_TITLE))
     rows.append((SVJ_VIDEO, SVJ_VIDEO_THUMB, SVJ_TITLE))
     rows.append((HST_VIDEO, HST_VIDEO_THUMB, HST_TITLE))
+    rows.append((PLA_VIDEO, PLA_VIDEO_THUMB, PLA_TITLE))
     assert len({v["slug"] for v, _, _ in rows}) == len(rows)
     assert len({v["id"] for v, _, _ in rows}) == len(rows)
     return rows
