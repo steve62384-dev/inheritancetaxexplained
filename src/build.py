@@ -10455,6 +10455,11 @@ def llms_txt():
     for v in VIDEOS:
         lines.append(f"- [{v['title']}]({SITE}/{v['slug']}/): {v['short_answer'][0]}")
     lines.append(f"- [{NEOIA_TITLE}]({NEOIA_URL}): {neoia_short_answer()}")
+    # The later videos sit on their article pages (video, chapters and full transcript on the page).
+    lines += [f"- [{CMCI_TITLE}]({CMCI_URL}): {cmci_plain(cmci_short_answer())}",
+              f"- [{SVJ_TITLE}]({SVJ_URL}): {cmci_plain(svj_short_answer())}",
+              f"- [{HST_TITLE}]({HST_URL}): {cmci_plain(hst_short_answer())}",
+              f"- [{PLA_TITLE}]({PLA_URL}): {cmci_plain(pla_short_answer())}"]
     lines += ["", "## Guides: one subject, every question answered, with sources", ""]
     for g in GUIDES:
         lines.append(f"- [{g['title']}]({SITE}/{g['slug']}/): {g['short_answer'][0]}")
