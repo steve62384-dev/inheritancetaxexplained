@@ -132,4 +132,15 @@
       <video:publication_date>2026-12-29T20:39:00+00:00</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://inheritancetaxexplained.co.uk/watch/purchased-life-annuity/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://inheritancetaxexplained.co.uk/images/purchased-life-annuity-video.jpg</video:thumbnail_loc>
+      <video:title>Purchased life annuity UK: can it cut your inheritance tax?</video:title>
+      <video:description>Can a purchased life annuity cut your UK inheritance tax bill? Yes: the price is normally outside inheritance tax from the day you buy. The catch: you cannot take the money back, so there is normally less to leave to the family. With a worked example of a married couple with £2.5 million.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/xm6_QvrLXoE</video:player_loc>
+      <video:duration>1121</video:duration>
+      <video:publication_date>2026-12-31T12:46:00+00:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
