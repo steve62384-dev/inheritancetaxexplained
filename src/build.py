@@ -10192,11 +10192,14 @@ CORRECTIONS_LOG.insert(0, (nice_date(date.fromisoformat(HST_PUBLISHED)),
         "chapters and full transcript. A dated source note beside Roy Jenkins's words gives the Hansard reference.",
     ]),
 ]))
-CORRECTIONS_LOG.insert(0, ("31 December 2026", "Two new sections were added to one page. No existing answer changed.", [
+CORRECTIONS_LOG.insert(0, ("31 December 2026", "Two new sections were added to one page, and one point of law on the same page was corrected.", [
     (PLA_SLUG, [
         "Two sections were added: a worked example for a married couple, showing the inheritance tax saved and what the "
         "children give up, and a short history of annuities from the Million Act of 1693. A picture and a link to Steve's "
-        "LinkedIn article of 31 December 2026 were added. The existing answers and figures were not changed.",
+        "LinkedIn article of 31 December 2026 were added. The figures were not changed.",
+        "Corrected: the page said that the law names two life expectancy tables, A11 and A12, for working out the tax-free "
+        "part. For annuities whose contract was made on or after 21 December 2012 the law names one table, A11, used for "
+        "men and women alike (SI 2012/2902).",
     ]),
 ]))
 TODAY = max(TODAY, date.fromisoformat(PLA_MODIFIED))
